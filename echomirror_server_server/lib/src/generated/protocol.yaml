@@ -1,0 +1,24 @@
+emailIdp:
+  - login:
+  - startRegistration:
+  - verifyRegistrationCode:
+  - finishRegistration:
+  - startPasswordReset:
+  - verifyPasswordResetCode:
+  - finishPasswordReset:
+global:
+  - streamMoodPins:
+  - addMoodPin:
+  - uploadVideo:
+  - getVideoFeed:
+  - getMoodStatistics:
+jwtRefresh:
+  - refreshAccessToken:
+greeting:
+  - hello:
+logging:
+  - createEntry:
+  - getEntries:
+  - getEntryForDate:
+  - updateEntry:
+  - deleteEntry:

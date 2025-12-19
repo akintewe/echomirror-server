@@ -1,0 +1,15 @@
+# AiInsight model for Gemini AI insights
+class: AiInsight
+
+# This class represents AI-generated insights (not a database table)
+# It's a serializable class that can be returned from endpoints
+fields:
+  ### The prediction text about future outcomes
+  prediction: String
+  ### List of actionable habit suggestions
+  suggestions: List<String>
+  ### A motivational letter from "future me"
+  futureLetter: String
+  ### When this insight was generated
+  generatedAt: DateTime
+
