@@ -12,6 +12,12 @@ global:
   - uploadVideo:
   - getVideoFeed:
   - getMoodStatistics:
+  - addComment:
+  - getCommentsForPin:
+  - getNotifications:
+  - markNotificationAsRead:
+  - markAllNotificationsAsRead:
+  - deleteNotification:
 jwtRefresh:
   - refreshAccessToken:
 greeting:

@@ -29,7 +29,8 @@ class GlobalEndpoint extends Endpoint {
   }
 
   /// Add a new mood pin (anonymized)
-  Future<bool> addMoodPin(
+  /// Returns the pin ID if successful, null otherwise
+  Future<int?> addMoodPin(
     Session session,
     String sentiment,
     double latitude,
@@ -48,12 +49,13 @@ class GlobalEndpoint extends Endpoint {
         expiresAt: DateTime.now().add(const Duration(hours: 24)),
       );
       
-      await MoodPin.db.insertRow(session, pin);
-      session.log('Added mood pin: $sentiment at ($gridLat, $gridLon)');
-      return true;
+      final insertedPin = await MoodPin.db.insertRow(session, pin);
+      
+      session.log('Added mood pin: $sentiment at ($gridLat, $gridLon) with ID ${insertedPin.id}');
+      return insertedPin.id;
     } catch (e) {
       session.log('Error adding mood pin: $e');
-      return false;
+      return null;
     }
   }
 
@@ -150,6 +152,147 @@ class GlobalEndpoint extends Endpoint {
     } catch (e) {
       session.log('Error getting mood statistics: $e');
       return {};
+    }
+  }
+
+  /// Add a comment to a mood pin
+  /// Returns comment ID if successful, null otherwise
+  /// For now, comments are anonymous (userId is optional)
+  Future<int?> addComment(
+    Session session,
+    int moodPinId,
+    String text,
+  ) async {
+    try {
+      final comment = MoodPinComment(
+        moodPinId: moodPinId,
+        userId: null, // Anonymous for now
+        text: text,
+        timestamp: DateTime.now(),
+      );
+      
+      final insertedComment = await MoodPinComment.db.insertRow(session, comment);
+      session.log('Added comment to mood pin $moodPinId: $text');
+      return insertedComment.id;
+    } catch (e) {
+      session.log('Error adding comment: $e');
+      return null;
+    }
+  }
+
+  /// Get comments for a mood pin
+  Future<List<MoodPinComment>> getCommentsForPin(
+    Session session,
+    int moodPinId,
+  ) async {
+    try {
+      final comments = await MoodPinComment.db.find(
+        session,
+        where: (t) => t.moodPinId.equals(moodPinId),
+        orderBy: (t) => t.timestamp,
+        orderDescending: true,
+        limit: 100,
+      );
+      
+      session.log('Retrieved ${comments.length} comments for mood pin $moodPinId');
+      return comments;
+    } catch (e) {
+      session.log('Error getting comments: $e');
+      return [];
+    }
+  }
+
+  /// Get notifications for a specific user (by userId parameter)
+  /// Note: For now, notifications are disabled as comments are anonymous
+  /// This endpoint is prepared for future authentication implementation
+  Future<List<MoodCommentNotification>> getNotifications(
+    Session session,
+    int userId,
+  ) async {
+    try {
+      final notifications = await MoodCommentNotification.db.find(
+        session,
+        where: (t) => t.userId.equals(userId),
+        orderBy: (t) => t.timestamp,
+        orderDescending: true,
+        limit: 100,
+      );
+      
+      session.log('Retrieved ${notifications.length} notifications for user $userId');
+      return notifications;
+    } catch (e) {
+      session.log('Error getting notifications: $e');
+      return [];
+    }
+  }
+
+  /// Mark notification as read
+  /// Note: For future authentication implementation
+  Future<bool> markNotificationAsRead(
+    Session session,
+    int notificationId,
+  ) async {
+    try {
+      final notification = await MoodCommentNotification.db.findById(session, notificationId);
+      if (notification == null) {
+        session.log('Notification not found: $notificationId');
+        return false;
+      }
+      
+      final updated = notification.copyWith(isRead: true);
+      await MoodCommentNotification.db.updateRow(session, updated);
+      session.log('Marked notification $notificationId as read');
+      return true;
+    } catch (e) {
+      session.log('Error marking notification as read: $e');
+      return false;
+    }
+  }
+
+  /// Mark all notifications as read for a user
+  /// Note: For future authentication implementation
+  Future<bool> markAllNotificationsAsRead(
+    Session session,
+    int userId,
+  ) async {
+    try {
+      final notifications = await MoodCommentNotification.db.find(
+        session,
+        where: (t) => t.userId.equals(userId) & t.isRead.equals(false),
+      );
+      
+      for (final notification in notifications) {
+        final updated = notification.copyWith(isRead: true);
+        await MoodCommentNotification.db.updateRow(session, updated);
+      }
+      
+      session.log('Marked ${notifications.length} notifications as read for user $userId');
+      return true;
+    } catch (e) {
+      session.log('Error marking all notifications as read: $e');
+      return false;
+    }
+  }
+
+  /// Delete a notification
+  /// Note: For future authentication implementation
+  Future<bool> deleteNotification(
+    Session session,
+    int notificationId,
+  ) async {
+    try {
+      final notification = await MoodCommentNotification.db.findById(session, notificationId);
+      if (notification == null) {
+        session.log('Notification not found: $notificationId');
+        return false;
+      }
+      
+      await MoodCommentNotification.db.deleteRow(session, notification);
+      session.log('Deleted notification $notificationId');
+      return true;
+    } catch (e) {
+      session.log('Error deleting notification: $e');
+      return false;
     }
   }
 }

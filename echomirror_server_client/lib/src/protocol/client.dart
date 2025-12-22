@@ -19,9 +19,13 @@ import 'package:serverpod_auth_core_client/serverpod_auth_core_client.dart'
 import 'package:echomirror_server_client/src/protocol/mood_pin.dart' as _i5;
 import 'dart:typed_data' as _i6;
 import 'package:echomirror_server_client/src/protocol/video_post.dart' as _i7;
-import 'package:echomirror_server_client/src/protocol/greeting.dart' as _i8;
-import 'package:echomirror_server_client/src/protocol/log_entry.dart' as _i9;
-import 'protocol.dart' as _i10;
+import 'package:echomirror_server_client/src/protocol/mood_pin_comment.dart'
+    as _i8;
+import 'package:echomirror_server_client/src/protocol/mood_comment_notification.dart'
+    as _i9;
+import 'package:echomirror_server_client/src/protocol/greeting.dart' as _i10;
+import 'package:echomirror_server_client/src/protocol/log_entry.dart' as _i11;
+import 'protocol.dart' as _i12;
 
 /// By extending [EmailIdpBaseEndpoint], the email identity provider endpoints
 /// are made available on the server and enable the corresponding sign-in widget
@@ -220,11 +224,12 @@ class EndpointGlobal extends _i2.EndpointRef {
       );
 
   /// Add a new mood pin (anonymized)
-  _i3.Future<bool> addMoodPin(
+  /// Returns the pin ID if successful, null otherwise
+  _i3.Future<int?> addMoodPin(
     String sentiment,
     double latitude,
     double longitude,
-  ) => caller.callServerEndpoint<bool>(
+  ) => caller.callServerEndpoint<int?>(
     'global',
     'addMoodPin',
     {
@@ -266,6 +271,66 @@ class EndpointGlobal extends _i2.EndpointRef {
         'global',
         'getMoodStatistics',
         {},
+      );
+
+  /// Add a comment to a mood pin
+  /// Returns comment ID if successful, null otherwise
+  /// For now, comments are anonymous (userId is optional)
+  _i3.Future<int?> addComment(
+    int moodPinId,
+    String text,
+  ) => caller.callServerEndpoint<int?>(
+    'global',
+    'addComment',
+    {
+      'moodPinId': moodPinId,
+      'text': text,
+    },
+  );
+
+  /// Get comments for a mood pin
+  _i3.Future<List<_i8.MoodPinComment>> getCommentsForPin(int moodPinId) =>
+      caller.callServerEndpoint<List<_i8.MoodPinComment>>(
+        'global',
+        'getCommentsForPin',
+        {'moodPinId': moodPinId},
+      );
+
+  /// Get notifications for a specific user (by userId parameter)
+  /// Note: For now, notifications are disabled as comments are anonymous
+  /// This endpoint is prepared for future authentication implementation
+  _i3.Future<List<_i9.MoodCommentNotification>> getNotifications(int userId) =>
+      caller.callServerEndpoint<List<_i9.MoodCommentNotification>>(
+        'global',
+        'getNotifications',
+        {'userId': userId},
+      );
+
+  /// Mark notification as read
+  /// Note: For future authentication implementation
+  _i3.Future<bool> markNotificationAsRead(int notificationId) =>
+      caller.callServerEndpoint<bool>(
+        'global',
+        'markNotificationAsRead',
+        {'notificationId': notificationId},
+      );
+
+  /// Mark all notifications as read for a user
+  /// Note: For future authentication implementation
+  _i3.Future<bool> markAllNotificationsAsRead(int userId) =>
+      caller.callServerEndpoint<bool>(
+        'global',
+        'markAllNotificationsAsRead',
+        {'userId': userId},
+      );
+
+  /// Delete a notification
+  /// Note: For future authentication implementation
+  _i3.Future<bool> deleteNotification(int notificationId) =>
+      caller.callServerEndpoint<bool>(
+        'global',
+        'deleteNotification',
+        {'notificationId': notificationId},
       );
 }
 
@@ -317,8 +382,8 @@ class EndpointGreeting extends _i2.EndpointRef {
   String get name => 'greeting';
 
   /// Returns a personalized greeting message: "Hello {name}".
-  _i3.Future<_i8.Greeting> hello(String name) =>
-      caller.callServerEndpoint<_i8.Greeting>(
+  _i3.Future<_i10.Greeting> hello(String name) =>
+      caller.callServerEndpoint<_i10.Greeting>(
         'greeting',
         'hello',
         {'name': name},
@@ -334,13 +399,13 @@ class EndpointLogging extends _i2.EndpointRef {
   String get name => 'logging';
 
   /// Create a new log entry
-  _i3.Future<_i9.LogEntry> createEntry(
+  _i3.Future<_i11.LogEntry> createEntry(
     String userId,
     DateTime date,
     int? mood,
     List<String> habits,
     String? notes,
-  ) => caller.callServerEndpoint<_i9.LogEntry>(
+  ) => caller.callServerEndpoint<_i11.LogEntry>(
     'logging',
     'createEntry',
     {
@@ -353,11 +418,11 @@ class EndpointLogging extends _i2.EndpointRef {
   );
 
   /// Get all entries for a user
-  _i3.Future<List<_i9.LogEntry>> getEntries(
+  _i3.Future<List<_i11.LogEntry>> getEntries(
     String userId, {
     DateTime? startDate,
     DateTime? endDate,
-  }) => caller.callServerEndpoint<List<_i9.LogEntry>>(
+  }) => caller.callServerEndpoint<List<_i11.LogEntry>>(
     'logging',
     'getEntries',
     {
@@ -368,10 +433,10 @@ class EndpointLogging extends _i2.EndpointRef {
   );
 
   /// Get entry for a specific date
-  _i3.Future<_i9.LogEntry?> getEntryForDate(
+  _i3.Future<_i11.LogEntry?> getEntryForDate(
     String userId,
     DateTime date,
-  ) => caller.callServerEndpoint<_i9.LogEntry?>(
+  ) => caller.callServerEndpoint<_i11.LogEntry?>(
     'logging',
     'getEntryForDate',
     {
@@ -381,14 +446,14 @@ class EndpointLogging extends _i2.EndpointRef {
   );
 
   /// Update an existing entry
-  _i3.Future<_i9.LogEntry> updateEntry(
+  _i3.Future<_i11.LogEntry> updateEntry(
     String userId,
     int entryId,
     DateTime date,
     int? mood,
     List<String> habits,
     String? notes,
-  ) => caller.callServerEndpoint<_i9.LogEntry>(
+  ) => caller.callServerEndpoint<_i11.LogEntry>(
     'logging',
     'updateEntry',
     {
@@ -446,7 +511,7 @@ class Client extends _i2.ServerpodClientShared {
     bool? disconnectStreamsOnLostInternetConnection,
   }) : super(
          host,
-         _i10.Protocol(),
+         _i12.Protocol(),
          securityContext: securityContext,
          streamingConnectionTimeout: streamingConnectionTimeout,
          connectionTimeout: connectionTimeout,

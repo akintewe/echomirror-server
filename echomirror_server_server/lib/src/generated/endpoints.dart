@@ -320,6 +320,125 @@ class Endpoints extends _i1.EndpointDispatch {
               ) async => (endpoints['global'] as _i3.GlobalEndpoint)
                   .getMoodStatistics(session),
         ),
+        'addComment': _i1.MethodConnector(
+          name: 'addComment',
+          params: {
+            'moodPinId': _i1.ParameterDescription(
+              name: 'moodPinId',
+              type: _i1.getType<int>(),
+              nullable: false,
+            ),
+            'text': _i1.ParameterDescription(
+              name: 'text',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['global'] as _i3.GlobalEndpoint).addComment(
+                session,
+                params['moodPinId'],
+                params['text'],
+              ),
+        ),
+        'getCommentsForPin': _i1.MethodConnector(
+          name: 'getCommentsForPin',
+          params: {
+            'moodPinId': _i1.ParameterDescription(
+              name: 'moodPinId',
+              type: _i1.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['global'] as _i3.GlobalEndpoint).getCommentsForPin(
+                    session,
+                    params['moodPinId'],
+                  ),
+        ),
+        'getNotifications': _i1.MethodConnector(
+          name: 'getNotifications',
+          params: {
+            'userId': _i1.ParameterDescription(
+              name: 'userId',
+              type: _i1.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['global'] as _i3.GlobalEndpoint).getNotifications(
+                    session,
+                    params['userId'],
+                  ),
+        ),
+        'markNotificationAsRead': _i1.MethodConnector(
+          name: 'markNotificationAsRead',
+          params: {
+            'notificationId': _i1.ParameterDescription(
+              name: 'notificationId',
+              type: _i1.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['global'] as _i3.GlobalEndpoint)
+                  .markNotificationAsRead(
+                    session,
+                    params['notificationId'],
+                  ),
+        ),
+        'markAllNotificationsAsRead': _i1.MethodConnector(
+          name: 'markAllNotificationsAsRead',
+          params: {
+            'userId': _i1.ParameterDescription(
+              name: 'userId',
+              type: _i1.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['global'] as _i3.GlobalEndpoint)
+                  .markAllNotificationsAsRead(
+                    session,
+                    params['userId'],
+                  ),
+        ),
+        'deleteNotification': _i1.MethodConnector(
+          name: 'deleteNotification',
+          params: {
+            'notificationId': _i1.ParameterDescription(
+              name: 'notificationId',
+              type: _i1.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['global'] as _i3.GlobalEndpoint)
+                  .deleteNotification(
+                    session,
+                    params['notificationId'],
+                  ),
+        ),
         'streamMoodPins': _i1.MethodStreamConnector(
           name: 'streamMoodPins',
           params: {},

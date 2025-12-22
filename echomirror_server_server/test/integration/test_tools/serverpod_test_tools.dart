@@ -20,8 +20,12 @@ import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
 import 'package:echomirror_server_server/src/generated/mood_pin.dart' as _i5;
 import 'dart:typed_data' as _i6;
 import 'package:echomirror_server_server/src/generated/video_post.dart' as _i7;
-import 'package:echomirror_server_server/src/generated/greeting.dart' as _i8;
-import 'package:echomirror_server_server/src/generated/log_entry.dart' as _i9;
+import 'package:echomirror_server_server/src/generated/mood_pin_comment.dart'
+    as _i8;
+import 'package:echomirror_server_server/src/generated/mood_comment_notification.dart'
+    as _i9;
+import 'package:echomirror_server_server/src/generated/greeting.dart' as _i10;
+import 'package:echomirror_server_server/src/generated/log_entry.dart' as _i11;
 import 'package:echomirror_server_server/src/generated/protocol.dart';
 import 'package:echomirror_server_server/src/generated/endpoints.dart';
 export 'package:serverpod_test/serverpod_test_public_exports.dart';
@@ -459,7 +463,7 @@ class _GlobalEndpoint {
     return _localTestStreamManager.outputStreamController.stream;
   }
 
-  _i3.Future<bool> addMoodPin(
+  _i3.Future<int?> addMoodPin(
     _i1.TestSessionBuilder sessionBuilder,
     String sentiment,
     double latitude,
@@ -488,7 +492,7 @@ class _GlobalEndpoint {
                   _localUniqueSession,
                   _localCallContext.arguments,
                 )
-                as _i3.Future<bool>);
+                as _i3.Future<int?>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
@@ -595,6 +599,196 @@ class _GlobalEndpoint {
       }
     });
   }
+
+  _i3.Future<int?> addComment(
+    _i1.TestSessionBuilder sessionBuilder,
+    int moodPinId,
+    String text,
+  ) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'global',
+            method: 'addComment',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'global',
+          methodName: 'addComment',
+          parameters: _i1.testObjectToJson({
+            'moodPinId': moodPinId,
+            'text': text,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _i3.Future<int?>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _i3.Future<List<_i8.MoodPinComment>> getCommentsForPin(
+    _i1.TestSessionBuilder sessionBuilder,
+    int moodPinId,
+  ) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'global',
+            method: 'getCommentsForPin',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'global',
+          methodName: 'getCommentsForPin',
+          parameters: _i1.testObjectToJson({'moodPinId': moodPinId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _i3.Future<List<_i8.MoodPinComment>>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _i3.Future<List<_i9.MoodCommentNotification>> getNotifications(
+    _i1.TestSessionBuilder sessionBuilder,
+    int userId,
+  ) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'global',
+            method: 'getNotifications',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'global',
+          methodName: 'getNotifications',
+          parameters: _i1.testObjectToJson({'userId': userId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _i3.Future<List<_i9.MoodCommentNotification>>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _i3.Future<bool> markNotificationAsRead(
+    _i1.TestSessionBuilder sessionBuilder,
+    int notificationId,
+  ) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'global',
+            method: 'markNotificationAsRead',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'global',
+          methodName: 'markNotificationAsRead',
+          parameters: _i1.testObjectToJson({'notificationId': notificationId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _i3.Future<bool>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _i3.Future<bool> markAllNotificationsAsRead(
+    _i1.TestSessionBuilder sessionBuilder,
+    int userId,
+  ) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'global',
+            method: 'markAllNotificationsAsRead',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'global',
+          methodName: 'markAllNotificationsAsRead',
+          parameters: _i1.testObjectToJson({'userId': userId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _i3.Future<bool>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+
+  _i3.Future<bool> deleteNotification(
+    _i1.TestSessionBuilder sessionBuilder,
+    int notificationId,
+  ) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'global',
+            method: 'deleteNotification',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'global',
+          methodName: 'deleteNotification',
+          parameters: _i1.testObjectToJson({'notificationId': notificationId}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _i3.Future<bool>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
 }
 
 class _JwtRefreshEndpoint {
@@ -649,7 +843,7 @@ class _GreetingEndpoint {
 
   final _i2.SerializationManager _serializationManager;
 
-  _i3.Future<_i8.Greeting> hello(
+  _i3.Future<_i10.Greeting> hello(
     _i1.TestSessionBuilder sessionBuilder,
     String name,
   ) async {
@@ -672,7 +866,7 @@ class _GreetingEndpoint {
                   _localUniqueSession,
                   _localCallContext.arguments,
                 )
-                as _i3.Future<_i8.Greeting>);
+                as _i3.Future<_i10.Greeting>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
@@ -691,7 +885,7 @@ class _LoggingEndpoint {
 
   final _i2.SerializationManager _serializationManager;
 
-  _i3.Future<_i9.LogEntry> createEntry(
+  _i3.Future<_i11.LogEntry> createEntry(
     _i1.TestSessionBuilder sessionBuilder,
     String userId,
     DateTime date,
@@ -724,7 +918,7 @@ class _LoggingEndpoint {
                   _localUniqueSession,
                   _localCallContext.arguments,
                 )
-                as _i3.Future<_i9.LogEntry>);
+                as _i3.Future<_i11.LogEntry>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
@@ -732,7 +926,7 @@ class _LoggingEndpoint {
     });
   }
 
-  _i3.Future<List<_i9.LogEntry>> getEntries(
+  _i3.Future<List<_i11.LogEntry>> getEntries(
     _i1.TestSessionBuilder sessionBuilder,
     String userId, {
     DateTime? startDate,
@@ -761,7 +955,7 @@ class _LoggingEndpoint {
                   _localUniqueSession,
                   _localCallContext.arguments,
                 )
-                as _i3.Future<List<_i9.LogEntry>>);
+                as _i3.Future<List<_i11.LogEntry>>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
@@ -769,7 +963,7 @@ class _LoggingEndpoint {
     });
   }
 
-  _i3.Future<_i9.LogEntry?> getEntryForDate(
+  _i3.Future<_i11.LogEntry?> getEntryForDate(
     _i1.TestSessionBuilder sessionBuilder,
     String userId,
     DateTime date,
@@ -796,7 +990,7 @@ class _LoggingEndpoint {
                   _localUniqueSession,
                   _localCallContext.arguments,
                 )
-                as _i3.Future<_i9.LogEntry?>);
+                as _i3.Future<_i11.LogEntry?>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
@@ -804,7 +998,7 @@ class _LoggingEndpoint {
     });
   }
 
-  _i3.Future<_i9.LogEntry> updateEntry(
+  _i3.Future<_i11.LogEntry> updateEntry(
     _i1.TestSessionBuilder sessionBuilder,
     String userId,
     int entryId,
@@ -839,7 +1033,7 @@ class _LoggingEndpoint {
                   _localUniqueSession,
                   _localCallContext.arguments,
                 )
-                as _i3.Future<_i9.LogEntry>);
+                as _i3.Future<_i11.LogEntry>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();

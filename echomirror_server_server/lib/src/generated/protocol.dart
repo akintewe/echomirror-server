@@ -18,14 +18,24 @@ import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
     as _i4;
 import 'greeting.dart' as _i5;
 import 'log_entry.dart' as _i6;
-import 'mood_pin.dart' as _i7;
-import 'video_post.dart' as _i8;
-import 'package:echomirror_server_server/src/generated/mood_pin.dart' as _i9;
-import 'package:echomirror_server_server/src/generated/video_post.dart' as _i10;
-import 'package:echomirror_server_server/src/generated/log_entry.dart' as _i11;
+import 'mood_comment_notification.dart' as _i7;
+import 'mood_pin.dart' as _i8;
+import 'mood_pin_comment.dart' as _i9;
+import 'user_mood_pin.dart' as _i10;
+import 'video_post.dart' as _i11;
+import 'package:echomirror_server_server/src/generated/mood_pin.dart' as _i12;
+import 'package:echomirror_server_server/src/generated/video_post.dart' as _i13;
+import 'package:echomirror_server_server/src/generated/mood_pin_comment.dart'
+    as _i14;
+import 'package:echomirror_server_server/src/generated/mood_comment_notification.dart'
+    as _i15;
+import 'package:echomirror_server_server/src/generated/log_entry.dart' as _i16;
 export 'greeting.dart';
 export 'log_entry.dart';
+export 'mood_comment_notification.dart';
 export 'mood_pin.dart';
+export 'mood_pin_comment.dart';
+export 'user_mood_pin.dart';
 export 'video_post.dart';
 
 class Protocol extends _i1.SerializationManagerServer {
@@ -106,6 +116,219 @@ class Protocol extends _i1.SerializationManagerServer {
           type: 'btree',
           isUnique: true,
           isPrimary: true,
+        ),
+      ],
+      managed: true,
+    ),
+    _i2.TableDefinition(
+      name: 'mood_comment_notifications',
+      dartName: 'MoodCommentNotification',
+      schema: 'public',
+      module: 'echomirror_server',
+      columns: [
+        _i2.ColumnDefinition(
+          name: 'id',
+          columnType: _i2.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault:
+              'nextval(\'mood_comment_notifications_id_seq\'::regclass)',
+        ),
+        _i2.ColumnDefinition(
+          name: 'userId',
+          columnType: _i2.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _i2.ColumnDefinition(
+          name: 'moodPinId',
+          columnType: _i2.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _i2.ColumnDefinition(
+          name: 'commentId',
+          columnType: _i2.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _i2.ColumnDefinition(
+          name: 'commentText',
+          columnType: _i2.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _i2.ColumnDefinition(
+          name: 'sentiment',
+          columnType: _i2.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _i2.ColumnDefinition(
+          name: 'timestamp',
+          columnType: _i2.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+        ),
+        _i2.ColumnDefinition(
+          name: 'isRead',
+          columnType: _i2.ColumnType.boolean,
+          isNullable: false,
+          dartType: 'bool',
+        ),
+      ],
+      foreignKeys: [],
+      indexes: [
+        _i2.IndexDefinition(
+          indexName: 'mood_comment_notifications_pkey',
+          tableSpace: null,
+          elements: [
+            _i2.IndexElementDefinition(
+              type: _i2.IndexElementDefinitionType.column,
+              definition: 'id',
+            ),
+          ],
+          type: 'btree',
+          isUnique: true,
+          isPrimary: true,
+        ),
+        _i2.IndexDefinition(
+          indexName: 'mood_notification_user_idx',
+          tableSpace: null,
+          elements: [
+            _i2.IndexElementDefinition(
+              type: _i2.IndexElementDefinitionType.column,
+              definition: 'userId',
+            ),
+          ],
+          type: 'btree',
+          isUnique: false,
+          isPrimary: false,
+        ),
+        _i2.IndexDefinition(
+          indexName: 'mood_notification_unread_idx',
+          tableSpace: null,
+          elements: [
+            _i2.IndexElementDefinition(
+              type: _i2.IndexElementDefinitionType.column,
+              definition: 'userId',
+            ),
+            _i2.IndexElementDefinition(
+              type: _i2.IndexElementDefinitionType.column,
+              definition: 'isRead',
+            ),
+          ],
+          type: 'btree',
+          isUnique: false,
+          isPrimary: false,
+        ),
+        _i2.IndexDefinition(
+          indexName: 'mood_notification_timestamp_idx',
+          tableSpace: null,
+          elements: [
+            _i2.IndexElementDefinition(
+              type: _i2.IndexElementDefinitionType.column,
+              definition: 'timestamp',
+            ),
+          ],
+          type: 'btree',
+          isUnique: false,
+          isPrimary: false,
+        ),
+      ],
+      managed: true,
+    ),
+    _i2.TableDefinition(
+      name: 'mood_pin_comments',
+      dartName: 'MoodPinComment',
+      schema: 'public',
+      module: 'echomirror_server',
+      columns: [
+        _i2.ColumnDefinition(
+          name: 'id',
+          columnType: _i2.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'nextval(\'mood_pin_comments_id_seq\'::regclass)',
+        ),
+        _i2.ColumnDefinition(
+          name: 'moodPinId',
+          columnType: _i2.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _i2.ColumnDefinition(
+          name: 'userId',
+          columnType: _i2.ColumnType.bigint,
+          isNullable: true,
+          dartType: 'int?',
+        ),
+        _i2.ColumnDefinition(
+          name: 'text',
+          columnType: _i2.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _i2.ColumnDefinition(
+          name: 'timestamp',
+          columnType: _i2.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+        ),
+      ],
+      foreignKeys: [],
+      indexes: [
+        _i2.IndexDefinition(
+          indexName: 'mood_pin_comments_pkey',
+          tableSpace: null,
+          elements: [
+            _i2.IndexElementDefinition(
+              type: _i2.IndexElementDefinitionType.column,
+              definition: 'id',
+            ),
+          ],
+          type: 'btree',
+          isUnique: true,
+          isPrimary: true,
+        ),
+        _i2.IndexDefinition(
+          indexName: 'mood_pin_comment_mood_pin_idx',
+          tableSpace: null,
+          elements: [
+            _i2.IndexElementDefinition(
+              type: _i2.IndexElementDefinitionType.column,
+              definition: 'moodPinId',
+            ),
+          ],
+          type: 'btree',
+          isUnique: false,
+          isPrimary: false,
+        ),
+        _i2.IndexDefinition(
+          indexName: 'mood_pin_comment_user_idx',
+          tableSpace: null,
+          elements: [
+            _i2.IndexElementDefinition(
+              type: _i2.IndexElementDefinitionType.column,
+              definition: 'userId',
+            ),
+          ],
+          type: 'btree',
+          isUnique: false,
+          isPrimary: false,
+        ),
+        _i2.IndexDefinition(
+          indexName: 'mood_pin_comment_timestamp_idx',
+          tableSpace: null,
+          elements: [
+            _i2.IndexElementDefinition(
+              type: _i2.IndexElementDefinitionType.column,
+              definition: 'timestamp',
+            ),
+          ],
+          type: 'btree',
+          isUnique: false,
+          isPrimary: false,
         ),
       ],
       managed: true,
@@ -193,6 +416,99 @@ class Protocol extends _i1.SerializationManagerServer {
           ],
           type: 'btree',
           isUnique: false,
+          isPrimary: false,
+        ),
+      ],
+      managed: true,
+    ),
+    _i2.TableDefinition(
+      name: 'user_mood_pins',
+      dartName: 'UserMoodPin',
+      schema: 'public',
+      module: 'echomirror_server',
+      columns: [
+        _i2.ColumnDefinition(
+          name: 'id',
+          columnType: _i2.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'nextval(\'user_mood_pins_id_seq\'::regclass)',
+        ),
+        _i2.ColumnDefinition(
+          name: 'userId',
+          columnType: _i2.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _i2.ColumnDefinition(
+          name: 'moodPinId',
+          columnType: _i2.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+        ),
+        _i2.ColumnDefinition(
+          name: 'createdAt',
+          columnType: _i2.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+        ),
+      ],
+      foreignKeys: [],
+      indexes: [
+        _i2.IndexDefinition(
+          indexName: 'user_mood_pins_pkey',
+          tableSpace: null,
+          elements: [
+            _i2.IndexElementDefinition(
+              type: _i2.IndexElementDefinitionType.column,
+              definition: 'id',
+            ),
+          ],
+          type: 'btree',
+          isUnique: true,
+          isPrimary: true,
+        ),
+        _i2.IndexDefinition(
+          indexName: 'user_mood_pin_user_idx',
+          tableSpace: null,
+          elements: [
+            _i2.IndexElementDefinition(
+              type: _i2.IndexElementDefinitionType.column,
+              definition: 'userId',
+            ),
+          ],
+          type: 'btree',
+          isUnique: false,
+          isPrimary: false,
+        ),
+        _i2.IndexDefinition(
+          indexName: 'user_mood_pin_mood_pin_idx',
+          tableSpace: null,
+          elements: [
+            _i2.IndexElementDefinition(
+              type: _i2.IndexElementDefinitionType.column,
+              definition: 'moodPinId',
+            ),
+          ],
+          type: 'btree',
+          isUnique: false,
+          isPrimary: false,
+        ),
+        _i2.IndexDefinition(
+          indexName: 'user_mood_pin_unique_idx',
+          tableSpace: null,
+          elements: [
+            _i2.IndexElementDefinition(
+              type: _i2.IndexElementDefinitionType.column,
+              definition: 'userId',
+            ),
+            _i2.IndexElementDefinition(
+              type: _i2.IndexElementDefinitionType.column,
+              definition: 'moodPinId',
+            ),
+          ],
+          type: 'btree',
+          isUnique: true,
           isPrimary: false,
         ),
       ],
@@ -318,11 +634,20 @@ class Protocol extends _i1.SerializationManagerServer {
     if (t == _i6.LogEntry) {
       return _i6.LogEntry.fromJson(data) as T;
     }
-    if (t == _i7.MoodPin) {
-      return _i7.MoodPin.fromJson(data) as T;
+    if (t == _i7.MoodCommentNotification) {
+      return _i7.MoodCommentNotification.fromJson(data) as T;
     }
-    if (t == _i8.VideoPost) {
-      return _i8.VideoPost.fromJson(data) as T;
+    if (t == _i8.MoodPin) {
+      return _i8.MoodPin.fromJson(data) as T;
+    }
+    if (t == _i9.MoodPinComment) {
+      return _i9.MoodPinComment.fromJson(data) as T;
+    }
+    if (t == _i10.UserMoodPin) {
+      return _i10.UserMoodPin.fromJson(data) as T;
+    }
+    if (t == _i11.VideoPost) {
+      return _i11.VideoPost.fromJson(data) as T;
     }
     if (t == _i1.getType<_i5.Greeting?>()) {
       return (data != null ? _i5.Greeting.fromJson(data) : null) as T;
@@ -330,21 +655,31 @@ class Protocol extends _i1.SerializationManagerServer {
     if (t == _i1.getType<_i6.LogEntry?>()) {
       return (data != null ? _i6.LogEntry.fromJson(data) : null) as T;
     }
-    if (t == _i1.getType<_i7.MoodPin?>()) {
-      return (data != null ? _i7.MoodPin.fromJson(data) : null) as T;
+    if (t == _i1.getType<_i7.MoodCommentNotification?>()) {
+      return (data != null ? _i7.MoodCommentNotification.fromJson(data) : null)
+          as T;
     }
-    if (t == _i1.getType<_i8.VideoPost?>()) {
-      return (data != null ? _i8.VideoPost.fromJson(data) : null) as T;
+    if (t == _i1.getType<_i8.MoodPin?>()) {
+      return (data != null ? _i8.MoodPin.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i9.MoodPinComment?>()) {
+      return (data != null ? _i9.MoodPinComment.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i10.UserMoodPin?>()) {
+      return (data != null ? _i10.UserMoodPin.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i11.VideoPost?>()) {
+      return (data != null ? _i11.VideoPost.fromJson(data) : null) as T;
     }
     if (t == List<String>) {
       return (data as List).map((e) => deserialize<String>(e)).toList() as T;
     }
-    if (t == List<_i9.MoodPin>) {
-      return (data as List).map((e) => deserialize<_i9.MoodPin>(e)).toList()
+    if (t == List<_i12.MoodPin>) {
+      return (data as List).map((e) => deserialize<_i12.MoodPin>(e)).toList()
           as T;
     }
-    if (t == List<_i10.VideoPost>) {
-      return (data as List).map((e) => deserialize<_i10.VideoPost>(e)).toList()
+    if (t == List<_i13.VideoPost>) {
+      return (data as List).map((e) => deserialize<_i13.VideoPost>(e)).toList()
           as T;
     }
     if (t == Map<String, int>) {
@@ -353,11 +688,23 @@ class Protocol extends _i1.SerializationManagerServer {
           )
           as T;
     }
+    if (t == List<_i14.MoodPinComment>) {
+      return (data as List)
+              .map((e) => deserialize<_i14.MoodPinComment>(e))
+              .toList()
+          as T;
+    }
+    if (t == List<_i15.MoodCommentNotification>) {
+      return (data as List)
+              .map((e) => deserialize<_i15.MoodCommentNotification>(e))
+              .toList()
+          as T;
+    }
     if (t == List<String>) {
       return (data as List).map((e) => deserialize<String>(e)).toList() as T;
     }
-    if (t == List<_i11.LogEntry>) {
-      return (data as List).map((e) => deserialize<_i11.LogEntry>(e)).toList()
+    if (t == List<_i16.LogEntry>) {
+      return (data as List).map((e) => deserialize<_i16.LogEntry>(e)).toList()
           as T;
     }
     try {
@@ -376,8 +723,11 @@ class Protocol extends _i1.SerializationManagerServer {
     return switch (type) {
       _i5.Greeting => 'Greeting',
       _i6.LogEntry => 'LogEntry',
-      _i7.MoodPin => 'MoodPin',
-      _i8.VideoPost => 'VideoPost',
+      _i7.MoodCommentNotification => 'MoodCommentNotification',
+      _i8.MoodPin => 'MoodPin',
+      _i9.MoodPinComment => 'MoodPinComment',
+      _i10.UserMoodPin => 'UserMoodPin',
+      _i11.VideoPost => 'VideoPost',
       _ => null,
     };
   }
@@ -399,9 +749,15 @@ class Protocol extends _i1.SerializationManagerServer {
         return 'Greeting';
       case _i6.LogEntry():
         return 'LogEntry';
-      case _i7.MoodPin():
+      case _i7.MoodCommentNotification():
+        return 'MoodCommentNotification';
+      case _i8.MoodPin():
         return 'MoodPin';
-      case _i8.VideoPost():
+      case _i9.MoodPinComment():
+        return 'MoodPinComment';
+      case _i10.UserMoodPin():
+        return 'UserMoodPin';
+      case _i11.VideoPost():
         return 'VideoPost';
     }
     className = _i2.Protocol().getClassNameForObject(data);
@@ -416,7 +772,7 @@ class Protocol extends _i1.SerializationManagerServer {
     if (className != null) {
       return 'serverpod_auth_core.$className';
     }
-    if (data is List<_i9.MoodPin>) {
+    if (data is List<_i12.MoodPin>) {
       return 'List<MoodPin>';
     }
     return null;
@@ -434,11 +790,20 @@ class Protocol extends _i1.SerializationManagerServer {
     if (dataClassName == 'LogEntry') {
       return deserialize<_i6.LogEntry>(data['data']);
     }
+    if (dataClassName == 'MoodCommentNotification') {
+      return deserialize<_i7.MoodCommentNotification>(data['data']);
+    }
     if (dataClassName == 'MoodPin') {
-      return deserialize<_i7.MoodPin>(data['data']);
+      return deserialize<_i8.MoodPin>(data['data']);
+    }
+    if (dataClassName == 'MoodPinComment') {
+      return deserialize<_i9.MoodPinComment>(data['data']);
+    }
+    if (dataClassName == 'UserMoodPin') {
+      return deserialize<_i10.UserMoodPin>(data['data']);
     }
     if (dataClassName == 'VideoPost') {
-      return deserialize<_i8.VideoPost>(data['data']);
+      return deserialize<_i11.VideoPost>(data['data']);
     }
     if (dataClassName.startsWith('serverpod.')) {
       data['className'] = dataClassName.substring(10);
@@ -453,7 +818,7 @@ class Protocol extends _i1.SerializationManagerServer {
       return _i4.Protocol().deserializeByClassName(data);
     }
     if (dataClassName == 'List<MoodPin>') {
-      return deserialize<List<_i9.MoodPin>>(data['data']);
+      return deserialize<List<_i12.MoodPin>>(data['data']);
     }
     return super.deserializeByClassName(data);
   }
@@ -481,10 +846,16 @@ class Protocol extends _i1.SerializationManagerServer {
     switch (t) {
       case _i6.LogEntry:
         return _i6.LogEntry.t;
-      case _i7.MoodPin:
-        return _i7.MoodPin.t;
-      case _i8.VideoPost:
-        return _i8.VideoPost.t;
+      case _i7.MoodCommentNotification:
+        return _i7.MoodCommentNotification.t;
+      case _i8.MoodPin:
+        return _i8.MoodPin.t;
+      case _i9.MoodPinComment:
+        return _i9.MoodPinComment.t;
+      case _i10.UserMoodPin:
+        return _i10.UserMoodPin.t;
+      case _i11.VideoPost:
+        return _i11.VideoPost.t;
     }
     return null;
   }

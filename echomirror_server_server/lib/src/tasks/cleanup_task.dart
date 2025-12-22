@@ -39,15 +39,50 @@ class CleanupTask extends FutureCall {
     try {
       final now = DateTime.now();
       int deletedPins = 0;
+      int deletedComments = 0;
+      int deletedUserPins = 0;
+      int deletedNotifications = 0;
       int deletedVideos = 0;
       
-      // Delete expired mood pins
+      // Delete expired mood pins and related data
       final expiredPins = await MoodPin.db.find(
         session,
         where: (t) => t.expiresAt < now,
       );
       
       for (final pin in expiredPins) {
+        if (pin.id != null) {
+          // Delete related comments
+          final comments = await MoodPinComment.db.find(
+            session,
+            where: (t) => t.moodPinId.equals(pin.id!),
+          );
+          for (final comment in comments) {
+            await MoodPinComment.db.deleteRow(session, comment);
+            deletedComments++;
+          }
+          
+          // Delete related user mood pins
+          final userPins = await UserMoodPin.db.find(
+            session,
+            where: (t) => t.moodPinId.equals(pin.id!),
+          );
+          for (final userPin in userPins) {
+            await UserMoodPin.db.deleteRow(session, userPin);
+            deletedUserPins++;
+          }
+          
+          // Delete related notifications
+          final notifications = await MoodCommentNotification.db.find(
+            session,
+            where: (t) => t.moodPinId.equals(pin.id!),
+          );
+          for (final notification in notifications) {
+            await MoodCommentNotification.db.deleteRow(session, notification);
+            deletedNotifications++;
+          }
+        }
+        
         await MoodPin.db.deleteRow(session, pin);
         deletedPins++;
       }
@@ -81,7 +116,9 @@ class CleanupTask extends FutureCall {
       }
       
       session.log(
-        'Cleanup completed: $deletedPins mood pins and $deletedVideos videos deleted',
+        'Cleanup completed: $deletedPins mood pins, $deletedComments comments, '
+        '$deletedUserPins user pins, $deletedNotifications notifications, '
+        'and $deletedVideos videos deleted',
       );
     } catch (e) {
       session.log('Error in cleanup task: $e');
