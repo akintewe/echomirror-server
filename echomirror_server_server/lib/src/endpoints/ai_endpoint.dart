@@ -63,26 +63,62 @@ class AiEndpoint extends Endpoint {
     }
   }
 
-  /// Serialize logs into a clean text summary
+  /// Serialize logs into a detailed text summary for Gemini to reference
   String _serializeLogs(List<LogEntry> logs) {
     if (logs.isEmpty) {
       return 'No logs available yet.';
     }
 
     final buffer = StringBuffer();
-    buffer.writeln('Recent Daily Logs:');
+    buffer.writeln('=== DETAILED LOG ENTRIES (Reference these specifically in your responses) ===');
+    buffer.writeln('Total logs: ${logs.length}');
     buffer.writeln('');
 
+    // Calculate patterns for context
+    final moods = logs.where((l) => l.mood != null).map((l) => l.mood!).toList();
+    final allHabits = <String>{};
+    final notesWithContent = <String>[];
+
     for (final log in logs) {
-      buffer.writeln('Date: ${log.date.toIso8601String().split('T')[0]}');
+      allHabits.addAll(log.habits);
+      if (log.notes != null && log.notes!.trim().isNotEmpty) {
+        notesWithContent.add(log.notes!);
+      }
+    }
+
+    if (moods.isNotEmpty) {
+      final avgMood = moods.reduce((a, b) => a + b) / moods.length;
+      buffer.writeln('MOOD PATTERNS:');
+      buffer.writeln('  - Average mood: ${avgMood.toStringAsFixed(1)}/5');
+      buffer.writeln('  - Mood range: ${moods.reduce((a, b) => a < b ? a : b)}-${moods.reduce((a, b) => a > b ? a : b)}');
+      buffer.writeln('  - Total mood entries: ${moods.length}');
+      buffer.writeln('');
+    }
+
+    if (allHabits.isNotEmpty) {
+      buffer.writeln('HABITS TRACKED:');
+      for (final habit in allHabits) {
+        final count = logs.where((l) => l.habits.contains(habit)).length;
+        buffer.writeln('  - $habit (appears in $count logs)');
+      }
+      buffer.writeln('');
+    }
+
+    buffer.writeln('INDIVIDUAL LOG ENTRIES (Reference these by date in your responses):');
+    buffer.writeln('');
+
+    for (var i = 0; i < logs.length; i++) {
+      final log = logs[i];
+      final dateStr = log.date.toIso8601String().split('T')[0];
+      buffer.writeln('Log ${i + 1} - Date: $dateStr');
       if (log.mood != null) {
-        buffer.writeln('Mood: ${log.mood}/5');
+        buffer.writeln('  Mood: ${log.mood}/5');
       }
       if (log.habits.isNotEmpty) {
-        buffer.writeln('Habits: ${log.habits.join(", ")}');
+        buffer.writeln('  Habits: ${log.habits.join(", ")}');
       }
       if (log.notes != null && log.notes!.isNotEmpty) {
-        buffer.writeln('Notes: ${log.notes}');
+        buffer.writeln('  Notes: "${log.notes}"');
       }
       buffer.writeln('');
     }
@@ -93,22 +129,48 @@ class AiEndpoint extends Endpoint {
   /// Build the prompt for Gemini
   String _buildPrompt(String logSummary) {
     return '''
-You are an empathetic AI assistant analyzing daily mood and habit logs. Based on the following logs, provide insights in STRICT JSON format.
+You are an empathetic AI assistant analyzing daily mood and habit logs. Based on the following logs, provide DETAILED, PERSONALIZED insights in STRICT JSON format.
 
 User's Recent Logs:
 $logSummary
 
-Instructions:
-1. Detect patterns in the logs (mood trends, habit consistency, notes themes)
-2. Predict a realistic 1-month outcome (positive or negative, but realistic and encouraging)
-3. Suggest 1-3 actionable, fun habit tweaks (be specific and motivating)
-4. Write a short, empathetic motivational letter from "future me" in first person (100-150 words, warm and personal)
+CRITICAL REQUIREMENTS - You MUST follow these exactly:
+
+1. PREDICTION (1-Month Forecast):
+   - MUST be at least 200 characters long
+   - MUST reference SPECIFIC log entries using phrases like:
+     * "I saw you logged [specific habit] on [date]"
+     * "I noticed your mood was [X]/5 on [date]"
+     * "Your logs show you've been tracking [habit] [X] times"
+     * "You've been consistently [specific behavior]"
+   - Mention ACTUAL dates, moods, habits, or notes from the logs above
+   - Be specific and detailed - avoid generic phrases like "Based on your recent logs" without specifics
+   - Example: "I saw you've been consistently logging meditation every morning for the past week, and your mood scores have improved from 3/5 to 4/5. Your notes mention feeling more focused. If you continue this pattern of morning meditation, in one month you'll likely see even more stability in your mood and potentially develop this into a strong daily routine that supports your overall well-being."
+
+2. SUGGESTIONS (2-3 items):
+   - Each suggestion MUST be at least 30 characters
+   - MUST be context-aware based on ACTUAL patterns in the logs
+   - Reference specific habits the user is tracking
+   - Be actionable and specific, not generic
+   - Example: "Since you've been logging meditation 5 times this week, try pairing it with your morning coffee to create a stronger habit chain."
+
+3. FUTURE LETTER (Message from Future Self):
+   - MUST be at least 300 characters long
+   - MUST feel personal and reference SPECIFIC moments from the logs
+   - Use phrases like:
+     * "Remember when you logged [X] on [date]"
+     * "I saw you were working on [specific habit]"
+     * "That day when your mood was [X]/5 but you still [did Y]"
+   - Reference specific dates, moods, habits, or notes mentioned in the logs
+   - Write in first person as the future self
+   - Avoid generic motivational phrases - be specific and detailed
+   - Example: "Hey! It's me, your future self, writing to you from one month ahead. I remember when you logged that tough day on January 15th where your mood was 2/5, but you still did your exercise habit even though you didn't feel like it. That consistency paid off - look at you now! I saw in your logs that you've been tracking meditation for 8 days straight, and your notes from last week mentioned feeling 'more present.' That's exactly what I needed to see. The future you is grateful for the present you's consistency, especially on those hard days. Keep going!"
 
 CRITICAL: You MUST respond with ONLY valid JSON in this exact format (no markdown, no code blocks, just pure JSON):
 {
-  "prediction": "Your prediction text here (2-3 sentences)",
-  "suggestions": ["Suggestion 1", "Suggestion 2", "Suggestion 3"],
-  "futureLetter": "Your motivational letter here in first person, 100-150 words"
+  "prediction": "Your detailed prediction here (minimum 200 chars, with specific log references)",
+  "suggestions": ["Detailed suggestion 1 (min 30 chars)", "Detailed suggestion 2 (min 30 chars)", "Detailed suggestion 3 (min 30 chars)"],
+  "futureLetter": "Your detailed personal letter here (minimum 300 chars, referencing specific log moments)"
 }
 
 Do not include any text before or after the JSON. Only return the JSON object.
