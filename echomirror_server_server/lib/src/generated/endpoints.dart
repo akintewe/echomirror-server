@@ -471,6 +471,31 @@ class Endpoints extends _i1.EndpointDispatch {
                     params['notificationId'],
                   ),
         ),
+        'generateClusterEncouragement': _i1.MethodConnector(
+          name: 'generateClusterEncouragement',
+          params: {
+            'sentiment': _i1.ParameterDescription(
+              name: 'sentiment',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+            'nearbyCount': _i1.ParameterDescription(
+              name: 'nearbyCount',
+              type: _i1.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['global'] as _i4.GlobalEndpoint)
+                  .generateClusterEncouragement(
+                    session,
+                    params['sentiment'],
+                    params['nearbyCount'],
+                  ),
+        ),
         'streamMoodPins': _i1.MethodStreamConnector(
           name: 'streamMoodPins',
           params: {},

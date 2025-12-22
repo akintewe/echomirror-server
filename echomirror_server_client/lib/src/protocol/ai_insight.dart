@@ -20,6 +20,8 @@ abstract class AiInsight implements _i1.SerializableModel {
     required this.futureLetter,
     required this.generatedAt,
     this.stressLevel,
+    this.calmingMessage,
+    this.musicRecommendations,
   });
 
   factory AiInsight({
@@ -28,6 +30,8 @@ abstract class AiInsight implements _i1.SerializableModel {
     required String futureLetter,
     required DateTime generatedAt,
     int? stressLevel,
+    String? calmingMessage,
+    List<String>? musicRecommendations,
   }) = _AiInsightImpl;
 
   factory AiInsight.fromJson(Map<String, dynamic> jsonSerialization) {
@@ -41,6 +45,12 @@ abstract class AiInsight implements _i1.SerializableModel {
         jsonSerialization['generatedAt'],
       ),
       stressLevel: jsonSerialization['stressLevel'] as int?,
+      calmingMessage: jsonSerialization['calmingMessage'] as String?,
+      musicRecommendations: jsonSerialization['musicRecommendations'] == null
+          ? null
+          : _i2.Protocol().deserialize<List<String>>(
+              jsonSerialization['musicRecommendations'],
+            ),
     );
   }
 
@@ -60,6 +70,12 @@ abstract class AiInsight implements _i1.SerializableModel {
   /// Based on patterns like excessive working without rest/sleep
   int? stressLevel;
 
+  /// Personalized calming message from future self for stress detection
+  String? calmingMessage;
+
+  /// Music recommendations with vibe descriptions
+  List<String>? musicRecommendations;
+
   /// Returns a shallow copy of this [AiInsight]
   /// with some or all fields replaced by the given arguments.
   @_i1.useResult
@@ -69,6 +85,8 @@ abstract class AiInsight implements _i1.SerializableModel {
     String? futureLetter,
     DateTime? generatedAt,
     int? stressLevel,
+    String? calmingMessage,
+    List<String>? musicRecommendations,
   });
   @override
   Map<String, dynamic> toJson() {
@@ -79,6 +97,9 @@ abstract class AiInsight implements _i1.SerializableModel {
       'futureLetter': futureLetter,
       'generatedAt': generatedAt.toJson(),
       if (stressLevel != null) 'stressLevel': stressLevel,
+      if (calmingMessage != null) 'calmingMessage': calmingMessage,
+      if (musicRecommendations != null)
+        'musicRecommendations': musicRecommendations?.toJson(),
     };
   }
 
@@ -97,12 +118,16 @@ class _AiInsightImpl extends AiInsight {
     required String futureLetter,
     required DateTime generatedAt,
     int? stressLevel,
+    String? calmingMessage,
+    List<String>? musicRecommendations,
   }) : super._(
          prediction: prediction,
          suggestions: suggestions,
          futureLetter: futureLetter,
          generatedAt: generatedAt,
          stressLevel: stressLevel,
+         calmingMessage: calmingMessage,
+         musicRecommendations: musicRecommendations,
        );
 
   /// Returns a shallow copy of this [AiInsight]
@@ -115,6 +140,8 @@ class _AiInsightImpl extends AiInsight {
     String? futureLetter,
     DateTime? generatedAt,
     Object? stressLevel = _Undefined,
+    Object? calmingMessage = _Undefined,
+    Object? musicRecommendations = _Undefined,
   }) {
     return AiInsight(
       prediction: prediction ?? this.prediction,
@@ -122,6 +149,12 @@ class _AiInsightImpl extends AiInsight {
       futureLetter: futureLetter ?? this.futureLetter,
       generatedAt: generatedAt ?? this.generatedAt,
       stressLevel: stressLevel is int? ? stressLevel : this.stressLevel,
+      calmingMessage: calmingMessage is String?
+          ? calmingMessage
+          : this.calmingMessage,
+      musicRecommendations: musicRecommendations is List<String>?
+          ? musicRecommendations
+          : this.musicRecommendations?.map((e0) => e0).toList(),
     );
   }
 }

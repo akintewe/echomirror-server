@@ -355,6 +355,21 @@ class EndpointGlobal extends _i1.EndpointRef {
         'deleteNotification',
         {'notificationId': notificationId},
       );
+
+  /// Generate cluster encouragement message for Global Mirror mood clusters
+  ///
+  /// Creates a short, supportive message when users tap on mood clusters
+  _i2.Future<String> generateClusterEncouragement(
+    String sentiment,
+    int nearbyCount,
+  ) => caller.callServerEndpoint<String>(
+    'global',
+    'generateClusterEncouragement',
+    {
+      'sentiment': sentiment,
+      'nearbyCount': nearbyCount,
+    },
+  );
 }
 
 /// By extending [RefreshJwtTokensEndpoint], the JWT token refresh endpoint

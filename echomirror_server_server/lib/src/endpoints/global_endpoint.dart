@@ -1,5 +1,7 @@
 import 'dart:async';
+import 'dart:io';
 import 'dart:typed_data';
+import 'package:google_generative_ai/google_generative_ai.dart';
 import 'package:serverpod/serverpod.dart';
 import '../generated/protocol.dart';
 
@@ -312,6 +314,54 @@ class GlobalEndpoint extends Endpoint {
     } catch (e) {
       session.log('Error deleting notification: $e');
       return false;
+    }
+  }
+
+  /// Generate cluster encouragement message for Global Mirror mood clusters
+  /// 
+  /// Creates a short, supportive message when users tap on mood clusters
+  Future<String> generateClusterEncouragement(
+    Session session,
+    String sentiment,
+    int nearbyCount,
+  ) async {
+    try {
+      final apiKey = Platform.environment['GEMINI_API_KEY'];
+      
+      if (apiKey == null || apiKey.isEmpty) {
+        session.log('[GlobalEndpoint] GEMINI_API_KEY not found, using fallback message');
+        return 'Others nearby are feeling similar—many found short walks or deep breathing helped today.';
+      }
+
+      final model = GenerativeModel(
+        model: 'gemini-2.0-flash-exp',
+        apiKey: apiKey,
+      );
+
+      final prompt = '''
+You are the collective voice of others nearby who are feeling $sentiment.
+Generate a short, encouraging message (30-50 words) that:
+- Acknowledges shared feelings in a warm, supportive way
+- Mentions what helped others (walks, breathing, etc.)
+- Feels supportive and non-intrusive
+- Speaks as a collective "we" or "others nearby"
+- Avoids being preachy or overly optimistic
+
+Example: "Others nearby are feeling similar—many found short walks or deep breathing helped today. You're not alone in this."
+
+Respond with ONLY the message text, no JSON, no quotes, just the message.
+''';
+
+      final response = await model.generateContent([Content.text(prompt)]);
+      final message = response.text?.trim() ?? 
+          'Others nearby are feeling similar—many found short walks or deep breathing helped today.';
+
+      session.log('[GlobalEndpoint] Generated cluster encouragement: $message');
+      return message;
+    } catch (e) {
+      session.log('[GlobalEndpoint] Error generating cluster encouragement: $e');
+      // Fallback message
+      return 'Others nearby are feeling similar—many found short walks or deep breathing helped today.';
     }
   }
 }

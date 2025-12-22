@@ -838,6 +838,41 @@ class _GlobalEndpoint {
       }
     });
   }
+
+  _i3.Future<String> generateClusterEncouragement(
+    _i1.TestSessionBuilder sessionBuilder,
+    String sentiment,
+    int nearbyCount,
+  ) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'global',
+            method: 'generateClusterEncouragement',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'global',
+          methodName: 'generateClusterEncouragement',
+          parameters: _i1.testObjectToJson({
+            'sentiment': sentiment,
+            'nearbyCount': nearbyCount,
+          }),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _i3.Future<String>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
 }
 
 class _JwtRefreshEndpoint {

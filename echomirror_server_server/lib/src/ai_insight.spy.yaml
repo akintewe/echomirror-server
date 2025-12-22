@@ -15,4 +15,8 @@ fields:
   ### Stress level detected (0-5, where 0=no stress, 5=high stress)
   ### Based on patterns like excessive working without rest/sleep
   stressLevel: int?
+  ### Personalized calming message from future self for stress detection
+  calmingMessage: String?
+  ### Music recommendations with vibe descriptions
+  musicRecommendations: List<String>?
 
