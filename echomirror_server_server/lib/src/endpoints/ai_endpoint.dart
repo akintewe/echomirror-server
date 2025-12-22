@@ -164,22 +164,30 @@ CRITICAL REQUIREMENTS - You MUST follow these exactly:
    - Example: "Since you've been logging meditation 5 times this week, try pairing it with your morning coffee to create a stronger habit chain."
 
 3. FUTURE LETTER (Message from Future Self):
-   - MUST be at least 250 characters long (preferably 300+ for better detail)
-   - MUST feel personal and reference SPECIFIC moments from the logs
-   - Use phrases like:
-     * "Remember when you logged [X] on [date]"
-     * "I saw you were working on [specific habit]"
-     * "That day when your mood was [X]/5 but you still [did Y]"
-   - Reference specific dates, moods, habits, or notes mentioned in the logs
-   - Write in first person as the future self
-   - Avoid generic motivational phrases - be specific and detailed
-   - Example: "Hey! It's me, your future self, writing to you from one month ahead. I remember when you logged that tough day on January 15th where your mood was 2/5, but you still did your exercise habit even though you didn't feel like it. That consistency paid off - look at you now! I saw in your logs that you've been tracking meditation for 8 days straight, and your notes from last week mentioned feeling 'more present.' That's exactly what I needed to see. The future you is grateful for the present you's consistency, especially on those hard days. Keep going!"
+   - MUST be at least 300 characters long (400+ is better for truly personal letters)
+   - CRITICAL: You MUST reference AT LEAST 2-3 SPECIFIC log entries with actual dates, moods, habits, or notes
+   - FORBIDDEN generic phrases - DO NOT use:
+     * "I'm proud of the small steps you're taking" (too generic)
+     * "Those moments you're logging? They're adding up" (vague)
+     * "Keep trusting the process" (generic motivational)
+     * "You've got this" (cliché)
+     * "Keep showing up for yourself" (generic)
+     * "The future you is grateful" (vague)
+   - REQUIRED: Use specific phrases like:
+     * "I remember when you logged [specific habit] on [actual date from logs]"
+     * "That day on [date] when your mood was [X]/5 and you wrote '[actual note excerpt]'"
+     * "I saw you logged [habit] on [date1], [date2], and [date3] - that's [X] days in a row!"
+     * "Your note on [date] said '[quote actual note text]' - I remember that moment"
+   - MUST mention at least 2-3 specific dates, habits, moods, or note excerpts from the logs above
+   - Write in first person as the future self, but make it feel like a real memory
+   - Example GOOD letter: "Hey! It's me, your future self. I remember December 22nd when you logged mood 5/5 with habits 'working, eating, walking' and your note said 'I was able to work and walk today.' That was a great day! And then on December 19th, you had a tough day - mood 2/5, you logged 'sleeping, social media' and wrote 'I slept today, even in the afternoon, and I am currently wor...' But you still logged it, which shows resilience. I also noticed you've been consistently logging 'working' and 'debugging' habits. That persistence is paying off now - look where we are! The specific moments matter, not just the patterns."
+   - Example BAD letter (DO NOT write like this): "Hey there! It's me, your future self. I want you to know how proud I am of the small steps you're taking every day. Those moments you're logging? They're adding up to something beautiful. Keep trusting the process, keep showing up for yourself. You've got this!" (This is TOO GENERIC - no specific dates, habits, or notes mentioned)
 
 CRITICAL: You MUST respond with ONLY valid JSON in this exact format (no markdown, no code blocks, just pure JSON):
 {
-  "prediction": "Your detailed prediction here (minimum 200 chars, with specific log references)",
+  "prediction": "Your detailed prediction here (minimum 180 chars, with specific log references)",
   "suggestions": ["Detailed suggestion 1 (min 30 chars)", "Detailed suggestion 2 (min 30 chars)", "Detailed suggestion 3 (min 30 chars)"],
-  "futureLetter": "Your detailed personal letter here (minimum 300 chars, referencing specific log moments)"
+  "futureLetter": "Your detailed personal letter here (minimum 300 chars, MUST reference 2-3 specific log entries with dates/habits/notes, NO generic phrases)"
 }
 
 Do not include any text before or after the JSON. Only return the JSON object.
