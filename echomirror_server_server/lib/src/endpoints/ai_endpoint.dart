@@ -146,7 +146,7 @@ $logSummary
 CRITICAL REQUIREMENTS - You MUST follow these exactly:
 
 1. PREDICTION (1-Month Forecast):
-   - MUST be at least 200 characters long
+   - MUST be at least 180 characters long (preferably 200+ for better detail)
    - MUST reference SPECIFIC log entries using phrases like:
      * "I saw you logged [specific habit] on [date]"
      * "I noticed your mood was [X]/5 on [date]"
@@ -164,7 +164,7 @@ CRITICAL REQUIREMENTS - You MUST follow these exactly:
    - Example: "Since you've been logging meditation 5 times this week, try pairing it with your morning coffee to create a stronger habit chain."
 
 3. FUTURE LETTER (Message from Future Self):
-   - MUST be at least 300 characters long
+   - MUST be at least 250 characters long (preferably 300+ for better detail)
    - MUST feel personal and reference SPECIFIC moments from the logs
    - Use phrases like:
      * "Remember when you logged [X] on [date]"
