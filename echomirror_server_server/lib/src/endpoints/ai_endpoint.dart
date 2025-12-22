@@ -183,11 +183,26 @@ CRITICAL REQUIREMENTS - You MUST follow these exactly:
    - Example GOOD letter: "Hey! It's me, your future self. I remember December 22nd when you logged mood 5/5 with habits 'working, eating, walking' and your note said 'I was able to work and walk today.' That was a great day! And then on December 19th, you had a tough day - mood 2/5, you logged 'sleeping, social media' and wrote 'I slept today, even in the afternoon, and I am currently wor...' But you still logged it, which shows resilience. I also noticed you've been consistently logging 'working' and 'debugging' habits. That persistence is paying off now - look where we are! The specific moments matter, not just the patterns."
    - Example BAD letter (DO NOT write like this): "Hey there! It's me, your future self. I want you to know how proud I am of the small steps you're taking every day. Those moments you're logging? They're adding up to something beautiful. Keep trusting the process, keep showing up for yourself. You've got this!" (This is TOO GENERIC - no specific dates, habits, or notes mentioned)
 
+4. STRESS DETECTION (Analyze stress patterns):
+   - Analyze the logs for stress indicators:
+     * Excessive "working", "worked", "debugging" habits without "sleep", "rest", "relaxation"
+     * Low mood scores (1-2/5) combined with work-heavy habits
+     * Notes mentioning stress, tired, exhausted, overwhelmed
+     * Multiple consecutive days of work without rest activities
+   - Return stressLevel as integer 0-5:
+     * 0 = No stress detected (good balance of work/rest)
+     * 1-2 = Low stress (some work but adequate rest)
+     * 3 = Moderate stress (working a lot, limited rest)
+     * 4 = High stress (excessive work, minimal rest, low mood)
+     * 5 = Very high stress (work overload, no rest, very low mood, stress in notes)
+   - Be accurate - only flag stress if patterns clearly indicate it
+
 CRITICAL: You MUST respond with ONLY valid JSON in this exact format (no markdown, no code blocks, just pure JSON):
 {
   "prediction": "Your detailed prediction here (minimum 180 chars, with specific log references)",
   "suggestions": ["Detailed suggestion 1 (min 30 chars)", "Detailed suggestion 2 (min 30 chars)", "Detailed suggestion 3 (min 30 chars)"],
-  "futureLetter": "Your detailed personal letter here (minimum 300 chars, MUST reference 2-3 specific log entries with dates/habits/notes, NO generic phrases)"
+  "futureLetter": "Your detailed personal letter here (minimum 300 chars, MUST reference 2-3 specific log entries with dates/habits/notes, NO generic phrases)",
+  "stressLevel": 0
 }
 
 Do not include any text before or after the JSON. Only return the JSON object.
@@ -222,6 +237,7 @@ Do not include any text before or after the JSON. Only return the JSON object.
             [],
         futureLetter: json['futureLetter'] as String? ?? 'No letter available.',
         generatedAt: DateTime.now(),
+        stressLevel: json['stressLevel'] as int?,
       );
     } catch (e) {
       session.log('[AiEndpoint] Error parsing response: $e');
@@ -252,6 +268,7 @@ Do not include any text before or after the JSON. Only return the JSON object.
           'You\'ve got this, and I\'m here cheering you on every step of the way. '
           'The future you is grateful for the present you\'s consistency. Keep going!',
       generatedAt: DateTime.now(),
+      stressLevel: 0,
     );
   }
 }

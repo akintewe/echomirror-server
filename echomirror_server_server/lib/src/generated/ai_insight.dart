@@ -20,6 +20,7 @@ abstract class AiInsight
     required this.suggestions,
     required this.futureLetter,
     required this.generatedAt,
+    this.stressLevel,
   });
 
   factory AiInsight({
@@ -27,6 +28,7 @@ abstract class AiInsight
     required List<String> suggestions,
     required String futureLetter,
     required DateTime generatedAt,
+    int? stressLevel,
   }) = _AiInsightImpl;
 
   factory AiInsight.fromJson(Map<String, dynamic> jsonSerialization) {
@@ -39,6 +41,7 @@ abstract class AiInsight
       generatedAt: _i1.DateTimeJsonExtension.fromJson(
         jsonSerialization['generatedAt'],
       ),
+      stressLevel: jsonSerialization['stressLevel'] as int?,
     );
   }
 
@@ -54,6 +57,10 @@ abstract class AiInsight
   /// When this insight was generated
   DateTime generatedAt;
 
+  /// Stress level detected (0-5, where 0=no stress, 5=high stress)
+  /// Based on patterns like excessive working without rest/sleep
+  int? stressLevel;
+
   /// Returns a shallow copy of this [AiInsight]
   /// with some or all fields replaced by the given arguments.
   @_i1.useResult
@@ -62,6 +69,7 @@ abstract class AiInsight
     List<String>? suggestions,
     String? futureLetter,
     DateTime? generatedAt,
+    int? stressLevel,
   });
   @override
   Map<String, dynamic> toJson() {
@@ -71,6 +79,7 @@ abstract class AiInsight
       'suggestions': suggestions.toJson(),
       'futureLetter': futureLetter,
       'generatedAt': generatedAt.toJson(),
+      if (stressLevel != null) 'stressLevel': stressLevel,
     };
   }
 
@@ -82,6 +91,7 @@ abstract class AiInsight
       'suggestions': suggestions.toJson(),
       'futureLetter': futureLetter,
       'generatedAt': generatedAt.toJson(),
+      if (stressLevel != null) 'stressLevel': stressLevel,
     };
   }
 
@@ -91,17 +101,21 @@ abstract class AiInsight
   }
 }
 
+class _Undefined {}
+
 class _AiInsightImpl extends AiInsight {
   _AiInsightImpl({
     required String prediction,
     required List<String> suggestions,
     required String futureLetter,
     required DateTime generatedAt,
+    int? stressLevel,
   }) : super._(
          prediction: prediction,
          suggestions: suggestions,
          futureLetter: futureLetter,
          generatedAt: generatedAt,
+         stressLevel: stressLevel,
        );
 
   /// Returns a shallow copy of this [AiInsight]
@@ -113,12 +127,14 @@ class _AiInsightImpl extends AiInsight {
     List<String>? suggestions,
     String? futureLetter,
     DateTime? generatedAt,
+    Object? stressLevel = _Undefined,
   }) {
     return AiInsight(
       prediction: prediction ?? this.prediction,
       suggestions: suggestions ?? this.suggestions.map((e0) => e0).toList(),
       futureLetter: futureLetter ?? this.futureLetter,
       generatedAt: generatedAt ?? this.generatedAt,
+      stressLevel: stressLevel is int? ? stressLevel : this.stressLevel,
     );
   }
 }

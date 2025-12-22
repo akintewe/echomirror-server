@@ -12,4 +12,7 @@ fields:
   futureLetter: String
   ### When this insight was generated
   generatedAt: DateTime
+  ### Stress level detected (0-5, where 0=no stress, 5=high stress)
+  ### Based on patterns like excessive working without rest/sleep
+  stressLevel: int?
 
