@@ -15,17 +15,18 @@
 import 'package:serverpod_test/serverpod_test.dart' as _i1;
 import 'package:serverpod/serverpod.dart' as _i2;
 import 'dart:async' as _i3;
+import 'package:echomirror_server_server/src/generated/ai_insight.dart' as _i4;
+import 'package:echomirror_server_server/src/generated/log_entry.dart' as _i5;
 import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
-    as _i4;
-import 'package:echomirror_server_server/src/generated/mood_pin.dart' as _i5;
-import 'dart:typed_data' as _i6;
-import 'package:echomirror_server_server/src/generated/video_post.dart' as _i7;
+    as _i6;
+import 'package:echomirror_server_server/src/generated/mood_pin.dart' as _i7;
+import 'dart:typed_data' as _i8;
+import 'package:echomirror_server_server/src/generated/video_post.dart' as _i9;
 import 'package:echomirror_server_server/src/generated/mood_pin_comment.dart'
-    as _i8;
+    as _i10;
 import 'package:echomirror_server_server/src/generated/mood_comment_notification.dart'
-    as _i9;
-import 'package:echomirror_server_server/src/generated/greeting.dart' as _i10;
-import 'package:echomirror_server_server/src/generated/log_entry.dart' as _i11;
+    as _i11;
+import 'package:echomirror_server_server/src/generated/greeting.dart' as _i12;
 import 'package:echomirror_server_server/src/generated/protocol.dart';
 import 'package:echomirror_server_server/src/generated/endpoints.dart';
 export 'package:serverpod_test/serverpod_test_public_exports.dart';
@@ -133,6 +134,8 @@ void withServerpod(
 }
 
 class TestEndpoints {
+  late final _AiEndpoint ai;
+
   late final _EmailIdpEndpoint emailIdp;
 
   late final _GlobalEndpoint global;
@@ -151,6 +154,10 @@ class _InternalTestEndpoints extends TestEndpoints
     _i2.SerializationManager serializationManager,
     _i2.EndpointDispatch endpoints,
   ) {
+    ai = _AiEndpoint(
+      endpoints,
+      serializationManager,
+    );
     emailIdp = _EmailIdpEndpoint(
       endpoints,
       serializationManager,
@@ -174,6 +181,48 @@ class _InternalTestEndpoints extends TestEndpoints
   }
 }
 
+class _AiEndpoint {
+  _AiEndpoint(
+    this._endpointDispatch,
+    this._serializationManager,
+  );
+
+  final _i2.EndpointDispatch _endpointDispatch;
+
+  final _i2.SerializationManager _serializationManager;
+
+  _i3.Future<_i4.AiInsight> generateInsight(
+    _i1.TestSessionBuilder sessionBuilder,
+    List<_i5.LogEntry> recentLogs,
+  ) async {
+    return _i1.callAwaitableFunctionAndHandleExceptions(() async {
+      var _localUniqueSession =
+          (sessionBuilder as _i1.InternalTestSessionBuilder).internalBuild(
+            endpoint: 'ai',
+            method: 'generateInsight',
+          );
+      try {
+        var _localCallContext = await _endpointDispatch.getMethodCallContext(
+          createSessionCallback: (_) => _localUniqueSession,
+          endpointPath: 'ai',
+          methodName: 'generateInsight',
+          parameters: _i1.testObjectToJson({'recentLogs': recentLogs}),
+          serializationManager: _serializationManager,
+        );
+        var _localReturnValue =
+            await (_localCallContext.method.call(
+                  _localUniqueSession,
+                  _localCallContext.arguments,
+                )
+                as _i3.Future<_i4.AiInsight>);
+        return _localReturnValue;
+      } finally {
+        await _localUniqueSession.close();
+      }
+    });
+  }
+}
+
 class _EmailIdpEndpoint {
   _EmailIdpEndpoint(
     this._endpointDispatch,
@@ -184,7 +233,7 @@ class _EmailIdpEndpoint {
 
   final _i2.SerializationManager _serializationManager;
 
-  _i3.Future<_i4.AuthSuccess> login(
+  _i3.Future<_i6.AuthSuccess> login(
     _i1.TestSessionBuilder sessionBuilder, {
     required String email,
     required String password,
@@ -211,7 +260,7 @@ class _EmailIdpEndpoint {
                   _localUniqueSession,
                   _localCallContext.arguments,
                 )
-                as _i3.Future<_i4.AuthSuccess>);
+                as _i3.Future<_i6.AuthSuccess>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
@@ -285,7 +334,7 @@ class _EmailIdpEndpoint {
     });
   }
 
-  _i3.Future<_i4.AuthSuccess> finishRegistration(
+  _i3.Future<_i6.AuthSuccess> finishRegistration(
     _i1.TestSessionBuilder sessionBuilder, {
     required String registrationToken,
     required String password,
@@ -312,7 +361,7 @@ class _EmailIdpEndpoint {
                   _localUniqueSession,
                   _localCallContext.arguments,
                 )
-                as _i3.Future<_i4.AuthSuccess>);
+                as _i3.Future<_i6.AuthSuccess>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
@@ -432,10 +481,10 @@ class _GlobalEndpoint {
 
   final _i2.SerializationManager _serializationManager;
 
-  _i3.Stream<List<_i5.MoodPin>> streamMoodPins(
+  _i3.Stream<List<_i7.MoodPin>> streamMoodPins(
     _i1.TestSessionBuilder sessionBuilder,
   ) {
-    var _localTestStreamManager = _i1.TestStreamManager<List<_i5.MoodPin>>();
+    var _localTestStreamManager = _i1.TestStreamManager<List<_i7.MoodPin>>();
     _i1.callStreamFunctionAndHandleExceptions(
       () async {
         var _localUniqueSession =
@@ -502,7 +551,7 @@ class _GlobalEndpoint {
 
   _i3.Future<String?> uploadVideo(
     _i1.TestSessionBuilder sessionBuilder,
-    _i6.ByteData videoData,
+    _i8.ByteData videoData,
     String moodTag,
   ) async {
     return _i1.callAwaitableFunctionAndHandleExceptions(() async {
@@ -535,7 +584,7 @@ class _GlobalEndpoint {
     });
   }
 
-  _i3.Future<List<_i7.VideoPost>> getVideoFeed(
+  _i3.Future<List<_i9.VideoPost>> getVideoFeed(
     _i1.TestSessionBuilder sessionBuilder,
     int offset,
     int limit,
@@ -562,7 +611,7 @@ class _GlobalEndpoint {
                   _localUniqueSession,
                   _localCallContext.arguments,
                 )
-                as _i3.Future<List<_i7.VideoPost>>);
+                as _i3.Future<List<_i9.VideoPost>>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
@@ -635,7 +684,7 @@ class _GlobalEndpoint {
     });
   }
 
-  _i3.Future<List<_i8.MoodPinComment>> getCommentsForPin(
+  _i3.Future<List<_i10.MoodPinComment>> getCommentsForPin(
     _i1.TestSessionBuilder sessionBuilder,
     int moodPinId,
   ) async {
@@ -658,7 +707,7 @@ class _GlobalEndpoint {
                   _localUniqueSession,
                   _localCallContext.arguments,
                 )
-                as _i3.Future<List<_i8.MoodPinComment>>);
+                as _i3.Future<List<_i10.MoodPinComment>>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
@@ -666,7 +715,7 @@ class _GlobalEndpoint {
     });
   }
 
-  _i3.Future<List<_i9.MoodCommentNotification>> getNotifications(
+  _i3.Future<List<_i11.MoodCommentNotification>> getNotifications(
     _i1.TestSessionBuilder sessionBuilder,
     int userId,
   ) async {
@@ -689,7 +738,7 @@ class _GlobalEndpoint {
                   _localUniqueSession,
                   _localCallContext.arguments,
                 )
-                as _i3.Future<List<_i9.MoodCommentNotification>>);
+                as _i3.Future<List<_i11.MoodCommentNotification>>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
@@ -801,7 +850,7 @@ class _JwtRefreshEndpoint {
 
   final _i2.SerializationManager _serializationManager;
 
-  _i3.Future<_i4.AuthSuccess> refreshAccessToken(
+  _i3.Future<_i6.AuthSuccess> refreshAccessToken(
     _i1.TestSessionBuilder sessionBuilder, {
     required String refreshToken,
   }) async {
@@ -824,7 +873,7 @@ class _JwtRefreshEndpoint {
                   _localUniqueSession,
                   _localCallContext.arguments,
                 )
-                as _i3.Future<_i4.AuthSuccess>);
+                as _i3.Future<_i6.AuthSuccess>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
@@ -843,7 +892,7 @@ class _GreetingEndpoint {
 
   final _i2.SerializationManager _serializationManager;
 
-  _i3.Future<_i10.Greeting> hello(
+  _i3.Future<_i12.Greeting> hello(
     _i1.TestSessionBuilder sessionBuilder,
     String name,
   ) async {
@@ -866,7 +915,7 @@ class _GreetingEndpoint {
                   _localUniqueSession,
                   _localCallContext.arguments,
                 )
-                as _i3.Future<_i10.Greeting>);
+                as _i3.Future<_i12.Greeting>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
@@ -885,7 +934,7 @@ class _LoggingEndpoint {
 
   final _i2.SerializationManager _serializationManager;
 
-  _i3.Future<_i11.LogEntry> createEntry(
+  _i3.Future<_i5.LogEntry> createEntry(
     _i1.TestSessionBuilder sessionBuilder,
     String userId,
     DateTime date,
@@ -918,7 +967,7 @@ class _LoggingEndpoint {
                   _localUniqueSession,
                   _localCallContext.arguments,
                 )
-                as _i3.Future<_i11.LogEntry>);
+                as _i3.Future<_i5.LogEntry>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
@@ -926,7 +975,7 @@ class _LoggingEndpoint {
     });
   }
 
-  _i3.Future<List<_i11.LogEntry>> getEntries(
+  _i3.Future<List<_i5.LogEntry>> getEntries(
     _i1.TestSessionBuilder sessionBuilder,
     String userId, {
     DateTime? startDate,
@@ -955,7 +1004,7 @@ class _LoggingEndpoint {
                   _localUniqueSession,
                   _localCallContext.arguments,
                 )
-                as _i3.Future<List<_i11.LogEntry>>);
+                as _i3.Future<List<_i5.LogEntry>>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
@@ -963,7 +1012,7 @@ class _LoggingEndpoint {
     });
   }
 
-  _i3.Future<_i11.LogEntry?> getEntryForDate(
+  _i3.Future<_i5.LogEntry?> getEntryForDate(
     _i1.TestSessionBuilder sessionBuilder,
     String userId,
     DateTime date,
@@ -990,7 +1039,7 @@ class _LoggingEndpoint {
                   _localUniqueSession,
                   _localCallContext.arguments,
                 )
-                as _i3.Future<_i11.LogEntry?>);
+                as _i3.Future<_i5.LogEntry?>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();
@@ -998,7 +1047,7 @@ class _LoggingEndpoint {
     });
   }
 
-  _i3.Future<_i11.LogEntry> updateEntry(
+  _i3.Future<_i5.LogEntry> updateEntry(
     _i1.TestSessionBuilder sessionBuilder,
     String userId,
     int entryId,
@@ -1033,7 +1082,7 @@ class _LoggingEndpoint {
                   _localUniqueSession,
                   _localCallContext.arguments,
                 )
-                as _i3.Future<_i11.LogEntry>);
+                as _i3.Future<_i5.LogEntry>);
         return _localReturnValue;
       } finally {
         await _localUniqueSession.close();

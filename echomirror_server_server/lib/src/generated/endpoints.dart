@@ -11,52 +11,84 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'package:serverpod/serverpod.dart' as _i1;
-import '../endpoints/email_idp_endpoint.dart' as _i2;
-import '../endpoints/global_endpoint.dart' as _i3;
-import '../endpoints/jwt_refresh_endpoint.dart' as _i4;
-import '../greeting_endpoint.dart' as _i5;
-import '../logging_endpoint.dart' as _i6;
-import 'dart:typed_data' as _i7;
+import '../endpoints/ai_endpoint.dart' as _i2;
+import '../endpoints/email_idp_endpoint.dart' as _i3;
+import '../endpoints/global_endpoint.dart' as _i4;
+import '../endpoints/jwt_refresh_endpoint.dart' as _i5;
+import '../greeting_endpoint.dart' as _i6;
+import '../logging_endpoint.dart' as _i7;
+import 'package:echomirror_server_server/src/generated/log_entry.dart' as _i8;
+import 'dart:typed_data' as _i9;
 import 'package:serverpod_auth_idp_server/serverpod_auth_idp_server.dart'
-    as _i8;
+    as _i10;
 import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
-    as _i9;
+    as _i11;
 
 class Endpoints extends _i1.EndpointDispatch {
   @override
   void initializeEndpoints(_i1.Server server) {
     var endpoints = <String, _i1.Endpoint>{
-      'emailIdp': _i2.EmailIdpEndpoint()
+      'ai': _i2.AiEndpoint()
+        ..initialize(
+          server,
+          'ai',
+          null,
+        ),
+      'emailIdp': _i3.EmailIdpEndpoint()
         ..initialize(
           server,
           'emailIdp',
           null,
         ),
-      'global': _i3.GlobalEndpoint()
+      'global': _i4.GlobalEndpoint()
         ..initialize(
           server,
           'global',
           null,
         ),
-      'jwtRefresh': _i4.JwtRefreshEndpoint()
+      'jwtRefresh': _i5.JwtRefreshEndpoint()
         ..initialize(
           server,
           'jwtRefresh',
           null,
         ),
-      'greeting': _i5.GreetingEndpoint()
+      'greeting': _i6.GreetingEndpoint()
         ..initialize(
           server,
           'greeting',
           null,
         ),
-      'logging': _i6.LoggingEndpoint()
+      'logging': _i7.LoggingEndpoint()
         ..initialize(
           server,
           'logging',
           null,
         ),
     };
+    connectors['ai'] = _i1.EndpointConnector(
+      name: 'ai',
+      endpoint: endpoints['ai']!,
+      methodConnectors: {
+        'generateInsight': _i1.MethodConnector(
+          name: 'generateInsight',
+          params: {
+            'recentLogs': _i1.ParameterDescription(
+              name: 'recentLogs',
+              type: _i1.getType<List<_i8.LogEntry>>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['ai'] as _i2.AiEndpoint).generateInsight(
+                session,
+                params['recentLogs'],
+              ),
+        ),
+      },
+    );
     connectors['emailIdp'] = _i1.EndpointConnector(
       name: 'emailIdp',
       endpoint: endpoints['emailIdp']!,
@@ -79,7 +111,7 @@ class Endpoints extends _i1.EndpointDispatch {
               (
                 _i1.Session session,
                 Map<String, dynamic> params,
-              ) async => (endpoints['emailIdp'] as _i2.EmailIdpEndpoint).login(
+              ) async => (endpoints['emailIdp'] as _i3.EmailIdpEndpoint).login(
                 session,
                 email: params['email'],
                 password: params['password'],
@@ -98,7 +130,7 @@ class Endpoints extends _i1.EndpointDispatch {
               (
                 _i1.Session session,
                 Map<String, dynamic> params,
-              ) async => (endpoints['emailIdp'] as _i2.EmailIdpEndpoint)
+              ) async => (endpoints['emailIdp'] as _i3.EmailIdpEndpoint)
                   .startRegistration(
                     session,
                     email: params['email'],
@@ -122,7 +154,7 @@ class Endpoints extends _i1.EndpointDispatch {
               (
                 _i1.Session session,
                 Map<String, dynamic> params,
-              ) async => (endpoints['emailIdp'] as _i2.EmailIdpEndpoint)
+              ) async => (endpoints['emailIdp'] as _i3.EmailIdpEndpoint)
                   .verifyRegistrationCode(
                     session,
                     accountRequestId: params['accountRequestId'],
@@ -147,7 +179,7 @@ class Endpoints extends _i1.EndpointDispatch {
               (
                 _i1.Session session,
                 Map<String, dynamic> params,
-              ) async => (endpoints['emailIdp'] as _i2.EmailIdpEndpoint)
+              ) async => (endpoints['emailIdp'] as _i3.EmailIdpEndpoint)
                   .finishRegistration(
                     session,
                     registrationToken: params['registrationToken'],
@@ -167,7 +199,7 @@ class Endpoints extends _i1.EndpointDispatch {
               (
                 _i1.Session session,
                 Map<String, dynamic> params,
-              ) async => (endpoints['emailIdp'] as _i2.EmailIdpEndpoint)
+              ) async => (endpoints['emailIdp'] as _i3.EmailIdpEndpoint)
                   .startPasswordReset(
                     session,
                     email: params['email'],
@@ -191,7 +223,7 @@ class Endpoints extends _i1.EndpointDispatch {
               (
                 _i1.Session session,
                 Map<String, dynamic> params,
-              ) async => (endpoints['emailIdp'] as _i2.EmailIdpEndpoint)
+              ) async => (endpoints['emailIdp'] as _i3.EmailIdpEndpoint)
                   .verifyPasswordResetCode(
                     session,
                     passwordResetRequestId: params['passwordResetRequestId'],
@@ -216,7 +248,7 @@ class Endpoints extends _i1.EndpointDispatch {
               (
                 _i1.Session session,
                 Map<String, dynamic> params,
-              ) async => (endpoints['emailIdp'] as _i2.EmailIdpEndpoint)
+              ) async => (endpoints['emailIdp'] as _i3.EmailIdpEndpoint)
                   .finishPasswordReset(
                     session,
                     finishPasswordResetToken:
@@ -253,7 +285,7 @@ class Endpoints extends _i1.EndpointDispatch {
               (
                 _i1.Session session,
                 Map<String, dynamic> params,
-              ) async => (endpoints['global'] as _i3.GlobalEndpoint).addMoodPin(
+              ) async => (endpoints['global'] as _i4.GlobalEndpoint).addMoodPin(
                 session,
                 params['sentiment'],
                 params['latitude'],
@@ -265,7 +297,7 @@ class Endpoints extends _i1.EndpointDispatch {
           params: {
             'videoData': _i1.ParameterDescription(
               name: 'videoData',
-              type: _i1.getType<_i7.ByteData>(),
+              type: _i1.getType<_i9.ByteData>(),
               nullable: false,
             ),
             'moodTag': _i1.ParameterDescription(
@@ -279,7 +311,7 @@ class Endpoints extends _i1.EndpointDispatch {
                 _i1.Session session,
                 Map<String, dynamic> params,
               ) async =>
-                  (endpoints['global'] as _i3.GlobalEndpoint).uploadVideo(
+                  (endpoints['global'] as _i4.GlobalEndpoint).uploadVideo(
                     session,
                     params['videoData'],
                     params['moodTag'],
@@ -304,7 +336,7 @@ class Endpoints extends _i1.EndpointDispatch {
                 _i1.Session session,
                 Map<String, dynamic> params,
               ) async =>
-                  (endpoints['global'] as _i3.GlobalEndpoint).getVideoFeed(
+                  (endpoints['global'] as _i4.GlobalEndpoint).getVideoFeed(
                     session,
                     params['offset'],
                     params['limit'],
@@ -317,7 +349,7 @@ class Endpoints extends _i1.EndpointDispatch {
               (
                 _i1.Session session,
                 Map<String, dynamic> params,
-              ) async => (endpoints['global'] as _i3.GlobalEndpoint)
+              ) async => (endpoints['global'] as _i4.GlobalEndpoint)
                   .getMoodStatistics(session),
         ),
         'addComment': _i1.MethodConnector(
@@ -338,7 +370,7 @@ class Endpoints extends _i1.EndpointDispatch {
               (
                 _i1.Session session,
                 Map<String, dynamic> params,
-              ) async => (endpoints['global'] as _i3.GlobalEndpoint).addComment(
+              ) async => (endpoints['global'] as _i4.GlobalEndpoint).addComment(
                 session,
                 params['moodPinId'],
                 params['text'],
@@ -358,7 +390,7 @@ class Endpoints extends _i1.EndpointDispatch {
                 _i1.Session session,
                 Map<String, dynamic> params,
               ) async =>
-                  (endpoints['global'] as _i3.GlobalEndpoint).getCommentsForPin(
+                  (endpoints['global'] as _i4.GlobalEndpoint).getCommentsForPin(
                     session,
                     params['moodPinId'],
                   ),
@@ -377,7 +409,7 @@ class Endpoints extends _i1.EndpointDispatch {
                 _i1.Session session,
                 Map<String, dynamic> params,
               ) async =>
-                  (endpoints['global'] as _i3.GlobalEndpoint).getNotifications(
+                  (endpoints['global'] as _i4.GlobalEndpoint).getNotifications(
                     session,
                     params['userId'],
                   ),
@@ -395,7 +427,7 @@ class Endpoints extends _i1.EndpointDispatch {
               (
                 _i1.Session session,
                 Map<String, dynamic> params,
-              ) async => (endpoints['global'] as _i3.GlobalEndpoint)
+              ) async => (endpoints['global'] as _i4.GlobalEndpoint)
                   .markNotificationAsRead(
                     session,
                     params['notificationId'],
@@ -414,7 +446,7 @@ class Endpoints extends _i1.EndpointDispatch {
               (
                 _i1.Session session,
                 Map<String, dynamic> params,
-              ) async => (endpoints['global'] as _i3.GlobalEndpoint)
+              ) async => (endpoints['global'] as _i4.GlobalEndpoint)
                   .markAllNotificationsAsRead(
                     session,
                     params['userId'],
@@ -433,7 +465,7 @@ class Endpoints extends _i1.EndpointDispatch {
               (
                 _i1.Session session,
                 Map<String, dynamic> params,
-              ) async => (endpoints['global'] as _i3.GlobalEndpoint)
+              ) async => (endpoints['global'] as _i4.GlobalEndpoint)
                   .deleteNotification(
                     session,
                     params['notificationId'],
@@ -449,7 +481,7 @@ class Endpoints extends _i1.EndpointDispatch {
                 _i1.Session session,
                 Map<String, dynamic> params,
                 Map<String, Stream> streamParams,
-              ) => (endpoints['global'] as _i3.GlobalEndpoint).streamMoodPins(
+              ) => (endpoints['global'] as _i4.GlobalEndpoint).streamMoodPins(
                 session,
               ),
         ),
@@ -472,7 +504,7 @@ class Endpoints extends _i1.EndpointDispatch {
               (
                 _i1.Session session,
                 Map<String, dynamic> params,
-              ) async => (endpoints['jwtRefresh'] as _i4.JwtRefreshEndpoint)
+              ) async => (endpoints['jwtRefresh'] as _i5.JwtRefreshEndpoint)
                   .refreshAccessToken(
                     session,
                     refreshToken: params['refreshToken'],
@@ -497,7 +529,7 @@ class Endpoints extends _i1.EndpointDispatch {
               (
                 _i1.Session session,
                 Map<String, dynamic> params,
-              ) async => (endpoints['greeting'] as _i5.GreetingEndpoint).hello(
+              ) async => (endpoints['greeting'] as _i6.GreetingEndpoint).hello(
                 session,
                 params['name'],
               ),
@@ -542,7 +574,7 @@ class Endpoints extends _i1.EndpointDispatch {
                 _i1.Session session,
                 Map<String, dynamic> params,
               ) async =>
-                  (endpoints['logging'] as _i6.LoggingEndpoint).createEntry(
+                  (endpoints['logging'] as _i7.LoggingEndpoint).createEntry(
                     session,
                     params['userId'],
                     params['date'],
@@ -575,7 +607,7 @@ class Endpoints extends _i1.EndpointDispatch {
                 _i1.Session session,
                 Map<String, dynamic> params,
               ) async =>
-                  (endpoints['logging'] as _i6.LoggingEndpoint).getEntries(
+                  (endpoints['logging'] as _i7.LoggingEndpoint).getEntries(
                     session,
                     params['userId'],
                     startDate: params['startDate'],
@@ -601,7 +633,7 @@ class Endpoints extends _i1.EndpointDispatch {
                 _i1.Session session,
                 Map<String, dynamic> params,
               ) async =>
-                  (endpoints['logging'] as _i6.LoggingEndpoint).getEntryForDate(
+                  (endpoints['logging'] as _i7.LoggingEndpoint).getEntryForDate(
                     session,
                     params['userId'],
                     params['date'],
@@ -646,7 +678,7 @@ class Endpoints extends _i1.EndpointDispatch {
                 _i1.Session session,
                 Map<String, dynamic> params,
               ) async =>
-                  (endpoints['logging'] as _i6.LoggingEndpoint).updateEntry(
+                  (endpoints['logging'] as _i7.LoggingEndpoint).updateEntry(
                     session,
                     params['userId'],
                     params['entryId'],
@@ -675,7 +707,7 @@ class Endpoints extends _i1.EndpointDispatch {
                 _i1.Session session,
                 Map<String, dynamic> params,
               ) async =>
-                  (endpoints['logging'] as _i6.LoggingEndpoint).deleteEntry(
+                  (endpoints['logging'] as _i7.LoggingEndpoint).deleteEntry(
                     session,
                     params['userId'],
                     params['entryId'],
@@ -683,9 +715,9 @@ class Endpoints extends _i1.EndpointDispatch {
         ),
       },
     );
-    modules['serverpod_auth_idp'] = _i8.Endpoints()
+    modules['serverpod_auth_idp'] = _i10.Endpoints()
       ..initializeEndpoints(server);
-    modules['serverpod_auth_core'] = _i9.Endpoints()
+    modules['serverpod_auth_core'] = _i11.Endpoints()
       ..initializeEndpoints(server);
   }
 }

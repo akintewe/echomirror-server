@@ -11,24 +11,26 @@
 
 // ignore_for_file: no_leading_underscores_for_library_prefixes
 import 'package:serverpod_client/serverpod_client.dart' as _i1;
-import 'greeting.dart' as _i2;
-import 'log_entry.dart' as _i3;
-import 'mood_comment_notification.dart' as _i4;
-import 'mood_pin.dart' as _i5;
-import 'mood_pin_comment.dart' as _i6;
-import 'user_mood_pin.dart' as _i7;
-import 'video_post.dart' as _i8;
-import 'package:echomirror_server_client/src/protocol/mood_pin.dart' as _i9;
-import 'package:echomirror_server_client/src/protocol/video_post.dart' as _i10;
+import 'ai_insight.dart' as _i2;
+import 'greeting.dart' as _i3;
+import 'log_entry.dart' as _i4;
+import 'mood_comment_notification.dart' as _i5;
+import 'mood_pin.dart' as _i6;
+import 'mood_pin_comment.dart' as _i7;
+import 'user_mood_pin.dart' as _i8;
+import 'video_post.dart' as _i9;
+import 'package:echomirror_server_client/src/protocol/log_entry.dart' as _i10;
+import 'package:echomirror_server_client/src/protocol/mood_pin.dart' as _i11;
+import 'package:echomirror_server_client/src/protocol/video_post.dart' as _i12;
 import 'package:echomirror_server_client/src/protocol/mood_pin_comment.dart'
-    as _i11;
+    as _i13;
 import 'package:echomirror_server_client/src/protocol/mood_comment_notification.dart'
-    as _i12;
-import 'package:echomirror_server_client/src/protocol/log_entry.dart' as _i13;
-import 'package:serverpod_auth_idp_client/serverpod_auth_idp_client.dart'
     as _i14;
-import 'package:serverpod_auth_core_client/serverpod_auth_core_client.dart'
+import 'package:serverpod_auth_idp_client/serverpod_auth_idp_client.dart'
     as _i15;
+import 'package:serverpod_auth_core_client/serverpod_auth_core_client.dart'
+    as _i16;
+export 'ai_insight.dart';
 export 'greeting.dart';
 export 'log_entry.dart';
 export 'mood_comment_notification.dart';
@@ -72,58 +74,68 @@ class Protocol extends _i1.SerializationManager {
       }
     }
 
-    if (t == _i2.Greeting) {
-      return _i2.Greeting.fromJson(data) as T;
+    if (t == _i2.AiInsight) {
+      return _i2.AiInsight.fromJson(data) as T;
     }
-    if (t == _i3.LogEntry) {
-      return _i3.LogEntry.fromJson(data) as T;
+    if (t == _i3.Greeting) {
+      return _i3.Greeting.fromJson(data) as T;
     }
-    if (t == _i4.MoodCommentNotification) {
-      return _i4.MoodCommentNotification.fromJson(data) as T;
+    if (t == _i4.LogEntry) {
+      return _i4.LogEntry.fromJson(data) as T;
     }
-    if (t == _i5.MoodPin) {
-      return _i5.MoodPin.fromJson(data) as T;
+    if (t == _i5.MoodCommentNotification) {
+      return _i5.MoodCommentNotification.fromJson(data) as T;
     }
-    if (t == _i6.MoodPinComment) {
-      return _i6.MoodPinComment.fromJson(data) as T;
+    if (t == _i6.MoodPin) {
+      return _i6.MoodPin.fromJson(data) as T;
     }
-    if (t == _i7.UserMoodPin) {
-      return _i7.UserMoodPin.fromJson(data) as T;
+    if (t == _i7.MoodPinComment) {
+      return _i7.MoodPinComment.fromJson(data) as T;
     }
-    if (t == _i8.VideoPost) {
-      return _i8.VideoPost.fromJson(data) as T;
+    if (t == _i8.UserMoodPin) {
+      return _i8.UserMoodPin.fromJson(data) as T;
     }
-    if (t == _i1.getType<_i2.Greeting?>()) {
-      return (data != null ? _i2.Greeting.fromJson(data) : null) as T;
+    if (t == _i9.VideoPost) {
+      return _i9.VideoPost.fromJson(data) as T;
     }
-    if (t == _i1.getType<_i3.LogEntry?>()) {
-      return (data != null ? _i3.LogEntry.fromJson(data) : null) as T;
+    if (t == _i1.getType<_i2.AiInsight?>()) {
+      return (data != null ? _i2.AiInsight.fromJson(data) : null) as T;
     }
-    if (t == _i1.getType<_i4.MoodCommentNotification?>()) {
-      return (data != null ? _i4.MoodCommentNotification.fromJson(data) : null)
+    if (t == _i1.getType<_i3.Greeting?>()) {
+      return (data != null ? _i3.Greeting.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i4.LogEntry?>()) {
+      return (data != null ? _i4.LogEntry.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i5.MoodCommentNotification?>()) {
+      return (data != null ? _i5.MoodCommentNotification.fromJson(data) : null)
           as T;
     }
-    if (t == _i1.getType<_i5.MoodPin?>()) {
-      return (data != null ? _i5.MoodPin.fromJson(data) : null) as T;
+    if (t == _i1.getType<_i6.MoodPin?>()) {
+      return (data != null ? _i6.MoodPin.fromJson(data) : null) as T;
     }
-    if (t == _i1.getType<_i6.MoodPinComment?>()) {
-      return (data != null ? _i6.MoodPinComment.fromJson(data) : null) as T;
+    if (t == _i1.getType<_i7.MoodPinComment?>()) {
+      return (data != null ? _i7.MoodPinComment.fromJson(data) : null) as T;
     }
-    if (t == _i1.getType<_i7.UserMoodPin?>()) {
-      return (data != null ? _i7.UserMoodPin.fromJson(data) : null) as T;
+    if (t == _i1.getType<_i8.UserMoodPin?>()) {
+      return (data != null ? _i8.UserMoodPin.fromJson(data) : null) as T;
     }
-    if (t == _i1.getType<_i8.VideoPost?>()) {
-      return (data != null ? _i8.VideoPost.fromJson(data) : null) as T;
+    if (t == _i1.getType<_i9.VideoPost?>()) {
+      return (data != null ? _i9.VideoPost.fromJson(data) : null) as T;
     }
     if (t == List<String>) {
       return (data as List).map((e) => deserialize<String>(e)).toList() as T;
     }
-    if (t == List<_i9.MoodPin>) {
-      return (data as List).map((e) => deserialize<_i9.MoodPin>(e)).toList()
+    if (t == List<_i10.LogEntry>) {
+      return (data as List).map((e) => deserialize<_i10.LogEntry>(e)).toList()
           as T;
     }
-    if (t == List<_i10.VideoPost>) {
-      return (data as List).map((e) => deserialize<_i10.VideoPost>(e)).toList()
+    if (t == List<_i11.MoodPin>) {
+      return (data as List).map((e) => deserialize<_i11.MoodPin>(e)).toList()
+          as T;
+    }
+    if (t == List<_i12.VideoPost>) {
+      return (data as List).map((e) => deserialize<_i12.VideoPost>(e)).toList()
           as T;
     }
     if (t == Map<String, int>) {
@@ -132,43 +144,40 @@ class Protocol extends _i1.SerializationManager {
           )
           as T;
     }
-    if (t == List<_i11.MoodPinComment>) {
+    if (t == List<_i13.MoodPinComment>) {
       return (data as List)
-              .map((e) => deserialize<_i11.MoodPinComment>(e))
+              .map((e) => deserialize<_i13.MoodPinComment>(e))
               .toList()
           as T;
     }
-    if (t == List<_i12.MoodCommentNotification>) {
+    if (t == List<_i14.MoodCommentNotification>) {
       return (data as List)
-              .map((e) => deserialize<_i12.MoodCommentNotification>(e))
+              .map((e) => deserialize<_i14.MoodCommentNotification>(e))
               .toList()
           as T;
     }
     if (t == List<String>) {
       return (data as List).map((e) => deserialize<String>(e)).toList() as T;
     }
-    if (t == List<_i13.LogEntry>) {
-      return (data as List).map((e) => deserialize<_i13.LogEntry>(e)).toList()
-          as T;
-    }
-    try {
-      return _i14.Protocol().deserialize<T>(data, t);
-    } on _i1.DeserializationTypeNotFoundException catch (_) {}
     try {
       return _i15.Protocol().deserialize<T>(data, t);
+    } on _i1.DeserializationTypeNotFoundException catch (_) {}
+    try {
+      return _i16.Protocol().deserialize<T>(data, t);
     } on _i1.DeserializationTypeNotFoundException catch (_) {}
     return super.deserialize<T>(data, t);
   }
 
   static String? getClassNameForType(Type type) {
     return switch (type) {
-      _i2.Greeting => 'Greeting',
-      _i3.LogEntry => 'LogEntry',
-      _i4.MoodCommentNotification => 'MoodCommentNotification',
-      _i5.MoodPin => 'MoodPin',
-      _i6.MoodPinComment => 'MoodPinComment',
-      _i7.UserMoodPin => 'UserMoodPin',
-      _i8.VideoPost => 'VideoPost',
+      _i2.AiInsight => 'AiInsight',
+      _i3.Greeting => 'Greeting',
+      _i4.LogEntry => 'LogEntry',
+      _i5.MoodCommentNotification => 'MoodCommentNotification',
+      _i6.MoodPin => 'MoodPin',
+      _i7.MoodPinComment => 'MoodPinComment',
+      _i8.UserMoodPin => 'UserMoodPin',
+      _i9.VideoPost => 'VideoPost',
       _ => null,
     };
   }
@@ -186,30 +195,32 @@ class Protocol extends _i1.SerializationManager {
     }
 
     switch (data) {
-      case _i2.Greeting():
+      case _i2.AiInsight():
+        return 'AiInsight';
+      case _i3.Greeting():
         return 'Greeting';
-      case _i3.LogEntry():
+      case _i4.LogEntry():
         return 'LogEntry';
-      case _i4.MoodCommentNotification():
+      case _i5.MoodCommentNotification():
         return 'MoodCommentNotification';
-      case _i5.MoodPin():
+      case _i6.MoodPin():
         return 'MoodPin';
-      case _i6.MoodPinComment():
+      case _i7.MoodPinComment():
         return 'MoodPinComment';
-      case _i7.UserMoodPin():
+      case _i8.UserMoodPin():
         return 'UserMoodPin';
-      case _i8.VideoPost():
+      case _i9.VideoPost():
         return 'VideoPost';
-    }
-    className = _i14.Protocol().getClassNameForObject(data);
-    if (className != null) {
-      return 'serverpod_auth_idp.$className';
     }
     className = _i15.Protocol().getClassNameForObject(data);
     if (className != null) {
+      return 'serverpod_auth_idp.$className';
+    }
+    className = _i16.Protocol().getClassNameForObject(data);
+    if (className != null) {
       return 'serverpod_auth_core.$className';
     }
-    if (data is List<_i9.MoodPin>) {
+    if (data is List<_i11.MoodPin>) {
       return 'List<MoodPin>';
     }
     return null;
@@ -221,37 +232,40 @@ class Protocol extends _i1.SerializationManager {
     if (dataClassName is! String) {
       return super.deserializeByClassName(data);
     }
+    if (dataClassName == 'AiInsight') {
+      return deserialize<_i2.AiInsight>(data['data']);
+    }
     if (dataClassName == 'Greeting') {
-      return deserialize<_i2.Greeting>(data['data']);
+      return deserialize<_i3.Greeting>(data['data']);
     }
     if (dataClassName == 'LogEntry') {
-      return deserialize<_i3.LogEntry>(data['data']);
+      return deserialize<_i4.LogEntry>(data['data']);
     }
     if (dataClassName == 'MoodCommentNotification') {
-      return deserialize<_i4.MoodCommentNotification>(data['data']);
+      return deserialize<_i5.MoodCommentNotification>(data['data']);
     }
     if (dataClassName == 'MoodPin') {
-      return deserialize<_i5.MoodPin>(data['data']);
+      return deserialize<_i6.MoodPin>(data['data']);
     }
     if (dataClassName == 'MoodPinComment') {
-      return deserialize<_i6.MoodPinComment>(data['data']);
+      return deserialize<_i7.MoodPinComment>(data['data']);
     }
     if (dataClassName == 'UserMoodPin') {
-      return deserialize<_i7.UserMoodPin>(data['data']);
+      return deserialize<_i8.UserMoodPin>(data['data']);
     }
     if (dataClassName == 'VideoPost') {
-      return deserialize<_i8.VideoPost>(data['data']);
+      return deserialize<_i9.VideoPost>(data['data']);
     }
     if (dataClassName.startsWith('serverpod_auth_idp.')) {
       data['className'] = dataClassName.substring(19);
-      return _i14.Protocol().deserializeByClassName(data);
+      return _i15.Protocol().deserializeByClassName(data);
     }
     if (dataClassName.startsWith('serverpod_auth_core.')) {
       data['className'] = dataClassName.substring(20);
-      return _i15.Protocol().deserializeByClassName(data);
+      return _i16.Protocol().deserializeByClassName(data);
     }
     if (dataClassName == 'List<MoodPin>') {
-      return deserialize<List<_i9.MoodPin>>(data['data']);
+      return deserialize<List<_i11.MoodPin>>(data['data']);
     }
     return super.deserializeByClassName(data);
   }
