@@ -18,7 +18,7 @@ class GlobalEndpoint extends Endpoint {
           orderDescending: true,
           limit: 1000,
         );
-        
+
         yield pins;
         await Future.delayed(const Duration(seconds: 5));
       } catch (e) {
@@ -40,7 +40,7 @@ class GlobalEndpoint extends Endpoint {
       // Anonymize: round to 0.1 degrees (~11km precision)
       final gridLat = (latitude * 10).round() / 10;
       final gridLon = (longitude * 10).round() / 10;
-      
+
       final pin = MoodPin(
         sentiment: sentiment,
         gridLat: gridLat,
@@ -48,10 +48,12 @@ class GlobalEndpoint extends Endpoint {
         timestamp: DateTime.now(),
         expiresAt: DateTime.now().add(const Duration(hours: 24)),
       );
-      
+
       final insertedPin = await MoodPin.db.insertRow(session, pin);
-      
-      session.log('Added mood pin: $sentiment at ($gridLat, $gridLon) with ID ${insertedPin.id}');
+
+      session.log(
+        'Added mood pin: $sentiment at ($gridLat, $gridLon) with ID ${insertedPin.id}',
+      );
       return insertedPin.id;
     } catch (e) {
       session.log('Error adding mood pin: $e');
@@ -69,7 +71,7 @@ class GlobalEndpoint extends Endpoint {
       // Generate unique filename
       final timestamp = DateTime.now().millisecondsSinceEpoch;
       final filename = 'mood_video_$timestamp.mp4';
-      
+
       // Upload to Serverpod file storage
       final bytes = videoData.buffer.asUint8List();
       await session.storage.storeFile(
@@ -77,20 +79,20 @@ class GlobalEndpoint extends Endpoint {
         path: 'videos/$filename',
         byteData: ByteData.view(bytes.buffer),
       );
-      
+
       // Get public URL
       final videoUrlUri = await session.storage.getPublicUrl(
         storageId: 'public',
         path: 'videos/$filename',
       );
-      
+
       if (videoUrlUri == null) {
         session.log('Error: Could not generate public URL for video');
         return null;
       }
-      
+
       final videoUrl = videoUrlUri.toString();
-      
+
       // Create video post
       final post = VideoPost(
         videoUrl: videoUrl,
@@ -98,7 +100,7 @@ class GlobalEndpoint extends Endpoint {
         timestamp: DateTime.now(),
         expiresAt: DateTime.now().add(const Duration(hours: 24)),
       );
-      
+
       await VideoPost.db.insertRow(session, post);
       session.log('Uploaded video: $moodTag, URL: $videoUrl');
       return videoUrl;
@@ -124,8 +126,10 @@ class GlobalEndpoint extends Endpoint {
         offset: offset,
         limit: limit,
       );
-      
-      session.log('Retrieved ${posts.length} videos (offset: $offset, limit: $limit)');
+
+      session.log(
+        'Retrieved ${posts.length} videos (offset: $offset, limit: $limit)',
+      );
       return posts;
     } catch (e) {
       session.log('Error getting video feed: $e');
@@ -170,8 +174,11 @@ class GlobalEndpoint extends Endpoint {
         text: text,
         timestamp: DateTime.now(),
       );
-      
-      final insertedComment = await MoodPinComment.db.insertRow(session, comment);
+
+      final insertedComment = await MoodPinComment.db.insertRow(
+        session,
+        comment,
+      );
       session.log('Added comment to mood pin $moodPinId: $text');
       return insertedComment.id;
     } catch (e) {
@@ -193,8 +200,10 @@ class GlobalEndpoint extends Endpoint {
         orderDescending: true,
         limit: 100,
       );
-      
-      session.log('Retrieved ${comments.length} comments for mood pin $moodPinId');
+
+      session.log(
+        'Retrieved ${comments.length} comments for mood pin $moodPinId',
+      );
       return comments;
     } catch (e) {
       session.log('Error getting comments: $e');
@@ -217,8 +226,10 @@ class GlobalEndpoint extends Endpoint {
         orderDescending: true,
         limit: 100,
       );
-      
-      session.log('Retrieved ${notifications.length} notifications for user $userId');
+
+      session.log(
+        'Retrieved ${notifications.length} notifications for user $userId',
+      );
       return notifications;
     } catch (e) {
       session.log('Error getting notifications: $e');
@@ -233,12 +244,15 @@ class GlobalEndpoint extends Endpoint {
     int notificationId,
   ) async {
     try {
-      final notification = await MoodCommentNotification.db.findById(session, notificationId);
+      final notification = await MoodCommentNotification.db.findById(
+        session,
+        notificationId,
+      );
       if (notification == null) {
         session.log('Notification not found: $notificationId');
         return false;
       }
-      
+
       final updated = notification.copyWith(isRead: true);
       await MoodCommentNotification.db.updateRow(session, updated);
       session.log('Marked notification $notificationId as read');
@@ -260,13 +274,15 @@ class GlobalEndpoint extends Endpoint {
         session,
         where: (t) => t.userId.equals(userId) & t.isRead.equals(false),
       );
-      
+
       for (final notification in notifications) {
         final updated = notification.copyWith(isRead: true);
         await MoodCommentNotification.db.updateRow(session, updated);
       }
-      
-      session.log('Marked ${notifications.length} notifications as read for user $userId');
+
+      session.log(
+        'Marked ${notifications.length} notifications as read for user $userId',
+      );
       return true;
     } catch (e) {
       session.log('Error marking all notifications as read: $e');
@@ -281,12 +297,15 @@ class GlobalEndpoint extends Endpoint {
     int notificationId,
   ) async {
     try {
-      final notification = await MoodCommentNotification.db.findById(session, notificationId);
+      final notification = await MoodCommentNotification.db.findById(
+        session,
+        notificationId,
+      );
       if (notification == null) {
         session.log('Notification not found: $notificationId');
         return false;
       }
-      
+
       await MoodCommentNotification.db.deleteRow(session, notification);
       session.log('Deleted notification $notificationId');
       return true;

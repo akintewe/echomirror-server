@@ -90,14 +90,16 @@ IdentityProviderBuilder _createEmailIdpConfig({
     required UuidValue accountRequestId,
     required String verificationCode,
     required Transaction? transaction,
-  }) sendRegistrationVerificationCode,
+  })
+  sendRegistrationVerificationCode,
   required void Function(
     Session session, {
     required String email,
     required UuidValue passwordResetRequestId,
     required String verificationCode,
     required Transaction? transaction,
-  }) sendPasswordResetVerificationCode,
+  })
+  sendPasswordResetVerificationCode,
 }) {
   // EmailIdpConfigFromPasswords reads from passwords.yaml
   // In Serverpod Cloud, we need to ensure secrets are accessible

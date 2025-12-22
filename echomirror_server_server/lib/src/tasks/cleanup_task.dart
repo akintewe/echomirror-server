@@ -9,7 +9,7 @@ class CleanupTask extends FutureCall {
   @override
   Future<void> invoke(Session session, SerializableModel? data) async {
     await cleanupExpiredContent(session);
-    
+
     // Re-schedule the task to run again in 1 hour
     await session.serverpod.futureCallWithDelay(
       'cleanup-expired-content',
@@ -24,7 +24,7 @@ class CleanupTask extends FutureCall {
     final task = CleanupTask();
     server.registerFutureCall(task, task.name);
   }
-  
+
   /// Start the periodic cleanup task
   static Future<void> start(Session session) async {
     // Schedule the first cleanup to run in 1 hour
@@ -44,13 +44,13 @@ class CleanupTask extends FutureCall {
       int deletedUserPins = 0;
       int deletedNotifications = 0;
       int deletedVideos = 0;
-      
+
       // Delete expired mood pins and related data
       final expiredPins = await MoodPin.db.find(
         session,
         where: (t) => t.expiresAt < now,
       );
-      
+
       for (final pin in expiredPins) {
         if (pin.id != null) {
           // Delete related comments
@@ -62,7 +62,7 @@ class CleanupTask extends FutureCall {
             await MoodPinComment.db.deleteRow(session, comment);
             deletedComments++;
           }
-          
+
           // Delete related user mood pins
           final userPins = await UserMoodPin.db.find(
             session,
@@ -72,7 +72,7 @@ class CleanupTask extends FutureCall {
             await UserMoodPin.db.deleteRow(session, userPin);
             deletedUserPins++;
           }
-          
+
           // Delete related notifications
           final notifications = await MoodCommentNotification.db.find(
             session,
@@ -83,24 +83,25 @@ class CleanupTask extends FutureCall {
             deletedNotifications++;
           }
         }
-        
+
         await MoodPin.db.deleteRow(session, pin);
         deletedPins++;
       }
-      
+
       // Delete expired video posts and files
       final expiredPosts = await VideoPost.db.find(
         session,
         where: (t) => t.expiresAt < now,
       );
-      
+
       for (final post in expiredPosts) {
         // Delete file from storage
         try {
           // Extract path from URL (assumes format: .../videos/filename.mp4)
           final uri = Uri.parse(post.videoUrl);
           final pathSegments = uri.pathSegments;
-          if (pathSegments.length >= 2 && pathSegments[pathSegments.length - 2] == 'videos') {
+          if (pathSegments.length >= 2 &&
+              pathSegments[pathSegments.length - 2] == 'videos') {
             final filename = pathSegments.last;
             await session.storage.deleteFile(
               storageId: 'public',
@@ -110,12 +111,12 @@ class CleanupTask extends FutureCall {
         } catch (e) {
           session.log('Error deleting video file: $e');
         }
-        
+
         // Delete database entry
         await VideoPost.db.deleteRow(session, post);
         deletedVideos++;
       }
-      
+
       session.log(
         'Cleanup completed: $deletedPins mood pins, $deletedComments comments, '
         '$deletedUserPins user pins, $deletedNotifications notifications, '

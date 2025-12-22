@@ -40,16 +40,24 @@ class LoggingEndpoint extends Endpoint {
     // Filter by date range if provided
     var filteredEntries = entries;
     if (startDate != null) {
-      filteredEntries = filteredEntries.where((entry) => 
-        entry.date.isAfter(startDate.subtract(const Duration(seconds: 1))) || 
-        entry.date.isAtSameMomentAs(startDate)
-      ).toList();
+      filteredEntries = filteredEntries
+          .where(
+            (entry) =>
+                entry.date.isAfter(
+                  startDate.subtract(const Duration(seconds: 1)),
+                ) ||
+                entry.date.isAtSameMomentAs(startDate),
+          )
+          .toList();
     }
     if (endDate != null) {
-      filteredEntries = filteredEntries.where((entry) => 
-        entry.date.isBefore(endDate.add(const Duration(days: 1))) || 
-        entry.date.isAtSameMomentAs(endDate)
-      ).toList();
+      filteredEntries = filteredEntries
+          .where(
+            (entry) =>
+                entry.date.isBefore(endDate.add(const Duration(days: 1))) ||
+                entry.date.isAtSameMomentAs(endDate),
+          )
+          .toList();
     }
 
     return filteredEntries;
@@ -71,7 +79,11 @@ class LoggingEndpoint extends Endpoint {
 
     // Find entry for the specific date
     for (final entry in entries) {
-      final entryDate = DateTime(entry.date.year, entry.date.month, entry.date.day);
+      final entryDate = DateTime(
+        entry.date.year,
+        entry.date.month,
+        entry.date.day,
+      );
       if (entryDate.isAtSameMomentAs(normalizedDate)) {
         return entry;
       }

@@ -7,7 +7,7 @@ import '../generated/protocol.dart';
 /// Endpoint for AI-powered insights using Gemini
 class AiEndpoint extends Endpoint {
   /// Generate AI insights based on recent user logs
-  /// 
+  ///
   /// Analyzes patterns in the logs and generates:
   /// - A prediction about future outcomes
   /// - Actionable habit suggestions
@@ -57,7 +57,7 @@ class AiEndpoint extends Endpoint {
     } catch (e, stackTrace) {
       session.log('[AiEndpoint] Error generating insight: $e');
       session.log('[AiEndpoint] Stack trace: $stackTrace');
-      
+
       // Return mock insight on error so app doesn't break
       return _getMockInsight();
     }
@@ -70,12 +70,17 @@ class AiEndpoint extends Endpoint {
     }
 
     final buffer = StringBuffer();
-    buffer.writeln('=== DETAILED LOG ENTRIES (Reference these specifically in your responses) ===');
+    buffer.writeln(
+      '=== DETAILED LOG ENTRIES (Reference these specifically in your responses) ===',
+    );
     buffer.writeln('Total logs: ${logs.length}');
     buffer.writeln('');
 
     // Calculate patterns for context
-    final moods = logs.where((l) => l.mood != null).map((l) => l.mood!).toList();
+    final moods = logs
+        .where((l) => l.mood != null)
+        .map((l) => l.mood!)
+        .toList();
     final allHabits = <String>{};
     final notesWithContent = <String>[];
 
@@ -90,7 +95,9 @@ class AiEndpoint extends Endpoint {
       final avgMood = moods.reduce((a, b) => a + b) / moods.length;
       buffer.writeln('MOOD PATTERNS:');
       buffer.writeln('  - Average mood: ${avgMood.toStringAsFixed(1)}/5');
-      buffer.writeln('  - Mood range: ${moods.reduce((a, b) => a < b ? a : b)}-${moods.reduce((a, b) => a > b ? a : b)}');
+      buffer.writeln(
+        '  - Mood range: ${moods.reduce((a, b) => a < b ? a : b)}-${moods.reduce((a, b) => a > b ? a : b)}',
+      );
       buffer.writeln('  - Total mood entries: ${moods.length}');
       buffer.writeln('');
     }
@@ -104,7 +111,9 @@ class AiEndpoint extends Endpoint {
       buffer.writeln('');
     }
 
-    buffer.writeln('INDIVIDUAL LOG ENTRIES (Reference these by date in your responses):');
+    buffer.writeln(
+      'INDIVIDUAL LOG ENTRIES (Reference these by date in your responses):',
+    );
     buffer.writeln('');
 
     for (var i = 0; i < logs.length; i++) {
@@ -198,7 +207,8 @@ Do not include any text before or after the JSON. Only return the JSON object.
 
       return AiInsight(
         prediction: json['prediction'] as String? ?? 'No prediction available.',
-        suggestions: (json['suggestions'] as List<dynamic>?)
+        suggestions:
+            (json['suggestions'] as List<dynamic>?)
                 ?.map((e) => e.toString())
                 .toList() ??
             [],
@@ -237,4 +247,3 @@ Do not include any text before or after the JSON. Only return the JSON object.
     );
   }
 }
-
