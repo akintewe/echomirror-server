@@ -20,8 +20,9 @@ class CleanupTask extends FutureCall {
 
   /// Register the cleanup task to run hourly
   static void register(Serverpod server) {
-    // Register the future call
-    server.registerFutureCall('cleanup-expired-content', CleanupTask());
+    // Register the future call - parameter order: FutureCall, then name
+    final task = CleanupTask();
+    server.registerFutureCall(task, task.name);
   }
   
   /// Start the periodic cleanup task

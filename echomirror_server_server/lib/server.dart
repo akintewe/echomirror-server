@@ -7,7 +7,7 @@ import 'package:serverpod_auth_idp_server/providers/email.dart';
 import 'src/generated/endpoints.dart';
 import 'src/generated/protocol.dart';
 import 'src/web/routes/root.dart';
-// import 'src/tasks/cleanup_task.dart'; // TODO: Fix FutureCall API usage
+import 'src/tasks/cleanup_task.dart';
 
 /// The starting point of the Serverpod server.
 void run(List<String> args) async {
@@ -36,8 +36,7 @@ void run(List<String> args) async {
   );
 
   // Register Global Mirror cleanup task
-  // TODO: Fix cleanup task - FutureCall API needs to be corrected
-  // CleanupTask.register(pod);
+  CleanupTask.register(pod);
 
   // Setup a default page at the web root.
   pod.webServer.addRoute(RootRoute(), '/');
