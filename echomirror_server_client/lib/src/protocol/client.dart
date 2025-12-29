@@ -275,6 +275,19 @@ class EndpointGlobal extends _i1.EndpointRef {
     },
   );
 
+  /// Upload image and create post
+  _i2.Future<String?> uploadImage(
+    _i8.ByteData imageData,
+    String moodTag,
+  ) => caller.callServerEndpoint<String?>(
+    'global',
+    'uploadImage',
+    {
+      'imageData': imageData,
+      'moodTag': moodTag,
+    },
+  );
+
   /// Get video feed (paginated)
   _i2.Future<List<_i9.VideoPost>> getVideoFeed(
     int offset,

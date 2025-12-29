@@ -317,6 +317,31 @@ class Endpoints extends _i1.EndpointDispatch {
                     params['moodTag'],
                   ),
         ),
+        'uploadImage': _i1.MethodConnector(
+          name: 'uploadImage',
+          params: {
+            'imageData': _i1.ParameterDescription(
+              name: 'imageData',
+              type: _i1.getType<_i9.ByteData>(),
+              nullable: false,
+            ),
+            'moodTag': _i1.ParameterDescription(
+              name: 'moodTag',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['global'] as _i4.GlobalEndpoint).uploadImage(
+                    session,
+                    params['imageData'],
+                    params['moodTag'],
+                  ),
+        ),
         'getVideoFeed': _i1.MethodConnector(
           name: 'getVideoFeed',
           params: {

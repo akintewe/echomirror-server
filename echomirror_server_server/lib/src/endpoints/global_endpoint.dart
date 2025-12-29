@@ -112,6 +112,55 @@ class GlobalEndpoint extends Endpoint {
     }
   }
 
+  /// Upload image and create post
+  Future<String?> uploadImage(
+    Session session,
+    ByteData imageData,
+    String moodTag,
+  ) async {
+    try {
+      // Generate unique filename
+      final timestamp = DateTime.now().millisecondsSinceEpoch;
+      final filename = 'mood_image_$timestamp.jpg';
+
+      // Upload to Serverpod file storage
+      final bytes = imageData.buffer.asUint8List();
+      await session.storage.storeFile(
+        storageId: 'public',
+        path: 'images/$filename',
+        byteData: ByteData.view(bytes.buffer),
+      );
+
+      // Get public URL
+      final imageUrlUri = await session.storage.getPublicUrl(
+        storageId: 'public',
+        path: 'images/$filename',
+      );
+
+      if (imageUrlUri == null) {
+        session.log('Error: Could not generate public URL for image');
+        return null;
+      }
+
+      final imageUrl = imageUrlUri.toString();
+
+      // Create video post (reusing VideoPost model for images too)
+      final post = VideoPost(
+        videoUrl: imageUrl, // Store image URL in videoUrl field
+        moodTag: moodTag,
+        timestamp: DateTime.now(),
+        expiresAt: DateTime.now().add(const Duration(hours: 24)),
+      );
+
+      await VideoPost.db.insertRow(session, post);
+      session.log('Uploaded image: $moodTag, URL: $imageUrl');
+      return imageUrl;
+    } catch (e) {
+      session.log('Error uploading image: $e');
+      return null;
+    }
+  }
+
   /// Get video feed (paginated)
   Future<List<VideoPost>> getVideoFeed(
     Session session,

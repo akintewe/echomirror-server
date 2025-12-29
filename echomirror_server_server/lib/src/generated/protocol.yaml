@@ -12,6 +12,7 @@ global:
   - streamMoodPins:
   - addMoodPin:
   - uploadVideo:
+  - uploadImage:
   - getVideoFeed:
   - getMoodStatistics:
   - addComment:

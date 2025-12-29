@@ -64,7 +64,7 @@ class AiEndpoint extends Endpoint {
     } catch (e, stackTrace) {
       session.log('[AiEndpoint] ERROR generating insight: $e');
       session.log('[AiEndpoint] Stack trace: $stackTrace');
-      
+
       // Re-throw error - no mock data fallback
       throw Exception('Failed to generate AI insight: $e');
     }
