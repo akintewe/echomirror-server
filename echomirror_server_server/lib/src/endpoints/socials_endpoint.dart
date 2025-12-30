@@ -114,8 +114,8 @@ class SocialsEndpoint extends Endpoint {
     int userId,
   ) async {
     // Access config from production.yaml or development.yaml
-    final config = session.serverpod.config;
-    final agoraAppId = config.extra?['agoraAppId'] as String?;
+    // The config structure is: agora.appId in YAML, accessed via config.extra
+    final agoraAppId = session.serverpod.config.extra['agoraAppId'] as String?;
     if (agoraAppId == null || agoraAppId.isEmpty) {
       session.log('Agora App ID not configured in server config.');
       throw Exception('Agora App ID is not configured.');

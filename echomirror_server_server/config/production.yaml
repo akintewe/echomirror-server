@@ -62,7 +62,6 @@ sessionLogs:
 #  concurrencyLimit: 1 # Defaults to 1, a negative or null value removes the limit
 #  scanInterval: 5000 # Unit in milliseconds, defaults to 5000
 
-# Agora WebRTC configuration
-agora:
-  appId: "fb3a771dddcf4608a57e419c84193d9c"
-  # appCertificate: "YOUR_AGORA_APP_CERTIFICATE"  # Optional, for token generation (if needed)
+# Extra configuration for custom settings
+extra:
+  agoraAppId: "fb3a771dddcf4608a57e419c84193d9c"
