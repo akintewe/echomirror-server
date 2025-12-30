@@ -114,7 +114,6 @@ class SocialsEndpoint extends Endpoint {
     int userId,
   ) async {
     // Access config from production.yaml or development.yaml
-    // The config.extra is accessed via session.serverpod.config.extra
     final config = session.serverpod.config;
     final agoraAppId = config.extra?['agoraAppId'] as String?;
     if (agoraAppId == null || agoraAppId.isEmpty) {
