@@ -42,9 +42,12 @@ void run(List<String> args) async {
   pod.webServer.addRoute(RootRoute(), '/');
   pod.webServer.addRoute(RootRoute(), '/index.html');
 
-  // Serve all files in the web/static relative directory under /.
+  // Serve all files in the web/static relative directory under /static.
+  // Note: Using /static/* instead of /** to avoid route conflicts in Serverpod 3.1+
   final root = Directory(Uri(path: 'web/static').toFilePath());
-  pod.webServer.addRoute(StaticRoute.directory(root), '/**');
+  if (root.existsSync()) {
+    pod.webServer.addRoute(StaticRoute.directory(root), '/static/*');
+  }
 
   // Start the server.
   await pod.start();
