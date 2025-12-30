@@ -112,11 +112,9 @@ class SocialsEndpoint extends Endpoint {
     String channelName,
     int userId,
   ) async {
-    // For now, return a placeholder
-    // TODO: Add agoraAppId to your config file and access it properly
     return {
-      'appId': 'YOUR_AGORA_APP_ID',
-      'token': '',
+      'appId': 'fb3a771dddcf4608a57e419c84193d9c',
+      'token': '', // Empty for testing, add token generation for production
       'channelName': channelName,
       'uid': userId.toString(),
     };
