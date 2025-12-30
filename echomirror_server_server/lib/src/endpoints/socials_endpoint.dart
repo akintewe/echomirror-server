@@ -1,8 +1,15 @@
 import 'package:serverpod/serverpod.dart';
+import 'package:agora_token_service/agora_token_service.dart';
 import '../generated/protocol.dart';
 
 /// Socials endpoint for video/voice call sessions
 class SocialsEndpoint extends Endpoint {
+  // Agora credentials
+  static const String _agoraAppId = 'fb3a771dddcf4608a57e419c84193d9c';
+  static const String _agoraAppCertificate = '2050f04ed56b495a92bc128bc88237a7';
+  
+  /// Token expiration time (24 hours)
+  static const int _tokenExpirationInSeconds = 24 * 3600;
   /// Get all active video sessions
   Future<List<VideoSession>> getActiveSessions(Session session) async {
     try {
@@ -106,18 +113,37 @@ class SocialsEndpoint extends Endpoint {
     }
   }
 
-  /// Get Agora credentials for WebRTC
+  /// Get Agora credentials for WebRTC with token generation
   Future<Map<String, String>> getAgoraCredentials(
     Session session,
     String channelName,
     int userId,
   ) async {
-    return {
-      'appId': 'fb3a771dddcf4608a57e419c84193d9c',
-      'token': '', // Empty for testing, add token generation for production
-      'channelName': channelName,
-      'uid': userId.toString(),
-    };
+    try {
+      session.log('Generating Agora token for channel: $channelName, uid: $userId');
+      
+      // Generate RTC token
+      final token = RtcTokenBuilder.build(
+        appId: _agoraAppId,
+        appCertificate: _agoraAppCertificate,
+        channelName: channelName,
+        uid: userId.toString(),
+        role: RtcRole.publisher, // Publisher role allows both sending and receiving
+        expireTimestamp: DateTime.now().millisecondsSinceEpoch ~/ 1000 + _tokenExpirationInSeconds,
+      );
+      
+      session.log('✅ Generated Agora token successfully');
+      
+      return {
+        'appId': _agoraAppId,
+        'token': token,
+        'channelName': channelName,
+        'uid': userId.toString(),
+      };
+    } catch (e) {
+      session.log('❌ Error generating Agora token: $e');
+      rethrow;
+    }
   }
 
   /// End a session (host only)
