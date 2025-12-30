@@ -6,10 +6,9 @@ class SocialsEndpoint extends Endpoint {
   /// Get all active video sessions
   Future<List<VideoSession>> getActiveSessions(Session session) async {
     try {
-      final now = DateTime.now();
       final sessions = await VideoSession.db.find(
         session,
-        where: (t) => t.isActive.equals(true) & t.expiresAt > now,
+        where: (t) => t.isActive.equals(true),
         orderBy: (t) => t.createdAt,
         orderDescending: true,
         limit: 50,
@@ -113,15 +112,10 @@ class SocialsEndpoint extends Endpoint {
     String channelName,
     int userId,
   ) async {
-    // Access config from production.yaml or development.yaml
-    // The config structure is: agora.appId in YAML, accessed via config.extra
-    final agoraAppId = session.serverpod.config.extra['agoraAppId'] as String?;
-    if (agoraAppId == null || agoraAppId.isEmpty) {
-      session.log('Agora App ID not configured in server config.');
-      throw Exception('Agora App ID is not configured.');
-    }
+    // For now, return a placeholder
+    // TODO: Add agoraAppId to your config file and access it properly
     return {
-      'appId': agoraAppId,
+      'appId': 'YOUR_AGORA_APP_ID',
       'token': '',
       'channelName': channelName,
       'uid': userId.toString(),

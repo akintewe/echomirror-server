@@ -19,17 +19,20 @@ import 'mood_pin.dart' as _i6;
 import 'mood_pin_comment.dart' as _i7;
 import 'user_mood_pin.dart' as _i8;
 import 'video_post.dart' as _i9;
-import 'package:echomirror_server_client/src/protocol/log_entry.dart' as _i10;
-import 'package:echomirror_server_client/src/protocol/mood_pin.dart' as _i11;
-import 'package:echomirror_server_client/src/protocol/video_post.dart' as _i12;
+import 'video_session.dart' as _i10;
+import 'package:echomirror_server_client/src/protocol/log_entry.dart' as _i11;
+import 'package:echomirror_server_client/src/protocol/mood_pin.dart' as _i12;
+import 'package:echomirror_server_client/src/protocol/video_post.dart' as _i13;
 import 'package:echomirror_server_client/src/protocol/mood_pin_comment.dart'
-    as _i13;
-import 'package:echomirror_server_client/src/protocol/mood_comment_notification.dart'
     as _i14;
-import 'package:serverpod_auth_idp_client/serverpod_auth_idp_client.dart'
+import 'package:echomirror_server_client/src/protocol/mood_comment_notification.dart'
     as _i15;
-import 'package:serverpod_auth_core_client/serverpod_auth_core_client.dart'
+import 'package:echomirror_server_client/src/protocol/video_session.dart'
     as _i16;
+import 'package:serverpod_auth_idp_client/serverpod_auth_idp_client.dart'
+    as _i17;
+import 'package:serverpod_auth_core_client/serverpod_auth_core_client.dart'
+    as _i18;
 export 'ai_insight.dart';
 export 'greeting.dart';
 export 'log_entry.dart';
@@ -38,6 +41,7 @@ export 'mood_pin.dart';
 export 'mood_pin_comment.dart';
 export 'user_mood_pin.dart';
 export 'video_post.dart';
+export 'video_session.dart';
 export 'client.dart';
 
 class Protocol extends _i1.SerializationManager {
@@ -98,6 +102,9 @@ class Protocol extends _i1.SerializationManager {
     if (t == _i9.VideoPost) {
       return _i9.VideoPost.fromJson(data) as T;
     }
+    if (t == _i10.VideoSession) {
+      return _i10.VideoSession.fromJson(data) as T;
+    }
     if (t == _i1.getType<_i2.AiInsight?>()) {
       return (data != null ? _i2.AiInsight.fromJson(data) : null) as T;
     }
@@ -123,6 +130,9 @@ class Protocol extends _i1.SerializationManager {
     if (t == _i1.getType<_i9.VideoPost?>()) {
       return (data != null ? _i9.VideoPost.fromJson(data) : null) as T;
     }
+    if (t == _i1.getType<_i10.VideoSession?>()) {
+      return (data != null ? _i10.VideoSession.fromJson(data) : null) as T;
+    }
     if (t == List<String>) {
       return (data as List).map((e) => deserialize<String>(e)).toList() as T;
     }
@@ -132,16 +142,16 @@ class Protocol extends _i1.SerializationManager {
               : null)
           as T;
     }
-    if (t == List<_i10.LogEntry>) {
-      return (data as List).map((e) => deserialize<_i10.LogEntry>(e)).toList()
+    if (t == List<_i11.LogEntry>) {
+      return (data as List).map((e) => deserialize<_i11.LogEntry>(e)).toList()
           as T;
     }
-    if (t == List<_i11.MoodPin>) {
-      return (data as List).map((e) => deserialize<_i11.MoodPin>(e)).toList()
+    if (t == List<_i12.MoodPin>) {
+      return (data as List).map((e) => deserialize<_i12.MoodPin>(e)).toList()
           as T;
     }
-    if (t == List<_i12.VideoPost>) {
-      return (data as List).map((e) => deserialize<_i12.VideoPost>(e)).toList()
+    if (t == List<_i13.VideoPost>) {
+      return (data as List).map((e) => deserialize<_i13.VideoPost>(e)).toList()
           as T;
     }
     if (t == Map<String, int>) {
@@ -150,26 +160,38 @@ class Protocol extends _i1.SerializationManager {
           )
           as T;
     }
-    if (t == List<_i13.MoodPinComment>) {
+    if (t == List<_i14.MoodPinComment>) {
       return (data as List)
-              .map((e) => deserialize<_i13.MoodPinComment>(e))
+              .map((e) => deserialize<_i14.MoodPinComment>(e))
               .toList()
           as T;
     }
-    if (t == List<_i14.MoodCommentNotification>) {
+    if (t == List<_i15.MoodCommentNotification>) {
       return (data as List)
-              .map((e) => deserialize<_i14.MoodCommentNotification>(e))
+              .map((e) => deserialize<_i15.MoodCommentNotification>(e))
               .toList()
+          as T;
+    }
+    if (t == List<_i16.VideoSession>) {
+      return (data as List)
+              .map((e) => deserialize<_i16.VideoSession>(e))
+              .toList()
+          as T;
+    }
+    if (t == Map<String, String>) {
+      return (data as Map).map(
+            (k, v) => MapEntry(deserialize<String>(k), deserialize<String>(v)),
+          )
           as T;
     }
     if (t == List<String>) {
       return (data as List).map((e) => deserialize<String>(e)).toList() as T;
     }
     try {
-      return _i15.Protocol().deserialize<T>(data, t);
+      return _i17.Protocol().deserialize<T>(data, t);
     } on _i1.DeserializationTypeNotFoundException catch (_) {}
     try {
-      return _i16.Protocol().deserialize<T>(data, t);
+      return _i18.Protocol().deserialize<T>(data, t);
     } on _i1.DeserializationTypeNotFoundException catch (_) {}
     return super.deserialize<T>(data, t);
   }
@@ -184,6 +206,7 @@ class Protocol extends _i1.SerializationManager {
       _i7.MoodPinComment => 'MoodPinComment',
       _i8.UserMoodPin => 'UserMoodPin',
       _i9.VideoPost => 'VideoPost',
+      _i10.VideoSession => 'VideoSession',
       _ => null,
     };
   }
@@ -217,16 +240,18 @@ class Protocol extends _i1.SerializationManager {
         return 'UserMoodPin';
       case _i9.VideoPost():
         return 'VideoPost';
+      case _i10.VideoSession():
+        return 'VideoSession';
     }
-    className = _i15.Protocol().getClassNameForObject(data);
+    className = _i17.Protocol().getClassNameForObject(data);
     if (className != null) {
       return 'serverpod_auth_idp.$className';
     }
-    className = _i16.Protocol().getClassNameForObject(data);
+    className = _i18.Protocol().getClassNameForObject(data);
     if (className != null) {
       return 'serverpod_auth_core.$className';
     }
-    if (data is List<_i11.MoodPin>) {
+    if (data is List<_i12.MoodPin>) {
       return 'List<MoodPin>';
     }
     return null;
@@ -262,16 +287,19 @@ class Protocol extends _i1.SerializationManager {
     if (dataClassName == 'VideoPost') {
       return deserialize<_i9.VideoPost>(data['data']);
     }
+    if (dataClassName == 'VideoSession') {
+      return deserialize<_i10.VideoSession>(data['data']);
+    }
     if (dataClassName.startsWith('serverpod_auth_idp.')) {
       data['className'] = dataClassName.substring(19);
-      return _i15.Protocol().deserializeByClassName(data);
+      return _i17.Protocol().deserializeByClassName(data);
     }
     if (dataClassName.startsWith('serverpod_auth_core.')) {
       data['className'] = dataClassName.substring(20);
-      return _i16.Protocol().deserializeByClassName(data);
+      return _i18.Protocol().deserializeByClassName(data);
     }
     if (dataClassName == 'List<MoodPin>') {
-      return deserialize<List<_i11.MoodPin>>(data['data']);
+      return deserialize<List<_i12.MoodPin>>(data['data']);
     }
     return super.deserializeByClassName(data);
   }

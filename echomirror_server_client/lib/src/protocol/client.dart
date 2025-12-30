@@ -25,8 +25,10 @@ import 'package:echomirror_server_client/src/protocol/mood_pin_comment.dart'
     as _i10;
 import 'package:echomirror_server_client/src/protocol/mood_comment_notification.dart'
     as _i11;
-import 'package:echomirror_server_client/src/protocol/greeting.dart' as _i12;
-import 'protocol.dart' as _i13;
+import 'package:echomirror_server_client/src/protocol/video_session.dart'
+    as _i12;
+import 'package:echomirror_server_client/src/protocol/greeting.dart' as _i13;
+import 'protocol.dart' as _i14;
 
 /// Endpoint for AI-powered insights using Gemini
 /// {@category Endpoint}
@@ -423,6 +425,92 @@ class EndpointJwtRefresh extends _i6.EndpointRefreshJwtTokens {
   );
 }
 
+/// Socials endpoint for video/voice call sessions
+/// {@category Endpoint}
+class EndpointSocials extends _i1.EndpointRef {
+  EndpointSocials(_i1.EndpointCaller caller) : super(caller);
+
+  @override
+  String get name => 'socials';
+
+  /// Get all active video sessions
+  _i2.Future<List<_i12.VideoSession>> getActiveSessions() =>
+      caller.callServerEndpoint<List<_i12.VideoSession>>(
+        'socials',
+        'getActiveSessions',
+        {},
+      );
+
+  /// Create a new video session
+  _i2.Future<_i12.VideoSession> createSession(
+    String title,
+    String hostId,
+    String hostName,
+    String? hostAvatarUrl,
+    bool isVoiceOnly,
+  ) => caller.callServerEndpoint<_i12.VideoSession>(
+    'socials',
+    'createSession',
+    {
+      'title': title,
+      'hostId': hostId,
+      'hostName': hostName,
+      'hostAvatarUrl': hostAvatarUrl,
+      'isVoiceOnly': isVoiceOnly,
+    },
+  );
+
+  /// Join a video session
+  _i2.Future<bool> joinSession(int sessionId) =>
+      caller.callServerEndpoint<bool>(
+        'socials',
+        'joinSession',
+        {'sessionId': sessionId},
+      );
+
+  /// Leave a video session
+  _i2.Future<void> leaveSession(int sessionId) =>
+      caller.callServerEndpoint<void>(
+        'socials',
+        'leaveSession',
+        {'sessionId': sessionId},
+      );
+
+  /// Get session details by ID
+  _i2.Future<_i12.VideoSession?> getSession(int sessionId) =>
+      caller.callServerEndpoint<_i12.VideoSession?>(
+        'socials',
+        'getSession',
+        {'sessionId': sessionId},
+      );
+
+  /// Get Agora credentials for WebRTC
+  _i2.Future<Map<String, String>> getAgoraCredentials(
+    String channelName,
+    int userId,
+  ) => caller.callServerEndpoint<Map<String, String>>(
+    'socials',
+    'getAgoraCredentials',
+    {
+      'channelName': channelName,
+      'userId': userId,
+    },
+  );
+
+  /// End a session (host only)
+  _i2.Future<bool> endSession(
+    int sessionId,
+    String hostId,
+  ) => caller.callServerEndpoint<bool>(
+    'socials',
+    'endSession',
+    {
+      'sessionId': sessionId,
+      'hostId': hostId,
+    },
+  );
+}
+
 /// This is an example endpoint that returns a greeting message through
 /// its [hello] method.
 /// {@category Endpoint}
@@ -433,8 +521,8 @@ class EndpointGreeting extends _i1.EndpointRef {
   String get name => 'greeting';
 
   /// Returns a personalized greeting message: "Hello {name}".
-  _i2.Future<_i12.Greeting> hello(String name) =>
-      caller.callServerEndpoint<_i12.Greeting>(
+  _i2.Future<_i13.Greeting> hello(String name) =>
+      caller.callServerEndpoint<_i13.Greeting>(
         'greeting',
         'hello',
         {'name': name},
@@ -562,7 +650,7 @@ class Client extends _i1.ServerpodClientShared {
     bool? disconnectStreamsOnLostInternetConnection,
   }) : super(
          host,
-         _i13.Protocol(),
+         _i14.Protocol(),
          securityContext: securityContext,
          streamingConnectionTimeout: streamingConnectionTimeout,
          connectionTimeout: connectionTimeout,
@@ -575,6 +663,7 @@ class Client extends _i1.ServerpodClientShared {
     emailIdp = EndpointEmailIdp(this);
     global = EndpointGlobal(this);
     jwtRefresh = EndpointJwtRefresh(this);
+    socials = EndpointSocials(this);
     greeting = EndpointGreeting(this);
     logging = EndpointLogging(this);
     modules = Modules(this);
@@ -588,6 +677,8 @@ class Client extends _i1.ServerpodClientShared {
 
   late final EndpointJwtRefresh jwtRefresh;
 
+  late final EndpointSocials socials;
+
   late final EndpointGreeting greeting;
 
   late final EndpointLogging logging;
@@ -600,6 +691,7 @@ class Client extends _i1.ServerpodClientShared {
     'emailIdp': emailIdp,
     'global': global,
     'jwtRefresh': jwtRefresh,
+    'socials': socials,
     'greeting': greeting,
     'logging': logging,
   };

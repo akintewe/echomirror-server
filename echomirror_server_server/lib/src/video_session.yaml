@@ -13,7 +13,7 @@ fields:
   isActive: bool
 indexes:
   created_at_idx:
-    fields: createdAt DESC
+    fields: createdAt
   expires_at_idx:
     fields: expiresAt
   is_active_idx:

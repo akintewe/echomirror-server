@@ -15,14 +15,15 @@ import '../endpoints/ai_endpoint.dart' as _i2;
 import '../endpoints/email_idp_endpoint.dart' as _i3;
 import '../endpoints/global_endpoint.dart' as _i4;
 import '../endpoints/jwt_refresh_endpoint.dart' as _i5;
-import '../greeting_endpoint.dart' as _i6;
-import '../logging_endpoint.dart' as _i7;
-import 'package:echomirror_server_server/src/generated/log_entry.dart' as _i8;
-import 'dart:typed_data' as _i9;
+import '../endpoints/socials_endpoint.dart' as _i6;
+import '../greeting_endpoint.dart' as _i7;
+import '../logging_endpoint.dart' as _i8;
+import 'package:echomirror_server_server/src/generated/log_entry.dart' as _i9;
+import 'dart:typed_data' as _i10;
 import 'package:serverpod_auth_idp_server/serverpod_auth_idp_server.dart'
-    as _i10;
-import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
     as _i11;
+import 'package:serverpod_auth_core_server/serverpod_auth_core_server.dart'
+    as _i12;
 
 class Endpoints extends _i1.EndpointDispatch {
   @override
@@ -52,13 +53,19 @@ class Endpoints extends _i1.EndpointDispatch {
           'jwtRefresh',
           null,
         ),
-      'greeting': _i6.GreetingEndpoint()
+      'socials': _i6.SocialsEndpoint()
+        ..initialize(
+          server,
+          'socials',
+          null,
+        ),
+      'greeting': _i7.GreetingEndpoint()
         ..initialize(
           server,
           'greeting',
           null,
         ),
-      'logging': _i7.LoggingEndpoint()
+      'logging': _i8.LoggingEndpoint()
         ..initialize(
           server,
           'logging',
@@ -74,7 +81,7 @@ class Endpoints extends _i1.EndpointDispatch {
           params: {
             'recentLogs': _i1.ParameterDescription(
               name: 'recentLogs',
-              type: _i1.getType<List<_i8.LogEntry>>(),
+              type: _i1.getType<List<_i9.LogEntry>>(),
               nullable: false,
             ),
           },
@@ -297,7 +304,7 @@ class Endpoints extends _i1.EndpointDispatch {
           params: {
             'videoData': _i1.ParameterDescription(
               name: 'videoData',
-              type: _i1.getType<_i9.ByteData>(),
+              type: _i1.getType<_i10.ByteData>(),
               nullable: false,
             ),
             'moodTag': _i1.ParameterDescription(
@@ -322,7 +329,7 @@ class Endpoints extends _i1.EndpointDispatch {
           params: {
             'imageData': _i1.ParameterDescription(
               name: 'imageData',
-              type: _i1.getType<_i9.ByteData>(),
+              type: _i1.getType<_i10.ByteData>(),
               nullable: false,
             ),
             'moodTag': _i1.ParameterDescription(
@@ -562,6 +569,172 @@ class Endpoints extends _i1.EndpointDispatch {
         ),
       },
     );
+    connectors['socials'] = _i1.EndpointConnector(
+      name: 'socials',
+      endpoint: endpoints['socials']!,
+      methodConnectors: {
+        'getActiveSessions': _i1.MethodConnector(
+          name: 'getActiveSessions',
+          params: {},
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['socials'] as _i6.SocialsEndpoint)
+                  .getActiveSessions(session),
+        ),
+        'createSession': _i1.MethodConnector(
+          name: 'createSession',
+          params: {
+            'title': _i1.ParameterDescription(
+              name: 'title',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+            'hostId': _i1.ParameterDescription(
+              name: 'hostId',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+            'hostName': _i1.ParameterDescription(
+              name: 'hostName',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+            'hostAvatarUrl': _i1.ParameterDescription(
+              name: 'hostAvatarUrl',
+              type: _i1.getType<String?>(),
+              nullable: true,
+            ),
+            'isVoiceOnly': _i1.ParameterDescription(
+              name: 'isVoiceOnly',
+              type: _i1.getType<bool>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['socials'] as _i6.SocialsEndpoint).createSession(
+                    session,
+                    params['title'],
+                    params['hostId'],
+                    params['hostName'],
+                    params['hostAvatarUrl'],
+                    params['isVoiceOnly'],
+                  ),
+        ),
+        'joinSession': _i1.MethodConnector(
+          name: 'joinSession',
+          params: {
+            'sessionId': _i1.ParameterDescription(
+              name: 'sessionId',
+              type: _i1.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['socials'] as _i6.SocialsEndpoint).joinSession(
+                    session,
+                    params['sessionId'],
+                  ),
+        ),
+        'leaveSession': _i1.MethodConnector(
+          name: 'leaveSession',
+          params: {
+            'sessionId': _i1.ParameterDescription(
+              name: 'sessionId',
+              type: _i1.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['socials'] as _i6.SocialsEndpoint).leaveSession(
+                    session,
+                    params['sessionId'],
+                  ),
+        ),
+        'getSession': _i1.MethodConnector(
+          name: 'getSession',
+          params: {
+            'sessionId': _i1.ParameterDescription(
+              name: 'sessionId',
+              type: _i1.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['socials'] as _i6.SocialsEndpoint).getSession(
+                    session,
+                    params['sessionId'],
+                  ),
+        ),
+        'getAgoraCredentials': _i1.MethodConnector(
+          name: 'getAgoraCredentials',
+          params: {
+            'channelName': _i1.ParameterDescription(
+              name: 'channelName',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+            'userId': _i1.ParameterDescription(
+              name: 'userId',
+              type: _i1.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['socials'] as _i6.SocialsEndpoint)
+                  .getAgoraCredentials(
+                    session,
+                    params['channelName'],
+                    params['userId'],
+                  ),
+        ),
+        'endSession': _i1.MethodConnector(
+          name: 'endSession',
+          params: {
+            'sessionId': _i1.ParameterDescription(
+              name: 'sessionId',
+              type: _i1.getType<int>(),
+              nullable: false,
+            ),
+            'hostId': _i1.ParameterDescription(
+              name: 'hostId',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['socials'] as _i6.SocialsEndpoint).endSession(
+                    session,
+                    params['sessionId'],
+                    params['hostId'],
+                  ),
+        ),
+      },
+    );
     connectors['greeting'] = _i1.EndpointConnector(
       name: 'greeting',
       endpoint: endpoints['greeting']!,
@@ -579,7 +752,7 @@ class Endpoints extends _i1.EndpointDispatch {
               (
                 _i1.Session session,
                 Map<String, dynamic> params,
-              ) async => (endpoints['greeting'] as _i6.GreetingEndpoint).hello(
+              ) async => (endpoints['greeting'] as _i7.GreetingEndpoint).hello(
                 session,
                 params['name'],
               ),
@@ -624,7 +797,7 @@ class Endpoints extends _i1.EndpointDispatch {
                 _i1.Session session,
                 Map<String, dynamic> params,
               ) async =>
-                  (endpoints['logging'] as _i7.LoggingEndpoint).createEntry(
+                  (endpoints['logging'] as _i8.LoggingEndpoint).createEntry(
                     session,
                     params['userId'],
                     params['date'],
@@ -657,7 +830,7 @@ class Endpoints extends _i1.EndpointDispatch {
                 _i1.Session session,
                 Map<String, dynamic> params,
               ) async =>
-                  (endpoints['logging'] as _i7.LoggingEndpoint).getEntries(
+                  (endpoints['logging'] as _i8.LoggingEndpoint).getEntries(
                     session,
                     params['userId'],
                     startDate: params['startDate'],
@@ -683,7 +856,7 @@ class Endpoints extends _i1.EndpointDispatch {
                 _i1.Session session,
                 Map<String, dynamic> params,
               ) async =>
-                  (endpoints['logging'] as _i7.LoggingEndpoint).getEntryForDate(
+                  (endpoints['logging'] as _i8.LoggingEndpoint).getEntryForDate(
                     session,
                     params['userId'],
                     params['date'],
@@ -728,7 +901,7 @@ class Endpoints extends _i1.EndpointDispatch {
                 _i1.Session session,
                 Map<String, dynamic> params,
               ) async =>
-                  (endpoints['logging'] as _i7.LoggingEndpoint).updateEntry(
+                  (endpoints['logging'] as _i8.LoggingEndpoint).updateEntry(
                     session,
                     params['userId'],
                     params['entryId'],
@@ -757,7 +930,7 @@ class Endpoints extends _i1.EndpointDispatch {
                 _i1.Session session,
                 Map<String, dynamic> params,
               ) async =>
-                  (endpoints['logging'] as _i7.LoggingEndpoint).deleteEntry(
+                  (endpoints['logging'] as _i8.LoggingEndpoint).deleteEntry(
                     session,
                     params['userId'],
                     params['entryId'],
@@ -765,9 +938,9 @@ class Endpoints extends _i1.EndpointDispatch {
         ),
       },
     );
-    modules['serverpod_auth_idp'] = _i10.Endpoints()
+    modules['serverpod_auth_idp'] = _i11.Endpoints()
       ..initializeEndpoints(server);
-    modules['serverpod_auth_core'] = _i11.Endpoints()
+    modules['serverpod_auth_core'] = _i12.Endpoints()
       ..initializeEndpoints(server);
   }
 }

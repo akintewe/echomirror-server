@@ -24,6 +24,14 @@ global:
   - generateClusterEncouragement:
 jwtRefresh:
   - refreshAccessToken:
+socials:
+  - getActiveSessions:
+  - createSession:
+  - joinSession:
+  - leaveSession:
+  - getSession:
+  - getAgoraCredentials:
+  - endSession:
 greeting:
   - hello:
 logging:
