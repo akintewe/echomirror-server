@@ -70,6 +70,75 @@ class AiEndpoint extends Endpoint {
     }
   }
 
+  /// Generate a free-form chat response using Gemini
+  /// This allows the AI butler to have natural conversations without hardcoded responses
+  Future<String> generateChatResponse(
+    Session session,
+    String userMessage,
+    String? context,
+  ) async {
+    try {
+      // Fetch API key from environment
+      final apiKey = Platform.environment['GEMINI_API_KEY'];
+      
+      if (apiKey == null || apiKey.isEmpty) {
+        session.log('[AiEndpoint] ERROR: GEMINI_API_KEY not found for chat');
+        throw Exception('GEMINI_API_KEY not configured');
+      }
+      
+      // Initialize Gemini model
+      final model = GenerativeModel(
+        model: 'gemini-2.0-flash-exp',
+        apiKey: apiKey,
+      );
+      
+      // Build a natural, conversational prompt
+      final prompt = context != null
+          ? '''You are a compassionate AI mental health assistant and butler for EchoMirror, a mental health support app. 
+
+Context: $context
+
+User's message: $userMessage
+
+Provide a warm, empathetic, and helpful response. Be conversational, caring, and natural. You can:
+- Offer emotional support and validation
+- Provide guidance on mental health topics
+- Recommend resources when appropriate
+- Help users understand their feelings
+- Be a supportive listener
+
+Keep your response concise but meaningful (2-3 paragraphs max). Be genuine and avoid generic responses.'''
+          : '''You are a compassionate AI mental health assistant and butler for EchoMirror, a mental health support app.
+
+User's message: $userMessage
+
+Provide a warm, empathetic, and helpful response. Be conversational, caring, and natural. You can:
+- Offer emotional support and validation
+- Provide guidance on mental health topics
+- Recommend resources when appropriate
+- Help users understand their feelings
+- Be a supportive listener
+
+Keep your response concise but meaningful (2-3 paragraphs max). Be genuine and avoid generic responses.''';
+      
+      // Generate content
+      final response = await model.generateContent([Content.text(prompt)]);
+      final responseText = response.text;
+      
+      if (responseText == null || responseText.isEmpty) {
+        session.log('[AiEndpoint] ERROR: Empty chat response from Gemini');
+        throw Exception('Gemini API returned empty response');
+      }
+      
+      session.log('[AiEndpoint] ✅ Generated chat response successfully');
+      return responseText;
+    } catch (e, stackTrace) {
+      session.log('[AiEndpoint] ERROR generating chat response: $e');
+      session.log('[AiEndpoint] Stack trace: $stackTrace');
+      throw Exception('Failed to generate chat response: $e');
+    }
+  }
+
   /// Serialize logs into a detailed text summary for Gemini to reference
   String _serializeLogs(List<LogEntry> logs) {
     if (logs.isEmpty) {

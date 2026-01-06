@@ -1,0 +1,104 @@
+SERVERPOD version: 3.1.1, dart: 3.10.0 (stable) (Thu Nov 6 05:24:55 2025 -0800) on "macos_x64", time: 2026-01-06 20:55:44.028940Z
+runMode: development
+serverId: default
+role: monolith
+loggingMode: normal
+applyMigrations: false
+applyRepairMigration: false
+SERVERPOD initialized, time: 2026-01-06 20:55:44.163997Z
+[Server] ✅ Email service initialized
+2026-01-06 20:55:44.768833Z WebServer  INFO: Webserver listening on http://localhost:8082
+TIME                        ID         TYPE           CONTEXT                  DETAILS
+--------------------------- ---------- -------------- ------------------------ ------------------------------
+2026-01-06 21:06:47.500775Z  635023181 LOG            INFO                     message=[EmailIdp] 📧 Registration code for nathanakin638@gmail.com: qubg947i
+2026-01-06 21:06:47.503324Z  635023181 METHOD         emailIdp.startRegistration user=null, queries=4, duration=993µs
+[EmailService] ❌ Error sending verification email to nathanakin638@gmail.com: Authentication Failed (code: 535), response:
+< 5.7.8 Username and Password not accepted. For more information, go to
+< 5.7.8  https://support.google.com/mail/?p=BadCredentials 5b1f17b1804b1-47d7fb2a0fbsm26791395e9.8 - gsmtp
+2026-01-06 21:06:49.721829Z ERROR: Internal server error. Zoned exception.
+2026-01-06 21:06:49.721829Z ERROR: Bad state: Session is closed, and logging can no longer be performed.
+#0      Session.log (package:serverpod/src/server/session.dart:260:7)
+#1      _sendRegistrationCode (package:echomirror_server_server/server.dart:100:15)
+<asynchronous suspension>
+
+2026-01-06 21:07:35.566607Z  335635726 METHOD         emailIdp.login           user=null, queries=3, duration=69µs
+2026-01-06 21:07:35.566607Z  335635726 ERROR          n/a                      EmailAccountLoginException(reason: invalidCredentials)
+2026-01-06 21:07:35.566607Z  335635726 STACK TRACE    n/a                      #0      EmailIdpUtils.withReplacedServerEmailException (package:serverpod_auth_idp_server/src/providers/email/business/email_idp_utils.dart:77:11)
+<asynchronous suspension>
+#1      PgConnectionImplementation.runTx.<anonymous closure> (package:postgres/src/v3/connection.dart:591:24)
+<asynchronous suspension>
+#2      Pool.withResource (package:pool/pool.dart:127:14)
+<asynchronous suspension>
+#3      PoolImplementation.withConnection (package:postgres/src/pool/pool_impl.dart:153:16)
+<asynchronous suspension>
+#4      Database.transaction (package:serverpod/src/database/database.dart:399:12)
+<asynchronous suspension>
+#5      Server._handleEndpointCall (package:serverpod/src/server/server.dart:444:22)
+<asynchronous suspension>
+#6      Server._endpoints (package:serverpod/src/server/server.dart:311:12)
+<asynchronous suspension>
+#7      Server._reportException.<anonymous closure> (package:serverpod/src/server/server.dart:205:16)
+<asynchronous suspension>
+#8      Server._headers.<anonymous closure> (package:serverpod/src/server/server.dart:286:22)
+<asynchronous suspension>
+#9      _RoutingMiddlewareBuilder.call.<anonymous closure> (package:relic/src/middleware/routing_middleware.dart:121:18)
+<asynchronous suspension>
+#10     _RelicServer._wrapHandlerWithMiddleware.<anonymous closure> (package:relic/src/relic_server.dart:151:24)
+<asynchronous suspension>
+#11     _RelicServer._handleRequest (package:relic/src/relic_server.dart:127:22)
+<asynchronous suspension>
+
+2026-01-06 21:07:43.570252Z  478862426 METHOD         emailIdp.login           user=null, queries=3, duration=65µs
+2026-01-06 21:07:43.570252Z  478862426 ERROR          n/a                      EmailAccountLoginException(reason: invalidCredentials)
+2026-01-06 21:07:43.570252Z  478862426 STACK TRACE    n/a                      #0      EmailIdpUtils.withReplacedServerEmailException (package:serverpod_auth_idp_server/src/providers/email/business/email_idp_utils.dart:77:11)
+<asynchronous suspension>
+#1      PgConnectionImplementation.runTx.<anonymous closure> (package:postgres/src/v3/connection.dart:591:24)
+<asynchronous suspension>
+#2      Pool.withResource (package:pool/pool.dart:127:14)
+<asynchronous suspension>
+#3      PoolImplementation.withConnection (package:postgres/src/pool/pool_impl.dart:153:16)
+<asynchronous suspension>
+#4      Database.transaction (package:serverpod/src/database/database.dart:399:12)
+<asynchronous suspension>
+#5      Server._handleEndpointCall (package:serverpod/src/server/server.dart:444:22)
+<asynchronous suspension>
+#6      Server._endpoints (package:serverpod/src/server/server.dart:311:12)
+<asynchronous suspension>
+#7      Server._reportException.<anonymous closure> (package:serverpod/src/server/server.dart:205:16)
+<asynchronous suspension>
+#8      Server._headers.<anonymous closure> (package:serverpod/src/server/server.dart:286:22)
+<asynchronous suspension>
+#9      _RoutingMiddlewareBuilder.call.<anonymous closure> (package:relic/src/middleware/routing_middleware.dart:121:18)
+<asynchronous suspension>
+#10     _RelicServer._wrapHandlerWithMiddleware.<anonymous closure> (package:relic/src/relic_server.dart:151:24)
+<asynchronous suspension>
+#11     _RelicServer._handleRequest (package:relic/src/relic_server.dart:127:22)
+<asynchronous suspension>
+
+2026-01-06 21:07:46.356817Z  375197013 METHOD         emailIdp.login           user=null, queries=3, duration=18µs
+2026-01-06 21:07:46.356817Z  375197013 ERROR          n/a                      EmailAccountLoginException(reason: invalidCredentials)
+2026-01-06 21:07:46.356817Z  375197013 STACK TRACE    n/a                      #0      EmailIdpUtils.withReplacedServerEmailException (package:serverpod_auth_idp_server/src/providers/email/business/email_idp_utils.dart:77:11)
+<asynchronous suspension>
+#1      PgConnectionImplementation.runTx.<anonymous closure> (package:postgres/src/v3/connection.dart:591:24)
+<asynchronous suspension>
+#2      Pool.withResource (package:pool/pool.dart:127:14)
+<asynchronous suspension>
+#3      PoolImplementation.withConnection (package:postgres/src/pool/pool_impl.dart:153:16)
+<asynchronous suspension>
+#4      Database.transaction (package:serverpod/src/database/database.dart:399:12)
+<asynchronous suspension>
+#5      Server._handleEndpointCall (package:serverpod/src/server/server.dart:444:22)
+<asynchronous suspension>
+#6      Server._endpoints (package:serverpod/src/server/server.dart:311:12)
+<asynchronous suspension>
+#7      Server._reportException.<anonymous closure> (package:serverpod/src/server/server.dart:205:16)
+<asynchronous suspension>
+#8      Server._headers.<anonymous closure> (package:serverpod/src/server/server.dart:286:22)
+<asynchronous suspension>
+#9      _RoutingMiddlewareBuilder.call.<anonymous closure> (package:relic/src/middleware/routing_middleware.dart:121:18)
+<asynchronous suspension>
+#10     _RelicServer._wrapHandlerWithMiddleware.<anonymous closure> (package:relic/src/relic_server.dart:151:24)
+<asynchronous suspension>
+#11     _RelicServer._handleRequest (package:relic/src/relic_server.dart:127:22)
+<asynchronous suspension>
+

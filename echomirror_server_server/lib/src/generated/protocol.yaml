@@ -1,5 +1,6 @@
 ai:
   - generateInsight:
+  - generateChatResponse:
 emailIdp:
   - login:
   - startRegistration:
@@ -32,6 +33,19 @@ socials:
   - getSession:
   - getAgoraCredentials:
   - endSession:
+  - createScheduledSession:
+  - getUpcomingScheduledSessions:
+  - getAllUpcomingScheduledSessions:
+  - cancelScheduledSession:
+  - startScheduledSession:
+  - getSessionsNeedingNotification:
+  - markSessionAsNotified:
+  - uploadStoryImage:
+  - createStory:
+  - getActiveStories:
+  - getUserStories:
+  - viewStory:
+  - deleteStory:
 greeting:
   - hello:
 logging:

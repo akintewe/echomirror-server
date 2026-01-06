@@ -44,11 +44,11 @@ class EmailService {
         ..html = _buildVerificationEmailHtml(verificationCode)
         ..text = _buildVerificationEmailText(verificationCode);
 
-      final sendReport = await send(message, smtpServer);
-      print('[EmailService] ✅ Verification email sent to $toEmail');
+      await send(message, smtpServer);
+      debugPrint('[EmailService] ✅ Verification email sent to $toEmail');
       return true;
     } catch (e) {
-      print('[EmailService] ❌ Error sending verification email to $toEmail: $e');
+      debugPrint('[EmailService] ❌ Error sending verification email to $toEmail: $e');
       return false;
     }
   }
@@ -74,11 +74,11 @@ class EmailService {
         ..html = _buildPasswordResetEmailHtml(resetCode)
         ..text = _buildPasswordResetEmailText(resetCode);
 
-      final sendReport = await send(message, smtpServer);
-      print('[EmailService] ✅ Password reset email sent to $toEmail');
+      await send(message, smtpServer);
+      debugPrint('[EmailService] ✅ Password reset email sent to $toEmail');
       return true;
     } catch (e) {
-      print('[EmailService] ❌ Error sending password reset email to $toEmail: $e');
+      debugPrint('[EmailService] ❌ Error sending password reset email to $toEmail: $e');
       return false;
     }
   }

@@ -22,24 +22,31 @@ import 'log_entry.dart' as _i7;
 import 'mood_comment_notification.dart' as _i8;
 import 'mood_pin.dart' as _i9;
 import 'mood_pin_comment.dart' as _i10;
-import 'user_mood_pin.dart' as _i11;
-import 'video_post.dart' as _i12;
-import 'video_session.dart' as _i13;
-import 'package:echomirror_server_server/src/generated/log_entry.dart' as _i14;
-import 'package:echomirror_server_server/src/generated/mood_pin.dart' as _i15;
-import 'package:echomirror_server_server/src/generated/video_post.dart' as _i16;
+import 'scheduled_session.dart' as _i11;
+import 'story.dart' as _i12;
+import 'user_mood_pin.dart' as _i13;
+import 'video_post.dart' as _i14;
+import 'video_session.dart' as _i15;
+import 'package:echomirror_server_server/src/generated/log_entry.dart' as _i16;
+import 'package:echomirror_server_server/src/generated/mood_pin.dart' as _i17;
+import 'package:echomirror_server_server/src/generated/video_post.dart' as _i18;
 import 'package:echomirror_server_server/src/generated/mood_pin_comment.dart'
-    as _i17;
-import 'package:echomirror_server_server/src/generated/mood_comment_notification.dart'
-    as _i18;
-import 'package:echomirror_server_server/src/generated/video_session.dart'
     as _i19;
+import 'package:echomirror_server_server/src/generated/mood_comment_notification.dart'
+    as _i20;
+import 'package:echomirror_server_server/src/generated/video_session.dart'
+    as _i21;
+import 'package:echomirror_server_server/src/generated/scheduled_session.dart'
+    as _i22;
+import 'package:echomirror_server_server/src/generated/story.dart' as _i23;
 export 'ai_insight.dart';
 export 'greeting.dart';
 export 'log_entry.dart';
 export 'mood_comment_notification.dart';
 export 'mood_pin.dart';
 export 'mood_pin_comment.dart';
+export 'scheduled_session.dart';
+export 'story.dart';
 export 'user_mood_pin.dart';
 export 'video_post.dart';
 export 'video_session.dart';
@@ -428,6 +435,278 @@ class Protocol extends _i1.SerializationManagerServer {
       managed: true,
     ),
     _i2.TableDefinition(
+      name: 'scheduled_sessions',
+      dartName: 'ScheduledSession',
+      schema: 'public',
+      module: 'echomirror_server',
+      columns: [
+        _i2.ColumnDefinition(
+          name: 'id',
+          columnType: _i2.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'nextval(\'scheduled_sessions_id_seq\'::regclass)',
+        ),
+        _i2.ColumnDefinition(
+          name: 'hostId',
+          columnType: _i2.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _i2.ColumnDefinition(
+          name: 'hostName',
+          columnType: _i2.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _i2.ColumnDefinition(
+          name: 'hostAvatarUrl',
+          columnType: _i2.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _i2.ColumnDefinition(
+          name: 'title',
+          columnType: _i2.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _i2.ColumnDefinition(
+          name: 'description',
+          columnType: _i2.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _i2.ColumnDefinition(
+          name: 'scheduledTime',
+          columnType: _i2.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+        ),
+        _i2.ColumnDefinition(
+          name: 'createdAt',
+          columnType: _i2.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+        ),
+        _i2.ColumnDefinition(
+          name: 'isVideoEnabled',
+          columnType: _i2.ColumnType.boolean,
+          isNullable: false,
+          dartType: 'bool',
+        ),
+        _i2.ColumnDefinition(
+          name: 'isVoiceOnly',
+          columnType: _i2.ColumnType.boolean,
+          isNullable: false,
+          dartType: 'bool',
+        ),
+        _i2.ColumnDefinition(
+          name: 'isNotified',
+          columnType: _i2.ColumnType.boolean,
+          isNullable: false,
+          dartType: 'bool',
+          columnDefault: 'false',
+        ),
+        _i2.ColumnDefinition(
+          name: 'isCancelled',
+          columnType: _i2.ColumnType.boolean,
+          isNullable: false,
+          dartType: 'bool',
+          columnDefault: 'false',
+        ),
+        _i2.ColumnDefinition(
+          name: 'actualSessionId',
+          columnType: _i2.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+      ],
+      foreignKeys: [],
+      indexes: [
+        _i2.IndexDefinition(
+          indexName: 'scheduled_sessions_pkey',
+          tableSpace: null,
+          elements: [
+            _i2.IndexElementDefinition(
+              type: _i2.IndexElementDefinitionType.column,
+              definition: 'id',
+            ),
+          ],
+          type: 'btree',
+          isUnique: true,
+          isPrimary: true,
+        ),
+        _i2.IndexDefinition(
+          indexName: 'scheduled_time_idx',
+          tableSpace: null,
+          elements: [
+            _i2.IndexElementDefinition(
+              type: _i2.IndexElementDefinitionType.column,
+              definition: 'scheduledTime',
+            ),
+          ],
+          type: 'btree',
+          isUnique: false,
+          isPrimary: false,
+        ),
+        _i2.IndexDefinition(
+          indexName: 'scheduled_host_id_idx',
+          tableSpace: null,
+          elements: [
+            _i2.IndexElementDefinition(
+              type: _i2.IndexElementDefinitionType.column,
+              definition: 'hostId',
+            ),
+          ],
+          type: 'btree',
+          isUnique: false,
+          isPrimary: false,
+        ),
+        _i2.IndexDefinition(
+          indexName: 'is_notified_idx',
+          tableSpace: null,
+          elements: [
+            _i2.IndexElementDefinition(
+              type: _i2.IndexElementDefinitionType.column,
+              definition: 'isNotified',
+            ),
+          ],
+          type: 'btree',
+          isUnique: false,
+          isPrimary: false,
+        ),
+      ],
+      managed: true,
+    ),
+    _i2.TableDefinition(
+      name: 'stories',
+      dartName: 'Story',
+      schema: 'public',
+      module: 'echomirror_server',
+      columns: [
+        _i2.ColumnDefinition(
+          name: 'id',
+          columnType: _i2.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int?',
+          columnDefault: 'nextval(\'stories_id_seq\'::regclass)',
+        ),
+        _i2.ColumnDefinition(
+          name: 'userId',
+          columnType: _i2.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _i2.ColumnDefinition(
+          name: 'userName',
+          columnType: _i2.ColumnType.text,
+          isNullable: false,
+          dartType: 'String',
+        ),
+        _i2.ColumnDefinition(
+          name: 'userAvatarUrl',
+          columnType: _i2.ColumnType.text,
+          isNullable: true,
+          dartType: 'String?',
+        ),
+        _i2.ColumnDefinition(
+          name: 'imageUrls',
+          columnType: _i2.ColumnType.json,
+          isNullable: false,
+          dartType: 'List<String>',
+        ),
+        _i2.ColumnDefinition(
+          name: 'createdAt',
+          columnType: _i2.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+        ),
+        _i2.ColumnDefinition(
+          name: 'expiresAt',
+          columnType: _i2.ColumnType.timestampWithoutTimeZone,
+          isNullable: false,
+          dartType: 'DateTime',
+        ),
+        _i2.ColumnDefinition(
+          name: 'viewCount',
+          columnType: _i2.ColumnType.bigint,
+          isNullable: false,
+          dartType: 'int',
+          columnDefault: '0',
+        ),
+        _i2.ColumnDefinition(
+          name: 'viewedBy',
+          columnType: _i2.ColumnType.json,
+          isNullable: false,
+          dartType: 'List<String>',
+        ),
+        _i2.ColumnDefinition(
+          name: 'isActive',
+          columnType: _i2.ColumnType.boolean,
+          isNullable: false,
+          dartType: 'bool',
+          columnDefault: 'true',
+        ),
+      ],
+      foreignKeys: [],
+      indexes: [
+        _i2.IndexDefinition(
+          indexName: 'stories_pkey',
+          tableSpace: null,
+          elements: [
+            _i2.IndexElementDefinition(
+              type: _i2.IndexElementDefinitionType.column,
+              definition: 'id',
+            ),
+          ],
+          type: 'btree',
+          isUnique: true,
+          isPrimary: true,
+        ),
+        _i2.IndexDefinition(
+          indexName: 'story_user_id_idx',
+          tableSpace: null,
+          elements: [
+            _i2.IndexElementDefinition(
+              type: _i2.IndexElementDefinitionType.column,
+              definition: 'userId',
+            ),
+          ],
+          type: 'btree',
+          isUnique: false,
+          isPrimary: false,
+        ),
+        _i2.IndexDefinition(
+          indexName: 'story_expires_at_idx',
+          tableSpace: null,
+          elements: [
+            _i2.IndexElementDefinition(
+              type: _i2.IndexElementDefinitionType.column,
+              definition: 'expiresAt',
+            ),
+          ],
+          type: 'btree',
+          isUnique: false,
+          isPrimary: false,
+        ),
+        _i2.IndexDefinition(
+          indexName: 'story_is_active_idx',
+          tableSpace: null,
+          elements: [
+            _i2.IndexElementDefinition(
+              type: _i2.IndexElementDefinitionType.column,
+              definition: 'isActive',
+            ),
+          ],
+          type: 'btree',
+          isUnique: false,
+          isPrimary: false,
+        ),
+      ],
+      managed: true,
+    ),
+    _i2.TableDefinition(
       name: 'user_mood_pins',
       dartName: 'UserMoodPin',
       schema: 'public',
@@ -796,14 +1075,20 @@ class Protocol extends _i1.SerializationManagerServer {
     if (t == _i10.MoodPinComment) {
       return _i10.MoodPinComment.fromJson(data) as T;
     }
-    if (t == _i11.UserMoodPin) {
-      return _i11.UserMoodPin.fromJson(data) as T;
+    if (t == _i11.ScheduledSession) {
+      return _i11.ScheduledSession.fromJson(data) as T;
     }
-    if (t == _i12.VideoPost) {
-      return _i12.VideoPost.fromJson(data) as T;
+    if (t == _i12.Story) {
+      return _i12.Story.fromJson(data) as T;
     }
-    if (t == _i13.VideoSession) {
-      return _i13.VideoSession.fromJson(data) as T;
+    if (t == _i13.UserMoodPin) {
+      return _i13.UserMoodPin.fromJson(data) as T;
+    }
+    if (t == _i14.VideoPost) {
+      return _i14.VideoPost.fromJson(data) as T;
+    }
+    if (t == _i15.VideoSession) {
+      return _i15.VideoSession.fromJson(data) as T;
     }
     if (t == _i1.getType<_i5.AiInsight?>()) {
       return (data != null ? _i5.AiInsight.fromJson(data) : null) as T;
@@ -824,14 +1109,20 @@ class Protocol extends _i1.SerializationManagerServer {
     if (t == _i1.getType<_i10.MoodPinComment?>()) {
       return (data != null ? _i10.MoodPinComment.fromJson(data) : null) as T;
     }
-    if (t == _i1.getType<_i11.UserMoodPin?>()) {
-      return (data != null ? _i11.UserMoodPin.fromJson(data) : null) as T;
+    if (t == _i1.getType<_i11.ScheduledSession?>()) {
+      return (data != null ? _i11.ScheduledSession.fromJson(data) : null) as T;
     }
-    if (t == _i1.getType<_i12.VideoPost?>()) {
-      return (data != null ? _i12.VideoPost.fromJson(data) : null) as T;
+    if (t == _i1.getType<_i12.Story?>()) {
+      return (data != null ? _i12.Story.fromJson(data) : null) as T;
     }
-    if (t == _i1.getType<_i13.VideoSession?>()) {
-      return (data != null ? _i13.VideoSession.fromJson(data) : null) as T;
+    if (t == _i1.getType<_i13.UserMoodPin?>()) {
+      return (data != null ? _i13.UserMoodPin.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i14.VideoPost?>()) {
+      return (data != null ? _i14.VideoPost.fromJson(data) : null) as T;
+    }
+    if (t == _i1.getType<_i15.VideoSession?>()) {
+      return (data != null ? _i15.VideoSession.fromJson(data) : null) as T;
     }
     if (t == List<String>) {
       return (data as List).map((e) => deserialize<String>(e)).toList() as T;
@@ -842,16 +1133,16 @@ class Protocol extends _i1.SerializationManagerServer {
               : null)
           as T;
     }
-    if (t == List<_i14.LogEntry>) {
-      return (data as List).map((e) => deserialize<_i14.LogEntry>(e)).toList()
+    if (t == List<_i16.LogEntry>) {
+      return (data as List).map((e) => deserialize<_i16.LogEntry>(e)).toList()
           as T;
     }
-    if (t == List<_i15.MoodPin>) {
-      return (data as List).map((e) => deserialize<_i15.MoodPin>(e)).toList()
+    if (t == List<_i17.MoodPin>) {
+      return (data as List).map((e) => deserialize<_i17.MoodPin>(e)).toList()
           as T;
     }
-    if (t == List<_i16.VideoPost>) {
-      return (data as List).map((e) => deserialize<_i16.VideoPost>(e)).toList()
+    if (t == List<_i18.VideoPost>) {
+      return (data as List).map((e) => deserialize<_i18.VideoPost>(e)).toList()
           as T;
     }
     if (t == Map<String, int>) {
@@ -860,21 +1151,21 @@ class Protocol extends _i1.SerializationManagerServer {
           )
           as T;
     }
-    if (t == List<_i17.MoodPinComment>) {
+    if (t == List<_i19.MoodPinComment>) {
       return (data as List)
-              .map((e) => deserialize<_i17.MoodPinComment>(e))
+              .map((e) => deserialize<_i19.MoodPinComment>(e))
               .toList()
           as T;
     }
-    if (t == List<_i18.MoodCommentNotification>) {
+    if (t == List<_i20.MoodCommentNotification>) {
       return (data as List)
-              .map((e) => deserialize<_i18.MoodCommentNotification>(e))
+              .map((e) => deserialize<_i20.MoodCommentNotification>(e))
               .toList()
           as T;
     }
-    if (t == List<_i19.VideoSession>) {
+    if (t == List<_i21.VideoSession>) {
       return (data as List)
-              .map((e) => deserialize<_i19.VideoSession>(e))
+              .map((e) => deserialize<_i21.VideoSession>(e))
               .toList()
           as T;
     }
@@ -884,8 +1175,18 @@ class Protocol extends _i1.SerializationManagerServer {
           )
           as T;
     }
+    if (t == List<_i22.ScheduledSession>) {
+      return (data as List)
+              .map((e) => deserialize<_i22.ScheduledSession>(e))
+              .toList()
+          as T;
+    }
     if (t == List<String>) {
       return (data as List).map((e) => deserialize<String>(e)).toList() as T;
+    }
+    if (t == List<_i23.Story>) {
+      return (data as List).map((e) => deserialize<_i23.Story>(e)).toList()
+          as T;
     }
     try {
       return _i3.Protocol().deserialize<T>(data, t);
@@ -907,9 +1208,11 @@ class Protocol extends _i1.SerializationManagerServer {
       _i8.MoodCommentNotification => 'MoodCommentNotification',
       _i9.MoodPin => 'MoodPin',
       _i10.MoodPinComment => 'MoodPinComment',
-      _i11.UserMoodPin => 'UserMoodPin',
-      _i12.VideoPost => 'VideoPost',
-      _i13.VideoSession => 'VideoSession',
+      _i11.ScheduledSession => 'ScheduledSession',
+      _i12.Story => 'Story',
+      _i13.UserMoodPin => 'UserMoodPin',
+      _i14.VideoPost => 'VideoPost',
+      _i15.VideoSession => 'VideoSession',
       _ => null,
     };
   }
@@ -939,11 +1242,15 @@ class Protocol extends _i1.SerializationManagerServer {
         return 'MoodPin';
       case _i10.MoodPinComment():
         return 'MoodPinComment';
-      case _i11.UserMoodPin():
+      case _i11.ScheduledSession():
+        return 'ScheduledSession';
+      case _i12.Story():
+        return 'Story';
+      case _i13.UserMoodPin():
         return 'UserMoodPin';
-      case _i12.VideoPost():
+      case _i14.VideoPost():
         return 'VideoPost';
-      case _i13.VideoSession():
+      case _i15.VideoSession():
         return 'VideoSession';
     }
     className = _i2.Protocol().getClassNameForObject(data);
@@ -958,7 +1265,7 @@ class Protocol extends _i1.SerializationManagerServer {
     if (className != null) {
       return 'serverpod_auth_core.$className';
     }
-    if (data is List<_i15.MoodPin>) {
+    if (data is List<_i17.MoodPin>) {
       return 'List<MoodPin>';
     }
     return null;
@@ -988,14 +1295,20 @@ class Protocol extends _i1.SerializationManagerServer {
     if (dataClassName == 'MoodPinComment') {
       return deserialize<_i10.MoodPinComment>(data['data']);
     }
+    if (dataClassName == 'ScheduledSession') {
+      return deserialize<_i11.ScheduledSession>(data['data']);
+    }
+    if (dataClassName == 'Story') {
+      return deserialize<_i12.Story>(data['data']);
+    }
     if (dataClassName == 'UserMoodPin') {
-      return deserialize<_i11.UserMoodPin>(data['data']);
+      return deserialize<_i13.UserMoodPin>(data['data']);
     }
     if (dataClassName == 'VideoPost') {
-      return deserialize<_i12.VideoPost>(data['data']);
+      return deserialize<_i14.VideoPost>(data['data']);
     }
     if (dataClassName == 'VideoSession') {
-      return deserialize<_i13.VideoSession>(data['data']);
+      return deserialize<_i15.VideoSession>(data['data']);
     }
     if (dataClassName.startsWith('serverpod.')) {
       data['className'] = dataClassName.substring(10);
@@ -1010,7 +1323,7 @@ class Protocol extends _i1.SerializationManagerServer {
       return _i4.Protocol().deserializeByClassName(data);
     }
     if (dataClassName == 'List<MoodPin>') {
-      return deserialize<List<_i15.MoodPin>>(data['data']);
+      return deserialize<List<_i17.MoodPin>>(data['data']);
     }
     return super.deserializeByClassName(data);
   }
@@ -1044,12 +1357,16 @@ class Protocol extends _i1.SerializationManagerServer {
         return _i9.MoodPin.t;
       case _i10.MoodPinComment:
         return _i10.MoodPinComment.t;
-      case _i11.UserMoodPin:
-        return _i11.UserMoodPin.t;
-      case _i12.VideoPost:
-        return _i12.VideoPost.t;
-      case _i13.VideoSession:
-        return _i13.VideoSession.t;
+      case _i11.ScheduledSession:
+        return _i11.ScheduledSession.t;
+      case _i12.Story:
+        return _i12.Story.t;
+      case _i13.UserMoodPin:
+        return _i13.UserMoodPin.t;
+      case _i14.VideoPost:
+        return _i14.VideoPost.t;
+      case _i15.VideoSession:
+        return _i15.VideoSession.t;
     }
     return null;
   }

@@ -28,10 +28,10 @@ void run(List<String> args) async {
       fromEmail: pod.getPassword('emailFromAddress') ?? 'noreply@echomirror.app',
       fromName: 'EchoMirror',
     );
-    print('[Server] ✅ Email service initialized');
+    debugPrint('[Server] ✅ Email service initialized');
   } catch (e) {
-    print('[Server] ⚠️  Email service initialization failed: $e');
-    print('[Server] ℹ️  Verification codes will only appear in logs');
+    debugPrint('[Server] ⚠️  Email service initialization failed: $e');
+    debugPrint('[Server] ℹ️  Verification codes will only appear in logs');
   }
 
   // Initialize authentication services for the server.

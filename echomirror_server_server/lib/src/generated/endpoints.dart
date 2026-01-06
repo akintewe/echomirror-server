@@ -94,6 +94,31 @@ class Endpoints extends _i1.EndpointDispatch {
                 params['recentLogs'],
               ),
         ),
+        'generateChatResponse': _i1.MethodConnector(
+          name: 'generateChatResponse',
+          params: {
+            'userMessage': _i1.ParameterDescription(
+              name: 'userMessage',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+            'context': _i1.ParameterDescription(
+              name: 'context',
+              type: _i1.getType<String?>(),
+              nullable: true,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['ai'] as _i2.AiEndpoint).generateChatResponse(
+                    session,
+                    params['userMessage'],
+                    params['context'],
+                  ),
+        ),
       },
     );
     connectors['emailIdp'] = _i1.EndpointConnector(
@@ -731,6 +756,310 @@ class Endpoints extends _i1.EndpointDispatch {
                     session,
                     params['sessionId'],
                     params['hostId'],
+                  ),
+        ),
+        'createScheduledSession': _i1.MethodConnector(
+          name: 'createScheduledSession',
+          params: {
+            'title': _i1.ParameterDescription(
+              name: 'title',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+            'hostId': _i1.ParameterDescription(
+              name: 'hostId',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+            'hostName': _i1.ParameterDescription(
+              name: 'hostName',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+            'hostAvatarUrl': _i1.ParameterDescription(
+              name: 'hostAvatarUrl',
+              type: _i1.getType<String?>(),
+              nullable: true,
+            ),
+            'scheduledTime': _i1.ParameterDescription(
+              name: 'scheduledTime',
+              type: _i1.getType<DateTime>(),
+              nullable: false,
+            ),
+            'description': _i1.ParameterDescription(
+              name: 'description',
+              type: _i1.getType<String?>(),
+              nullable: true,
+            ),
+            'isVoiceOnly': _i1.ParameterDescription(
+              name: 'isVoiceOnly',
+              type: _i1.getType<bool>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['socials'] as _i6.SocialsEndpoint)
+                  .createScheduledSession(
+                    session,
+                    params['title'],
+                    params['hostId'],
+                    params['hostName'],
+                    params['hostAvatarUrl'],
+                    params['scheduledTime'],
+                    params['description'],
+                    params['isVoiceOnly'],
+                  ),
+        ),
+        'getUpcomingScheduledSessions': _i1.MethodConnector(
+          name: 'getUpcomingScheduledSessions',
+          params: {
+            'userId': _i1.ParameterDescription(
+              name: 'userId',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['socials'] as _i6.SocialsEndpoint)
+                  .getUpcomingScheduledSessions(
+                    session,
+                    params['userId'],
+                  ),
+        ),
+        'getAllUpcomingScheduledSessions': _i1.MethodConnector(
+          name: 'getAllUpcomingScheduledSessions',
+          params: {},
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['socials'] as _i6.SocialsEndpoint)
+                  .getAllUpcomingScheduledSessions(session),
+        ),
+        'cancelScheduledSession': _i1.MethodConnector(
+          name: 'cancelScheduledSession',
+          params: {
+            'sessionId': _i1.ParameterDescription(
+              name: 'sessionId',
+              type: _i1.getType<int>(),
+              nullable: false,
+            ),
+            'userId': _i1.ParameterDescription(
+              name: 'userId',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['socials'] as _i6.SocialsEndpoint)
+                  .cancelScheduledSession(
+                    session,
+                    params['sessionId'],
+                    params['userId'],
+                  ),
+        ),
+        'startScheduledSession': _i1.MethodConnector(
+          name: 'startScheduledSession',
+          params: {
+            'scheduledSessionId': _i1.ParameterDescription(
+              name: 'scheduledSessionId',
+              type: _i1.getType<int>(),
+              nullable: false,
+            ),
+            'userId': _i1.ParameterDescription(
+              name: 'userId',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['socials'] as _i6.SocialsEndpoint)
+                  .startScheduledSession(
+                    session,
+                    params['scheduledSessionId'],
+                    params['userId'],
+                  ),
+        ),
+        'getSessionsNeedingNotification': _i1.MethodConnector(
+          name: 'getSessionsNeedingNotification',
+          params: {},
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['socials'] as _i6.SocialsEndpoint)
+                  .getSessionsNeedingNotification(session),
+        ),
+        'markSessionAsNotified': _i1.MethodConnector(
+          name: 'markSessionAsNotified',
+          params: {
+            'sessionId': _i1.ParameterDescription(
+              name: 'sessionId',
+              type: _i1.getType<int>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['socials'] as _i6.SocialsEndpoint)
+                  .markSessionAsNotified(
+                    session,
+                    params['sessionId'],
+                  ),
+        ),
+        'uploadStoryImage': _i1.MethodConnector(
+          name: 'uploadStoryImage',
+          params: {
+            'imageData': _i1.ParameterDescription(
+              name: 'imageData',
+              type: _i1.getType<_i10.ByteData>(),
+              nullable: false,
+            ),
+            'userId': _i1.ParameterDescription(
+              name: 'userId',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['socials'] as _i6.SocialsEndpoint)
+                  .uploadStoryImage(
+                    session,
+                    params['imageData'],
+                    params['userId'],
+                  ),
+        ),
+        'createStory': _i1.MethodConnector(
+          name: 'createStory',
+          params: {
+            'userId': _i1.ParameterDescription(
+              name: 'userId',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+            'userName': _i1.ParameterDescription(
+              name: 'userName',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+            'userAvatarUrl': _i1.ParameterDescription(
+              name: 'userAvatarUrl',
+              type: _i1.getType<String?>(),
+              nullable: true,
+            ),
+            'imageUrls': _i1.ParameterDescription(
+              name: 'imageUrls',
+              type: _i1.getType<List<String>>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['socials'] as _i6.SocialsEndpoint).createStory(
+                    session,
+                    params['userId'],
+                    params['userName'],
+                    params['userAvatarUrl'],
+                    params['imageUrls'],
+                  ),
+        ),
+        'getActiveStories': _i1.MethodConnector(
+          name: 'getActiveStories',
+          params: {},
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async => (endpoints['socials'] as _i6.SocialsEndpoint)
+                  .getActiveStories(session),
+        ),
+        'getUserStories': _i1.MethodConnector(
+          name: 'getUserStories',
+          params: {
+            'userId': _i1.ParameterDescription(
+              name: 'userId',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['socials'] as _i6.SocialsEndpoint).getUserStories(
+                    session,
+                    params['userId'],
+                  ),
+        ),
+        'viewStory': _i1.MethodConnector(
+          name: 'viewStory',
+          params: {
+            'storyId': _i1.ParameterDescription(
+              name: 'storyId',
+              type: _i1.getType<int>(),
+              nullable: false,
+            ),
+            'viewerId': _i1.ParameterDescription(
+              name: 'viewerId',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['socials'] as _i6.SocialsEndpoint).viewStory(
+                    session,
+                    params['storyId'],
+                    params['viewerId'],
+                  ),
+        ),
+        'deleteStory': _i1.MethodConnector(
+          name: 'deleteStory',
+          params: {
+            'storyId': _i1.ParameterDescription(
+              name: 'storyId',
+              type: _i1.getType<int>(),
+              nullable: false,
+            ),
+            'userId': _i1.ParameterDescription(
+              name: 'userId',
+              type: _i1.getType<String>(),
+              nullable: false,
+            ),
+          },
+          call:
+              (
+                _i1.Session session,
+                Map<String, dynamic> params,
+              ) async =>
+                  (endpoints['socials'] as _i6.SocialsEndpoint).deleteStory(
+                    session,
+                    params['storyId'],
+                    params['userId'],
                   ),
         ),
       },

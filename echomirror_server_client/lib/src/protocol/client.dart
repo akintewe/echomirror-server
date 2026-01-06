@@ -27,8 +27,11 @@ import 'package:echomirror_server_client/src/protocol/mood_comment_notification.
     as _i11;
 import 'package:echomirror_server_client/src/protocol/video_session.dart'
     as _i12;
-import 'package:echomirror_server_client/src/protocol/greeting.dart' as _i13;
-import 'protocol.dart' as _i14;
+import 'package:echomirror_server_client/src/protocol/scheduled_session.dart'
+    as _i13;
+import 'package:echomirror_server_client/src/protocol/story.dart' as _i14;
+import 'package:echomirror_server_client/src/protocol/greeting.dart' as _i15;
+import 'protocol.dart' as _i16;
 
 /// Endpoint for AI-powered insights using Gemini
 /// {@category Endpoint}
@@ -50,6 +53,20 @@ class EndpointAi extends _i1.EndpointRef {
         'generateInsight',
         {'recentLogs': recentLogs},
       );
+
+  /// Generate a free-form chat response using Gemini
+  /// This allows the AI butler to have natural conversations without hardcoded responses
+  _i2.Future<String> generateChatResponse(
+    String userMessage,
+    String? context,
+  ) => caller.callServerEndpoint<String>(
+    'ai',
+    'generateChatResponse',
+    {
+      'userMessage': userMessage,
+      'context': context,
+    },
+  );
 }
 
 /// By extending [EmailIdpBaseEndpoint], the email identity provider endpoints
@@ -484,7 +501,7 @@ class EndpointSocials extends _i1.EndpointRef {
         {'sessionId': sessionId},
       );
 
-  /// Get Agora credentials for WebRTC
+  /// Get Agora credentials for WebRTC with token generation
   _i2.Future<Map<String, String>> getAgoraCredentials(
     String channelName,
     int userId,
@@ -509,6 +526,160 @@ class EndpointSocials extends _i1.EndpointRef {
       'hostId': hostId,
     },
   );
+
+  /// Create a scheduled session
+  _i2.Future<_i13.ScheduledSession> createScheduledSession(
+    String title,
+    String hostId,
+    String hostName,
+    String? hostAvatarUrl,
+    DateTime scheduledTime,
+    String? description,
+    bool isVoiceOnly,
+  ) => caller.callServerEndpoint<_i13.ScheduledSession>(
+    'socials',
+    'createScheduledSession',
+    {
+      'title': title,
+      'hostId': hostId,
+      'hostName': hostName,
+      'hostAvatarUrl': hostAvatarUrl,
+      'scheduledTime': scheduledTime,
+      'description': description,
+      'isVoiceOnly': isVoiceOnly,
+    },
+  );
+
+  /// Get upcoming scheduled sessions for a user
+  _i2.Future<List<_i13.ScheduledSession>> getUpcomingScheduledSessions(
+    String userId,
+  ) => caller.callServerEndpoint<List<_i13.ScheduledSession>>(
+    'socials',
+    'getUpcomingScheduledSessions',
+    {'userId': userId},
+  );
+
+  /// Get all upcoming public scheduled sessions
+  _i2.Future<List<_i13.ScheduledSession>> getAllUpcomingScheduledSessions() =>
+      caller.callServerEndpoint<List<_i13.ScheduledSession>>(
+        'socials',
+        'getAllUpcomingScheduledSessions',
+        {},
+      );
+
+  /// Cancel a scheduled session
+  _i2.Future<bool> cancelScheduledSession(
+    int sessionId,
+    String userId,
+  ) => caller.callServerEndpoint<bool>(
+    'socials',
+    'cancelScheduledSession',
+    {
+      'sessionId': sessionId,
+      'userId': userId,
+    },
+  );
+
+  /// Start a scheduled session (converts to active session)
+  _i2.Future<_i12.VideoSession?> startScheduledSession(
+    int scheduledSessionId,
+    String userId,
+  ) => caller.callServerEndpoint<_i12.VideoSession?>(
+    'socials',
+    'startScheduledSession',
+    {
+      'scheduledSessionId': scheduledSessionId,
+      'userId': userId,
+    },
+  );
+
+  /// Get sessions that need notifications (within 10 minutes, not yet notified)
+  _i2.Future<List<_i13.ScheduledSession>> getSessionsNeedingNotification() =>
+      caller.callServerEndpoint<List<_i13.ScheduledSession>>(
+        'socials',
+        'getSessionsNeedingNotification',
+        {},
+      );
+
+  /// Mark session as notified
+  _i2.Future<bool> markSessionAsNotified(int sessionId) =>
+      caller.callServerEndpoint<bool>(
+        'socials',
+        'markSessionAsNotified',
+        {'sessionId': sessionId},
+      );
+
+  /// Upload a story image and return its public URL
+  _i2.Future<String?> uploadStoryImage(
+    _i8.ByteData imageData,
+    String userId,
+  ) => caller.callServerEndpoint<String?>(
+    'socials',
+    'uploadStoryImage',
+    {
+      'imageData': imageData,
+      'userId': userId,
+    },
+  );
+
+  /// Create a new story
+  _i2.Future<_i14.Story> createStory(
+    String userId,
+    String userName,
+    String? userAvatarUrl,
+    List<String> imageUrls,
+  ) => caller.callServerEndpoint<_i14.Story>(
+    'socials',
+    'createStory',
+    {
+      'userId': userId,
+      'userName': userName,
+      'userAvatarUrl': userAvatarUrl,
+      'imageUrls': imageUrls,
+    },
+  );
+
+  /// Get all active stories (not expired)
+  _i2.Future<List<_i14.Story>> getActiveStories() =>
+      caller.callServerEndpoint<List<_i14.Story>>(
+        'socials',
+        'getActiveStories',
+        {},
+      );
+
+  /// Get stories by user ID
+  _i2.Future<List<_i14.Story>> getUserStories(String userId) =>
+      caller.callServerEndpoint<List<_i14.Story>>(
+        'socials',
+        'getUserStories',
+        {'userId': userId},
+      );
+
+  /// View a story (increment view count and add viewer)
+  _i2.Future<void> viewStory(
+    int storyId,
+    String viewerId,
+  ) => caller.callServerEndpoint<void>(
+    'socials',
+    'viewStory',
+    {
+      'storyId': storyId,
+      'viewerId': viewerId,
+    },
+  );
+
+  /// Delete a story
+  _i2.Future<bool> deleteStory(
+    int storyId,
+    String userId,
+  ) => caller.callServerEndpoint<bool>(
+    'socials',
+    'deleteStory',
+    {
+      'storyId': storyId,
+      'userId': userId,
+    },
+  );
 }
 
 /// This is an example endpoint that returns a greeting message through
@@ -521,8 +692,8 @@ class EndpointGreeting extends _i1.EndpointRef {
   String get name => 'greeting';
 
   /// Returns a personalized greeting message: "Hello {name}".
-  _i2.Future<_i13.Greeting> hello(String name) =>
-      caller.callServerEndpoint<_i13.Greeting>(
+  _i2.Future<_i15.Greeting> hello(String name) =>
+      caller.callServerEndpoint<_i15.Greeting>(
         'greeting',
         'hello',
         {'name': name},
@@ -650,7 +821,7 @@ class Client extends _i1.ServerpodClientShared {
     bool? disconnectStreamsOnLostInternetConnection,
   }) : super(
          host,
-         _i14.Protocol(),
+         _i16.Protocol(),
          securityContext: securityContext,
          streamingConnectionTimeout: streamingConnectionTimeout,
          connectionTimeout: connectionTimeout,
