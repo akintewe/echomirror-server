@@ -119,11 +119,7 @@ class LoggingEndpoint extends Endpoint {
   }
 
   /// Delete an entry
-  Future<void> deleteEntry(
-    Session session,
-    String userId,
-    int entryId,
-  ) async {
+  Future<void> deleteEntry(Session session, String userId, int entryId) async {
     final entry = await LogEntry.db.findById(session, entryId);
     if (entry == null || entry.userId != userId) {
       throw Exception('Entry not found or unauthorized');

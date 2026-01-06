@@ -54,7 +54,9 @@ class AiEndpoint extends Endpoint {
 
       if (responseText == null || responseText.isEmpty) {
         session.log('[AiEndpoint] ERROR: Empty response from Gemini');
-        throw Exception('Gemini API returned empty response. Please try again.');
+        throw Exception(
+          'Gemini API returned empty response. Please try again.',
+        );
       }
 
       // Parse JSON response
@@ -80,18 +82,18 @@ class AiEndpoint extends Endpoint {
     try {
       // Fetch API key from environment
       final apiKey = Platform.environment['GEMINI_API_KEY'];
-      
+
       if (apiKey == null || apiKey.isEmpty) {
         session.log('[AiEndpoint] ERROR: GEMINI_API_KEY not found for chat');
         throw Exception('GEMINI_API_KEY not configured');
       }
-      
+
       // Initialize Gemini model
       final model = GenerativeModel(
         model: 'gemini-2.0-flash-exp',
         apiKey: apiKey,
       );
-      
+
       // Build a natural, conversational prompt
       final prompt = context != null
           ? '''You are a compassionate AI mental health assistant and butler for EchoMirror, a mental health support app. 
@@ -120,16 +122,16 @@ Provide a warm, empathetic, and helpful response. Be conversational, caring, and
 - Be a supportive listener
 
 Keep your response concise but meaningful (2-3 paragraphs max). Be genuine and avoid generic responses.''';
-      
+
       // Generate content
       final response = await model.generateContent([Content.text(prompt)]);
       final responseText = response.text;
-      
+
       if (responseText == null || responseText.isEmpty) {
         session.log('[AiEndpoint] ERROR: Empty chat response from Gemini');
         throw Exception('Gemini API returned empty response');
       }
-      
+
       session.log('[AiEndpoint] ✅ Generated chat response successfully');
       return responseText;
     } catch (e, stackTrace) {
@@ -407,13 +409,13 @@ Do not include any text before or after the JSON. Only return the JSON object.
     } catch (e) {
       session.log('[AiEndpoint] Error parsing response: $e');
       session.log('[AiEndpoint] Response text: $responseText');
-      
+
       // Calculate stress level even on parse error
       final calculatedStressLevel = _calculateStressLevel(recentLogs);
       session.log(
         '[AiEndpoint] Parse error - throwing exception with calculated stressLevel ($calculatedStressLevel)',
       );
-      
+
       // Re-throw error - no mock data fallback
       throw Exception(
         'Failed to parse Gemini response. Response text: ${responseText.substring(0, responseText.length > 200 ? 200 : responseText.length)}...',
@@ -427,7 +429,7 @@ Do not include any text before or after the JSON. Only return the JSON object.
     if (logs.isEmpty) return 0;
 
     int stressScore = 0;
-    
+
     // Debug: Log what we're analyzing
     // (Commented out in production, but useful for debugging)
     // session.log('[AiEndpoint] Calculating stress from ${logs.length} logs');
@@ -528,7 +530,10 @@ Do not include any text before or after the JSON. Only return the JSON object.
 
     // Calculate stress score
     // +1 if average mood is low (≤ 2.5/5)
-    final moods = logs.where((l) => l.mood != null).map((l) => l.mood!).toList();
+    final moods = logs
+        .where((l) => l.mood != null)
+        .map((l) => l.mood!)
+        .toList();
     if (moods.isNotEmpty) {
       final avgMood = moods.reduce((a, b) => a + b) / moods.length;
       if (avgMood <= 2.5) {
@@ -561,5 +566,4 @@ Do not include any text before or after the JSON. Only return the JSON object.
     // Cap at 5
     return stressScore.clamp(0, 5);
   }
-
 }

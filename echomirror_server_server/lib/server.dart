@@ -25,7 +25,8 @@ void run(List<String> args) async {
       smtpPort: int.tryParse(pod.getPassword('emailSmtpPort') ?? '587') ?? 587,
       username: pod.getPassword('emailUsername') ?? '',
       password: pod.getPassword('emailPassword') ?? '',
-      fromEmail: pod.getPassword('emailFromAddress') ?? 'noreply@echomirror.app',
+      fromEmail:
+          pod.getPassword('emailFromAddress') ?? 'noreply@echomirror.app',
       fromName: 'EchoMirror',
     );
     print('[Server] ✅ Email service initialized');
@@ -82,7 +83,7 @@ void _sendRegistrationCode(
 }) async {
   // Always log the code (useful for development/debugging)
   session.log('[EmailIdp] 📧 Registration code for $email: $verificationCode');
-  
+
   // Try to send email if service is configured
   if (_emailService != null) {
     try {
@@ -90,17 +91,21 @@ void _sendRegistrationCode(
         toEmail: email,
         verificationCode: verificationCode,
       );
-      
+
       if (sent) {
         session.log('[EmailIdp] ✅ Verification email sent to $email');
       } else {
-        session.log('[EmailIdp] ⚠️  Failed to send verification email to $email');
+        session.log(
+          '[EmailIdp] ⚠️  Failed to send verification email to $email',
+        );
       }
     } catch (e) {
       session.log('[EmailIdp] ❌ Error sending verification email: $e');
     }
   } else {
-    session.log('[EmailIdp] ℹ️  Email service not configured - code only logged');
+    session.log(
+      '[EmailIdp] ℹ️  Email service not configured - code only logged',
+    );
   }
 }
 
@@ -112,8 +117,10 @@ void _sendPasswordResetCode(
   required Transaction? transaction,
 }) async {
   // Always log the code (useful for development/debugging)
-  session.log('[EmailIdp] 🔑 Password reset code for $email: $verificationCode');
-  
+  session.log(
+    '[EmailIdp] 🔑 Password reset code for $email: $verificationCode',
+  );
+
   // Try to send email if service is configured
   if (_emailService != null) {
     try {
@@ -121,17 +128,21 @@ void _sendPasswordResetCode(
         toEmail: email,
         resetCode: verificationCode,
       );
-      
+
       if (sent) {
         session.log('[EmailIdp] ✅ Password reset email sent to $email');
       } else {
-        session.log('[EmailIdp] ⚠️  Failed to send password reset email to $email');
+        session.log(
+          '[EmailIdp] ⚠️  Failed to send password reset email to $email',
+        );
       }
     } catch (e) {
       session.log('[EmailIdp] ❌ Error sending password reset email: $e');
     }
   } else {
-    session.log('[EmailIdp] ℹ️  Email service not configured - code only logged');
+    session.log(
+      '[EmailIdp] ℹ️  Email service not configured - code only logged',
+    );
   }
 }
 

@@ -213,11 +213,7 @@ class GlobalEndpoint extends Endpoint {
   /// Add a comment to a mood pin
   /// Returns comment ID if successful, null otherwise
   /// For now, comments are anonymous (userId is optional)
-  Future<int?> addComment(
-    Session session,
-    int moodPinId,
-    String text,
-  ) async {
+  Future<int?> addComment(Session session, int moodPinId, String text) async {
     try {
       final comment = MoodPinComment(
         moodPinId: moodPinId,
@@ -316,10 +312,7 @@ class GlobalEndpoint extends Endpoint {
 
   /// Mark all notifications as read for a user
   /// Note: For future authentication implementation
-  Future<bool> markAllNotificationsAsRead(
-    Session session,
-    int userId,
-  ) async {
+  Future<bool> markAllNotificationsAsRead(Session session, int userId) async {
     try {
       final notifications = await MoodCommentNotification.db.find(
         session,
@@ -343,10 +336,7 @@ class GlobalEndpoint extends Endpoint {
 
   /// Delete a notification
   /// Note: For future authentication implementation
-  Future<bool> deleteNotification(
-    Session session,
-    int notificationId,
-  ) async {
+  Future<bool> deleteNotification(Session session, int notificationId) async {
     try {
       final notification = await MoodCommentNotification.db.findById(
         session,
@@ -367,7 +357,7 @@ class GlobalEndpoint extends Endpoint {
   }
 
   /// Generate cluster encouragement message for Global Mirror mood clusters
-  /// 
+  ///
   /// Creates a short, supportive message when users tap on mood clusters
   Future<String> generateClusterEncouragement(
     Session session,
@@ -376,9 +366,11 @@ class GlobalEndpoint extends Endpoint {
   ) async {
     try {
       final apiKey = Platform.environment['GEMINI_API_KEY'];
-      
+
       if (apiKey == null || apiKey.isEmpty) {
-        session.log('[GlobalEndpoint] GEMINI_API_KEY not found, using fallback message');
+        session.log(
+          '[GlobalEndpoint] GEMINI_API_KEY not found, using fallback message',
+        );
         return 'Others nearby are feeling similar—many found short walks or deep breathing helped today.';
       }
 
@@ -387,7 +379,8 @@ class GlobalEndpoint extends Endpoint {
         apiKey: apiKey,
       );
 
-      final prompt = '''
+      final prompt =
+          '''
 You are the collective voice of others nearby who are feeling $sentiment.
 Generate a short, encouraging message (30-50 words) that:
 - Acknowledges shared feelings in a warm, supportive way
@@ -402,13 +395,16 @@ Respond with ONLY the message text, no JSON, no quotes, just the message.
 ''';
 
       final response = await model.generateContent([Content.text(prompt)]);
-      final message = response.text?.trim() ?? 
+      final message =
+          response.text?.trim() ??
           'Others nearby are feeling similar—many found short walks or deep breathing helped today.';
 
       session.log('[GlobalEndpoint] Generated cluster encouragement: $message');
       return message;
     } catch (e) {
-      session.log('[GlobalEndpoint] Error generating cluster encouragement: $e');
+      session.log(
+        '[GlobalEndpoint] Error generating cluster encouragement: $e',
+      );
       // Fallback message
       return 'Others nearby are feeling similar—many found short walks or deep breathing helped today.';
     }

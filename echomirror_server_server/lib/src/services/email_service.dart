@@ -16,12 +16,12 @@ class EmailService {
     required String password,
     required String fromEmail,
     String fromName = 'EchoMirror',
-  })  : _smtpHost = smtpHost,
-        _smtpPort = smtpPort,
-        _username = username,
-        _password = password,
-        _fromEmail = fromEmail,
-        _fromName = fromName;
+  }) : _smtpHost = smtpHost,
+       _smtpPort = smtpPort,
+       _username = username,
+       _password = password,
+       _fromEmail = fromEmail,
+       _fromName = fromName;
 
   Future<bool> sendVerificationEmail({
     required String toEmail,
@@ -48,7 +48,9 @@ class EmailService {
       print('[EmailService] ✅ Verification email sent to $toEmail');
       return true;
     } catch (e) {
-      print('[EmailService] ❌ Error sending verification email to $toEmail: $e');
+      print(
+        '[EmailService] ❌ Error sending verification email to $toEmail: $e',
+      );
       return false;
     }
   }
@@ -78,7 +80,9 @@ class EmailService {
       print('[EmailService] ✅ Password reset email sent to $toEmail');
       return true;
     } catch (e) {
-      print('[EmailService] ❌ Error sending password reset email to $toEmail: $e');
+      print(
+        '[EmailService] ❌ Error sending password reset email to $toEmail: $e',
+      );
       return false;
     }
   }

@@ -8,9 +8,10 @@ class SocialsEndpoint extends Endpoint {
   // Agora credentials
   static const String _agoraAppId = 'eccb4923605644c89d00aa2bd9e3c10c';
   static const String _agoraAppCertificate = 'dc3ce665edcb48a581cb665bf1c61ab7';
-  
+
   /// Token expiration time (24 hours)
   static const int _tokenExpirationInSeconds = 24 * 3600;
+
   /// Get all active video sessions
   Future<List<VideoSession>> getActiveSessions(Session session) async {
     try {
@@ -51,8 +52,13 @@ class SocialsEndpoint extends Endpoint {
         isVoiceOnly: isVoiceOnly,
         isActive: true,
       );
-      final insertedSession = await VideoSession.db.insertRow(session, videoSession);
-      session.log('Created video session: "$title" by $hostName (ID: ${insertedSession.id})');
+      final insertedSession = await VideoSession.db.insertRow(
+        session,
+        videoSession,
+      );
+      session.log(
+        'Created video session: "$title" by $hostName (ID: ${insertedSession.id})',
+      );
       return insertedSession;
     } catch (e) {
       session.log('Error creating video session: $e');
@@ -85,7 +91,9 @@ class SocialsEndpoint extends Endpoint {
     try {
       final videoSession = await VideoSession.db.findById(session, sessionId);
       if (videoSession == null) return;
-      videoSession.participantCount = (videoSession.participantCount - 1).clamp(0, double.infinity).toInt();
+      videoSession.participantCount = (videoSession.participantCount - 1)
+          .clamp(0, double.infinity)
+          .toInt();
       if (videoSession.participantCount == 0) {
         videoSession.isActive = false;
       }
@@ -121,26 +129,31 @@ class SocialsEndpoint extends Endpoint {
     int userId,
   ) async {
     try {
-      session.log('Generating Agora token for channel: $channelName, uid: $userId');
-      
+      session.log(
+        'Generating Agora token for channel: $channelName, uid: $userId',
+      );
+
       // Generate RTC token
       final token = RtcTokenBuilder.build(
         appId: _agoraAppId,
         appCertificate: _agoraAppCertificate,
         channelName: channelName,
         uid: userId.toString(),
-        role: RtcRole.publisher, // Publisher role allows both sending and receiving
-        expireTimestamp: DateTime.now().millisecondsSinceEpoch ~/ 1000 + _tokenExpirationInSeconds,
+        role: RtcRole
+            .publisher, // Publisher role allows both sending and receiving
+        expireTimestamp:
+            DateTime.now().millisecondsSinceEpoch ~/ 1000 +
+            _tokenExpirationInSeconds,
       );
-      
+
       session.log('✅ Generated Agora token successfully');
-      
-    return {
+
+      return {
         'appId': _agoraAppId,
         'token': token,
-      'channelName': channelName,
-      'uid': userId.toString(),
-    };
+        'channelName': channelName,
+        'uid': userId.toString(),
+      };
     } catch (e) {
       session.log('❌ Error generating Agora token: $e');
       rethrow;
@@ -162,7 +175,7 @@ class SocialsEndpoint extends Endpoint {
   }
 
   // ===== SCHEDULED SESSIONS =====
-  
+
   /// Create a scheduled session
   Future<ScheduledSession> createScheduledSession(
     Session session,
@@ -188,8 +201,13 @@ class SocialsEndpoint extends Endpoint {
         isNotified: false,
         isCancelled: false,
       );
-      final inserted = await ScheduledSession.db.insertRow(session, scheduledSession);
-      session.log('Created scheduled session: "$title" at ${scheduledTime.toIso8601String()}');
+      final inserted = await ScheduledSession.db.insertRow(
+        session,
+        scheduledSession,
+      );
+      session.log(
+        'Created scheduled session: "$title" at ${scheduledTime.toIso8601String()}',
+      );
       return inserted;
     } catch (e) {
       session.log('Error creating scheduled session: $e');
@@ -206,9 +224,7 @@ class SocialsEndpoint extends Endpoint {
       final now = DateTime.now();
       final allSessions = await ScheduledSession.db.find(
         session,
-        where: (t) => 
-          t.hostId.equals(userId) &
-          t.isCancelled.equals(false),
+        where: (t) => t.hostId.equals(userId) & t.isCancelled.equals(false),
         orderBy: (t) => t.scheduledTime,
         limit: 100,
       );
@@ -216,7 +232,9 @@ class SocialsEndpoint extends Endpoint {
       final upcomingSessions = allSessions
           .where((s) => s.scheduledTime.isAfter(now))
           .toList();
-      session.log('Found ${upcomingSessions.length} upcoming scheduled sessions for user $userId');
+      session.log(
+        'Found ${upcomingSessions.length} upcoming scheduled sessions for user $userId',
+      );
       return upcomingSessions;
     } catch (e) {
       session.log('Error getting upcoming scheduled sessions: $e');
@@ -225,7 +243,9 @@ class SocialsEndpoint extends Endpoint {
   }
 
   /// Get all upcoming public scheduled sessions
-  Future<List<ScheduledSession>> getAllUpcomingScheduledSessions(Session session) async {
+  Future<List<ScheduledSession>> getAllUpcomingScheduledSessions(
+    Session session,
+  ) async {
     try {
       final now = DateTime.now();
       final allSessions = await ScheduledSession.db.find(
@@ -238,7 +258,9 @@ class SocialsEndpoint extends Endpoint {
       final upcomingSessions = allSessions
           .where((s) => s.scheduledTime.isAfter(now))
           .toList();
-      session.log('Found ${upcomingSessions.length} upcoming scheduled sessions');
+      session.log(
+        'Found ${upcomingSessions.length} upcoming scheduled sessions',
+      );
       return upcomingSessions;
     } catch (e) {
       session.log('Error getting all upcoming scheduled sessions: $e');
@@ -253,8 +275,12 @@ class SocialsEndpoint extends Endpoint {
     String userId,
   ) async {
     try {
-      final scheduledSession = await ScheduledSession.db.findById(session, sessionId);
-      if (scheduledSession == null || scheduledSession.hostId != userId) return false;
+      final scheduledSession = await ScheduledSession.db.findById(
+        session,
+        sessionId,
+      );
+      if (scheduledSession == null || scheduledSession.hostId != userId)
+        return false;
       scheduledSession.isCancelled = true;
       await ScheduledSession.db.updateRow(session, scheduledSession);
       session.log('Cancelled scheduled session: $sessionId');
@@ -272,9 +298,12 @@ class SocialsEndpoint extends Endpoint {
     String userId,
   ) async {
     try {
-      final scheduledSession = await ScheduledSession.db.findById(session, scheduledSessionId);
-      if (scheduledSession == null || 
-          scheduledSession.hostId != userId || 
+      final scheduledSession = await ScheduledSession.db.findById(
+        session,
+        scheduledSessionId,
+      );
+      if (scheduledSession == null ||
+          scheduledSession.hostId != userId ||
           scheduledSession.isCancelled) {
         return null;
       }
@@ -293,7 +322,9 @@ class SocialsEndpoint extends Endpoint {
       scheduledSession.actualSessionId = videoSession.id.toString();
       await ScheduledSession.db.updateRow(session, scheduledSession);
 
-      session.log('Started scheduled session: $scheduledSessionId -> active session: ${videoSession.id}');
+      session.log(
+        'Started scheduled session: $scheduledSessionId -> active session: ${videoSession.id}',
+      );
       return videoSession;
     } catch (e) {
       session.log('Error starting scheduled session: $e');
@@ -302,26 +333,30 @@ class SocialsEndpoint extends Endpoint {
   }
 
   /// Get sessions that need notifications (within 10 minutes, not yet notified)
-  Future<List<ScheduledSession>> getSessionsNeedingNotification(Session session) async {
+  Future<List<ScheduledSession>> getSessionsNeedingNotification(
+    Session session,
+  ) async {
     try {
       final now = DateTime.now();
       final notificationWindow = now.add(const Duration(minutes: 10));
-      
+
       final allSessions = await ScheduledSession.db.find(
         session,
-        where: (t) =>
-          t.isNotified.equals(false) &
-          t.isCancelled.equals(false),
+        where: (t) => t.isNotified.equals(false) & t.isCancelled.equals(false),
       );
-      
+
       // Filter in memory for date comparisons
       final sessionsNeedingNotification = allSessions
-          .where((s) => 
-            s.scheduledTime.isAfter(now) && 
-            s.scheduledTime.isBefore(notificationWindow))
+          .where(
+            (s) =>
+                s.scheduledTime.isAfter(now) &&
+                s.scheduledTime.isBefore(notificationWindow),
+          )
           .toList();
-      
-      session.log('Found ${sessionsNeedingNotification.length} sessions needing notification');
+
+      session.log(
+        'Found ${sessionsNeedingNotification.length} sessions needing notification',
+      );
       return sessionsNeedingNotification;
     } catch (e) {
       session.log('Error getting sessions needing notification: $e');
@@ -332,9 +367,12 @@ class SocialsEndpoint extends Endpoint {
   /// Mark session as notified
   Future<bool> markSessionAsNotified(Session session, int sessionId) async {
     try {
-      final scheduledSession = await ScheduledSession.db.findById(session, sessionId);
+      final scheduledSession = await ScheduledSession.db.findById(
+        session,
+        sessionId,
+      );
       if (scheduledSession == null) return false;
-      
+
       scheduledSession.isNotified = true;
       await ScheduledSession.db.updateRow(session, scheduledSession);
       session.log('Marked session as notified: $sessionId');
@@ -344,9 +382,9 @@ class SocialsEndpoint extends Endpoint {
       return false;
     }
   }
-  
+
   // ==================== STORIES ====================
-  
+
   /// Upload a story image and return its public URL
   Future<String?> uploadStoryImage(
     Session session,
@@ -385,7 +423,7 @@ class SocialsEndpoint extends Endpoint {
       return null;
     }
   }
-  
+
   /// Create a new story
   Future<Story> createStory(
     Session session,
@@ -406,16 +444,18 @@ class SocialsEndpoint extends Endpoint {
         viewedBy: [],
         isActive: true,
       );
-      
+
       final insertedStory = await Story.db.insertRow(session, story);
-      session.log('Created story for user: $userName (ID: ${insertedStory.id})');
+      session.log(
+        'Created story for user: $userName (ID: ${insertedStory.id})',
+      );
       return insertedStory;
     } catch (e) {
       session.log('Error creating story: $e');
       rethrow;
     }
   }
-  
+
   /// Get all active stories (not expired)
   Future<List<Story>> getActiveStories(Session session) async {
     try {
@@ -425,11 +465,13 @@ class SocialsEndpoint extends Endpoint {
         orderBy: (t) => t.createdAt,
         orderDescending: true,
       );
-      
+
       // Filter expired stories in memory
       final now = DateTime.now();
-      final activeStories = stories.where((s) => s.expiresAt.isAfter(now)).toList();
-      
+      final activeStories = stories
+          .where((s) => s.expiresAt.isAfter(now))
+          .toList();
+
       session.log('Found ${activeStories.length} active stories');
       return activeStories;
     } catch (e) {
@@ -437,7 +479,7 @@ class SocialsEndpoint extends Endpoint {
       return [];
     }
   }
-  
+
   /// Get stories by user ID
   Future<List<Story>> getUserStories(Session session, String userId) async {
     try {
@@ -447,11 +489,13 @@ class SocialsEndpoint extends Endpoint {
         orderBy: (t) => t.createdAt,
         orderDescending: true,
       );
-      
+
       // Filter expired stories in memory
       final now = DateTime.now();
-      final activeStories = stories.where((s) => s.expiresAt.isAfter(now)).toList();
-      
+      final activeStories = stories
+          .where((s) => s.expiresAt.isAfter(now))
+          .toList();
+
       session.log('Found ${activeStories.length} stories for user: $userId');
       return activeStories;
     } catch (e) {
@@ -459,7 +503,7 @@ class SocialsEndpoint extends Endpoint {
       return [];
     }
   }
-  
+
   /// View a story (increment view count and add viewer)
   Future<void> viewStory(Session session, int storyId, String viewerId) async {
     try {
@@ -468,19 +512,21 @@ class SocialsEndpoint extends Endpoint {
         session.log('Story not found: $storyId');
         return;
       }
-      
+
       // Add viewer if not already viewed
       if (!story.viewedBy.contains(viewerId)) {
         story.viewedBy.add(viewerId);
         story.viewCount = story.viewedBy.length;
         await Story.db.updateRow(session, story);
-        session.log('Story viewed by: $viewerId (Total views: ${story.viewCount})');
+        session.log(
+          'Story viewed by: $viewerId (Total views: ${story.viewCount})',
+        );
       }
     } catch (e) {
       session.log('Error viewing story: $e');
     }
   }
-  
+
   /// Delete a story
   Future<bool> deleteStory(Session session, int storyId, String userId) async {
     try {
@@ -489,7 +535,7 @@ class SocialsEndpoint extends Endpoint {
         session.log('Story not found or unauthorized: $storyId');
         return false;
       }
-      
+
       story.isActive = false;
       await Story.db.updateRow(session, story);
       session.log('Deleted story: $storyId');
