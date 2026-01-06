@@ -45,10 +45,10 @@ class EmailService {
         ..text = _buildVerificationEmailText(verificationCode);
 
       await send(message, smtpServer);
-      debugPrint('[EmailService] ✅ Verification email sent to $toEmail');
+      print('[EmailService] ✅ Verification email sent to $toEmail');
       return true;
     } catch (e) {
-      debugPrint('[EmailService] ❌ Error sending verification email to $toEmail: $e');
+      print('[EmailService] ❌ Error sending verification email to $toEmail: $e');
       return false;
     }
   }
@@ -75,10 +75,10 @@ class EmailService {
         ..text = _buildPasswordResetEmailText(resetCode);
 
       await send(message, smtpServer);
-      debugPrint('[EmailService] ✅ Password reset email sent to $toEmail');
+      print('[EmailService] ✅ Password reset email sent to $toEmail');
       return true;
     } catch (e) {
-      debugPrint('[EmailService] ❌ Error sending password reset email to $toEmail: $e');
+      print('[EmailService] ❌ Error sending password reset email to $toEmail: $e');
       return false;
     }
   }
