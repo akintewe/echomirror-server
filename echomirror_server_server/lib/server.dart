@@ -84,28 +84,25 @@ void _sendRegistrationCode(
   // Always log the code (useful for development/debugging)
   session.log('[EmailIdp] 📧 Registration code for $email: $verificationCode');
 
-  // Try to send email if service is configured
+  // Send email asynchronously (don't block the session)
+  // Use print() instead of session.log() since session may close
   if (_emailService != null) {
-    try {
-      final sent = await _emailService!.sendVerificationEmail(
-        toEmail: email,
-        verificationCode: verificationCode,
-      );
-
+    _emailService!
+        .sendVerificationEmail(
+      toEmail: email,
+      verificationCode: verificationCode,
+    )
+        .then((sent) {
       if (sent) {
-        session.log('[EmailIdp] ✅ Verification email sent to $email');
+        print('[EmailIdp] ✅ Verification email sent to $email');
       } else {
-        session.log(
-          '[EmailIdp] ⚠️  Failed to send verification email to $email',
-        );
+        print('[EmailIdp] ⚠️  Failed to send verification email to $email');
       }
-    } catch (e) {
-      session.log('[EmailIdp] ❌ Error sending verification email: $e');
-    }
+    }).catchError((e) {
+      print('[EmailIdp] ❌ Error sending verification email: $e');
+    });
   } else {
-    session.log(
-      '[EmailIdp] ℹ️  Email service not configured - code only logged',
-    );
+    print('[EmailIdp] ℹ️  Email service not configured - code only logged');
   }
 }
 
@@ -121,28 +118,25 @@ void _sendPasswordResetCode(
     '[EmailIdp] 🔑 Password reset code for $email: $verificationCode',
   );
 
-  // Try to send email if service is configured
+  // Send email asynchronously (don't block the session)
+  // Use print() instead of session.log() since session may close
   if (_emailService != null) {
-    try {
-      final sent = await _emailService!.sendPasswordResetEmail(
-        toEmail: email,
-        resetCode: verificationCode,
-      );
-
+    _emailService!
+        .sendPasswordResetEmail(
+      toEmail: email,
+      resetCode: verificationCode,
+    )
+        .then((sent) {
       if (sent) {
-        session.log('[EmailIdp] ✅ Password reset email sent to $email');
+        print('[EmailIdp] ✅ Password reset email sent to $email');
       } else {
-        session.log(
-          '[EmailIdp] ⚠️  Failed to send password reset email to $email',
-        );
+        print('[EmailIdp] ⚠️  Failed to send password reset email to $email');
       }
-    } catch (e) {
-      session.log('[EmailIdp] ❌ Error sending password reset email: $e');
-    }
+    }).catchError((e) {
+      print('[EmailIdp] ❌ Error sending password reset email: $e');
+    });
   } else {
-    session.log(
-      '[EmailIdp] ℹ️  Email service not configured - code only logged',
-    );
+    print('[EmailIdp] ℹ️  Email service not configured - code only logged');
   }
 }
 
