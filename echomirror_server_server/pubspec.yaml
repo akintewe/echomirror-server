@@ -13,6 +13,7 @@ dependencies:
   google_generative_ai: ^0.4.0
   crypto: ^3.0.5
   agora_token_service: ^0.1.2
+  http: ^1.2.0
 
 dev_dependencies:
   lints: '>=3.0.0 <7.0.0'

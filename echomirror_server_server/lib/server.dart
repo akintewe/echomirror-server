@@ -8,28 +8,33 @@ import 'src/generated/endpoints.dart';
 import 'src/generated/protocol.dart';
 import 'src/web/routes/root.dart';
 import 'src/tasks/cleanup_task.dart';
-import 'src/services/email_service.dart';
+import 'src/services/resend_email_service.dart';
 
 /// Email service instance (initialized on server start)
-EmailService? _emailService;
+ResendEmailService? _emailService;
 
 /// The starting point of the Serverpod server.
 void run(List<String> args) async {
   // Initialize Serverpod and connect it with your generated code.
   final pod = Serverpod(args, Protocol(), Endpoints());
 
-  // Initialize email service
+  // Initialize Resend email service
   try {
-    _emailService = EmailService(
-      smtpHost: pod.getPassword('emailSmtpHost') ?? 'smtp.gmail.com',
-      smtpPort: int.tryParse(pod.getPassword('emailSmtpPort') ?? '587') ?? 587,
-      username: pod.getPassword('emailUsername') ?? '',
-      password: pod.getPassword('emailPassword') ?? '',
-      fromEmail:
-          pod.getPassword('emailFromAddress') ?? 'noreply@echomirror.app',
-      fromName: 'EchoMirror',
-    );
-    print('[Server] ✅ Email service initialized');
+    final resendApiKey = pod.getPassword('resendApiKey');
+    final fromEmail = pod.getPassword('emailFromAddress') ?? 'noreply@echomirror.app';
+    
+    if (resendApiKey != null && resendApiKey.isNotEmpty) {
+      _emailService = ResendEmailService(
+        apiKey: resendApiKey,
+        fromEmail: fromEmail,
+        fromName: 'EchoMirror',
+      );
+      print('[Server] ✅ Resend email service initialized');
+      print('[Server] 📧 Sending from: $fromEmail');
+    } else {
+      print('[Server] ⚠️  Resend API key not configured');
+      print('[Server] ℹ️  Verification codes will only appear in logs');
+    }
   } catch (e) {
     print('[Server] ⚠️  Email service initialization failed: $e');
     print('[Server] ℹ️  Verification codes will only appear in logs');
