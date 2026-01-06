@@ -1,6 +1,4 @@
-include: package:serverpod/analysis_options.yaml
-
 linter:
   rules:
-    # Allow print() in server code for logging
+    # Allow print() statements in server code for logging
     avoid_print: false
