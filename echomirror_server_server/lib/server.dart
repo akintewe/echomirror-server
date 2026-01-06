@@ -8,11 +8,31 @@ import 'src/generated/endpoints.dart';
 import 'src/generated/protocol.dart';
 import 'src/web/routes/root.dart';
 import 'src/tasks/cleanup_task.dart';
+import 'src/services/email_service.dart';
+
+/// Email service instance (initialized on server start)
+EmailService? _emailService;
 
 /// The starting point of the Serverpod server.
 void run(List<String> args) async {
   // Initialize Serverpod and connect it with your generated code.
   final pod = Serverpod(args, Protocol(), Endpoints());
+
+  // Initialize email service
+  try {
+    _emailService = EmailService(
+      smtpHost: pod.getPassword('emailSmtpHost') ?? 'smtp.gmail.com',
+      smtpPort: int.tryParse(pod.getPassword('emailSmtpPort') ?? '587') ?? 587,
+      username: pod.getPassword('emailUsername') ?? '',
+      password: pod.getPassword('emailPassword') ?? '',
+      fromEmail: pod.getPassword('emailFromAddress') ?? 'noreply@echomirror.app',
+      fromName: 'EchoMirror',
+    );
+    print('[Server] ✅ Email service initialized');
+  } catch (e) {
+    print('[Server] ⚠️  Email service initialization failed: $e');
+    print('[Server] ℹ️  Verification codes will only appear in logs');
+  }
 
   // Initialize authentication services for the server.
   // Token managers will be used to validate and issue authentication keys,
@@ -59,10 +79,29 @@ void _sendRegistrationCode(
   required UuidValue accountRequestId,
   required String verificationCode,
   required Transaction? transaction,
-}) {
-  // NOTE: Here you call your mail service to send the verification code to
-  // the user. For testing, we will just log the verification code.
-  session.log('[EmailIdp] Registration code ($email): $verificationCode');
+}) async {
+  // Always log the code (useful for development/debugging)
+  session.log('[EmailIdp] 📧 Registration code for $email: $verificationCode');
+  
+  // Try to send email if service is configured
+  if (_emailService != null) {
+    try {
+      final sent = await _emailService!.sendVerificationEmail(
+        toEmail: email,
+        verificationCode: verificationCode,
+      );
+      
+      if (sent) {
+        session.log('[EmailIdp] ✅ Verification email sent to $email');
+      } else {
+        session.log('[EmailIdp] ⚠️  Failed to send verification email to $email');
+      }
+    } catch (e) {
+      session.log('[EmailIdp] ❌ Error sending verification email: $e');
+    }
+  } else {
+    session.log('[EmailIdp] ℹ️  Email service not configured - code only logged');
+  }
 }
 
 void _sendPasswordResetCode(
@@ -71,10 +110,29 @@ void _sendPasswordResetCode(
   required UuidValue passwordResetRequestId,
   required String verificationCode,
   required Transaction? transaction,
-}) {
-  // NOTE: Here you call your mail service to send the verification code to
-  // the user. For testing, we will just log the verification code.
-  session.log('[EmailIdp] Password reset code ($email): $verificationCode');
+}) async {
+  // Always log the code (useful for development/debugging)
+  session.log('[EmailIdp] 🔑 Password reset code for $email: $verificationCode');
+  
+  // Try to send email if service is configured
+  if (_emailService != null) {
+    try {
+      final sent = await _emailService!.sendPasswordResetEmail(
+        toEmail: email,
+        resetCode: verificationCode,
+      );
+      
+      if (sent) {
+        session.log('[EmailIdp] ✅ Password reset email sent to $email');
+      } else {
+        session.log('[EmailIdp] ⚠️  Failed to send password reset email to $email');
+      }
+    } catch (e) {
+      session.log('[EmailIdp] ❌ Error sending password reset email: $e');
+    }
+  } else {
+    session.log('[EmailIdp] ℹ️  Email service not configured - code only logged');
+  }
 }
 
 /// Creates JWT config from environment variables (Serverpod Cloud) or passwords file (local)
